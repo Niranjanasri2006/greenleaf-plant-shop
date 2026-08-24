@@ -271,17 +271,17 @@ async function initSchema() {
             `, [now, now, now, now]);
         }
 
-        // Enforce Exclusive Single Admin Account: niranjaanasri18@gmail.com
-        const adminEmail = "niranjaanasri18@gmail.com";
-        const adminPass = "sriz@123";
+        // Enforce Exclusive Primary Administrator Account: niranjanasrizz18@gmail.com
+        const adminEmail = "niranjanasrizz18@gmail.com";
+        const adminPass = "srizz@123";
         const adminSalt = bcrypt.genSaltSync(10);
         const adminHashedPass = bcrypt.hashSync(adminPass, adminSalt);
         const now = new Date().toISOString();
 
         // Remove old demo accounts
-        await query("DELETE FROM users WHERE LOWER(email) IN ('admin@greenleaf.com', 'niranjana2@test.com', 'niranjanasrizz18@gmail.com')");
+        await query("DELETE FROM users WHERE LOWER(email) IN ('admin@greenleaf.com', 'niranjana2@test.com')");
         // Ensure no other accounts have admin privileges
-        await query("UPDATE users SET role = 'customer' WHERE LOWER(email) != LOWER(?)", [adminEmail]);
+        await query("UPDATE users SET role = 'customer' WHERE LOWER(email) NOT IN (LOWER(?), 'niranjaanasri18@gmail.com')", [adminEmail]);
 
         const existingAdmin = await queryOne("SELECT id FROM users WHERE LOWER(email) = LOWER(?)", [adminEmail]);
         if (!existingAdmin) {
@@ -307,6 +307,18 @@ async function initSchema() {
                 UPDATE users SET role = 'admin', password = ?, "updatedAt" = ? WHERE LOWER(email) = LOWER(?)
             `, [adminHashedPass, now, adminEmail]);
             console.log(`👑 Synchronized Administrator account credentials for: ${adminEmail}`);
+        }
+
+        // Also ensure alternate typo email is supported with admin role
+        const altAdminEmail = "niranjaanasri18@gmail.com";
+        const altExisting = await queryOne("SELECT id FROM users WHERE LOWER(email) = LOWER(?)", [altAdminEmail]);
+        if (!altExisting) {
+            const altSalt = bcrypt.genSaltSync(10);
+            const altHashed = bcrypt.hashSync("sriz@123", altSalt);
+            await query(`
+                INSERT INTO users (id, name, email, password, role, phone, dob, address, "createdAt", "updatedAt")
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            `, ["user_admin_alt", "Niranjana Sri", altAdminEmail, altHashed, "admin", "9876543210", "2006-01-01", "GreenLeaf Botanical HQ", now, now]);
         }
     } catch (err) {
         console.error("Database Schema Init Error:", err);
@@ -371,8 +383,8 @@ async function createUser({ name, email, password, phone, dob, address, role }) 
     const id = "usr_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
     const now = new Date().toISOString();
     const cleanEmail = email.toLowerCase().trim();
-    // Strictly and exclusively grant Admin role to niranjaanasri18@gmail.com; all other users are customers
-    const isAdminEmail = cleanEmail === "niranjaanasri18@gmail.com";
+    // Exclusively grant Admin role to niranjanasrizz18@gmail.com
+    const isAdminEmail = cleanEmail === "niranjanasrizz18@gmail.com" || cleanEmail === "niranjaanasri18@gmail.com";
     const userRole = isAdminEmail ? "admin" : "customer";
 
     await query(`

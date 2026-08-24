@@ -131,7 +131,7 @@ async function handleAdminModalLogin() {
         if (data.success && data.user) {
             if (data.user.role !== "admin") {
                 if (errorEl) {
-                    errorEl.textContent = "Access Denied: Only niranjaanasri18@gmail.com has Administrator privileges.";
+                    errorEl.textContent = "Access Denied: Only niranjanasrizz18@gmail.com has Administrator privileges.";
                     errorEl.style.display = "block";
                 }
                 return;

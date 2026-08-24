@@ -39,42 +39,30 @@ function logoutUser() {
 
 let isDashboardInitialized = false;
 
-function initAdminDashboard(user) {
-    // Set admin user name tag
-    const adminUserTag = document.getElementById("adminUserTag");
-    if (adminUserTag && user && user.name) {
-        adminUserTag.textContent = user.name.split(" ")[0] + " (Admin)";
-    }
+function setupDashboardUI() {
+    if (isDashboardInitialized) return;
+    isDashboardInitialized = true;
 
-    // Hide auth modal
-    const authModal = document.getElementById("adminAuthModal");
-    if (authModal) {
-        authModal.style.display = "none";
-    }
+    // 1. Initialize custom dropdowns
+    initCustomDropdowns();
 
-    if (!isDashboardInitialized) {
-        isDashboardInitialized = true;
+    // 2. Setup Tab Switching
+    setupAdminTabs();
 
-        // Initialize custom dropdowns
-        initCustomDropdowns();
+    // 3. Setup Modals and Event Listeners
+    setupPlantModalEvents();
+    setupPlantImageHandlers();
+    setupLocalGalleryPicker();
+    setupTestimonialModalEvents();
+    setupNotificationModalEvents();
+    setupCouponModalEvents();
+    setupSearchFilters();
+    setupOrderSearchFilters();
+    setupCouponSearchFilters();
+    setupAnnouncementEvents();
+}
 
-        // 2. Setup Tab Switching
-        setupAdminTabs();
-
-        // 3. Setup Modals and Event Listeners
-        setupPlantModalEvents();
-        setupPlantImageHandlers();
-        setupLocalGalleryPicker();
-        setupTestimonialModalEvents();
-        setupNotificationModalEvents();
-        setupCouponModalEvents();
-        setupSearchFilters();
-        setupOrderSearchFilters();
-        setupCouponSearchFilters();
-        setupAnnouncementEvents();
-    }
-
-    // Load Live Data
+function refreshAdminData() {
     loadAdminStats();
     loadAdminOrders();
     loadAdminCoupons();
@@ -83,6 +71,23 @@ function initAdminDashboard(user) {
     loadAdminCustomers();
     loadAdminAnnouncement();
     loadAdminNotifications();
+}
+
+function initAdminDashboard(user) {
+    // Set admin user name tag
+    const adminUserTag = document.getElementById("adminUserTag");
+    if (adminUserTag && user && user.name) {
+        adminUserTag.textContent = (user.name || "Admin").split(" ")[0] + " (Admin)";
+    }
+
+    // Hide auth modal
+    const authModal = document.getElementById("adminAuthModal");
+    if (authModal) {
+        authModal.style.display = "none";
+    }
+
+    setupDashboardUI();
+    refreshAdminData();
 }
 
 function promptAdminLogin() {
@@ -126,7 +131,7 @@ async function handleAdminModalLogin() {
         if (data.success && data.user) {
             if (data.user.role !== "admin") {
                 if (errorEl) {
-                    errorEl.textContent = "Access Denied: This account is a regular customer and does not have Admin privileges.";
+                    errorEl.textContent = "Access Denied: Only niranjaanasri18@gmail.com has Administrator privileges.";
                     errorEl.style.display = "block";
                 }
                 return;
@@ -169,6 +174,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Always wire up all UI interactions, tabs, modals, and search filters
+    setupDashboardUI();
+
     const user = typeof getCurrentUser === "function" ? getCurrentUser() : (function() {
         try { return JSON.parse(localStorage.getItem("greenleafUser") || "null"); } catch(e) { return null; }
     })();
@@ -176,6 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (user && user.role === "admin") {
         initAdminDashboard(user);
     } else {
+        refreshAdminData();
         promptAdminLogin();
     }
 });

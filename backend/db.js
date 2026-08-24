@@ -271,42 +271,42 @@ async function initSchema() {
             `, [now, now, now, now]);
         }
 
-        // Seed Default User Accounts
-        const defaultAccounts = [
-            {
-                id: "user_admin_001",
-                name: "GreenLeaf Admin",
-                email: "admin@greenleaf.com",
-                password: "123456",
-                role: "admin",
-                phone: "9876543210",
-                dob: "1995-01-01",
-                address: "123 Botanical Boulevard, Green City"
-            },
-            {
-                id: "user_demo_002",
-                name: "Niranjana",
-                email: "niranjana2@test.com",
-                password: "123456",
-                role: "customer",
-                phone: "9876543210",
-                dob: "1998-05-15",
-                address: "45 Garden Avenue, Eco Hills"
-            }
-        ];
+        // Enforce Exclusive Single Admin Account: niranjaanasri18@gmail.com
+        const adminEmail = "niranjaanasri18@gmail.com";
+        const adminPass = "sriz@123";
+        const adminSalt = bcrypt.genSaltSync(10);
+        const adminHashedPass = bcrypt.hashSync(adminPass, adminSalt);
+        const now = new Date().toISOString();
 
-        for (const acc of defaultAccounts) {
-            const existing = await queryOne("SELECT id FROM users WHERE LOWER(email) = LOWER(?)", [acc.email]);
-            if (!existing) {
-                const salt = bcrypt.genSaltSync(10);
-                const hashedPassword = bcrypt.hashSync(acc.password, salt);
-                const now = new Date().toISOString();
-                await query(`
-                    INSERT INTO users (id, name, email, password, role, phone, dob, address, "createdAt", "updatedAt")
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                `, [acc.id, acc.name, acc.email.toLowerCase(), hashedPassword, acc.role, acc.phone, acc.dob, acc.address, now, now]);
-                console.log(`🌱 Seeded default account: ${acc.email} (${acc.role})`);
-            }
+        // Remove old demo accounts
+        await query("DELETE FROM users WHERE LOWER(email) IN ('admin@greenleaf.com', 'niranjana2@test.com', 'niranjanasrizz18@gmail.com')");
+        // Ensure no other accounts have admin privileges
+        await query("UPDATE users SET role = 'customer' WHERE LOWER(email) != LOWER(?)", [adminEmail]);
+
+        const existingAdmin = await queryOne("SELECT id FROM users WHERE LOWER(email) = LOWER(?)", [adminEmail]);
+        if (!existingAdmin) {
+            await query(`
+                INSERT INTO users (id, name, email, password, role, phone, dob, address, "createdAt", "updatedAt")
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            `, [
+                "user_admin_primary",
+                "Niranjana Sri (Admin)",
+                adminEmail,
+                adminHashedPass,
+                "admin",
+                "9876543210",
+                "2006-01-01",
+                "GreenLeaf Botanical Headquarters",
+                now,
+                now
+            ]);
+            console.log(`👑 Configured exclusive primary Administrator account: ${adminEmail}`);
+        } else {
+            // Update password and enforce role 'admin'
+            await query(`
+                UPDATE users SET role = 'admin', password = ?, "updatedAt" = ? WHERE LOWER(email) = LOWER(?)
+            `, [adminHashedPass, now, adminEmail]);
+            console.log(`👑 Synchronized Administrator account credentials for: ${adminEmail}`);
         }
     } catch (err) {
         console.error("Database Schema Init Error:", err);
@@ -371,8 +371,8 @@ async function createUser({ name, email, password, phone, dob, address, role }) 
     const id = "usr_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
     const now = new Date().toISOString();
     const cleanEmail = email.toLowerCase().trim();
-    // Only your specific email and the system admin account receive Admin role; all others are strictly customer
-    const isAdminEmail = cleanEmail === "niranjanasrizz18@gmail.com" || cleanEmail === "admin@greenleaf.com";
+    // Strictly and exclusively grant Admin role to niranjaanasri18@gmail.com; all other users are customers
+    const isAdminEmail = cleanEmail === "niranjaanasri18@gmail.com";
     const userRole = isAdminEmail ? "admin" : "customer";
 
     await query(`

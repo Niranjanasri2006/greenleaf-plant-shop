@@ -192,22 +192,44 @@ document.addEventListener("DOMContentLoaded", function () {
 /* =====================================================
    TABS SWITCHING
    ===================================================== */
-function setupAdminTabs() {
+function switchAdminTab(targetTabId) {
+    if (!targetTabId) return;
+    let targetId = targetTabId;
+    if (!targetId.endsWith("Tab")) {
+        targetId = targetId + "Tab";
+    }
+
     const tabs = document.querySelectorAll(".admin-tab");
     const contents = document.querySelectorAll(".admin-tab-content");
+
+    tabs.forEach((t) => {
+        const dataTab = t.getAttribute("data-tab");
+        if (dataTab === targetId || dataTab === targetTabId) {
+            t.classList.add("active");
+        } else {
+            t.classList.remove("active");
+        }
+    });
+
+    contents.forEach((c) => {
+        if (c.id === targetId || c.id === targetTabId) {
+            c.classList.add("active");
+            c.style.display = "block";
+        } else {
+            c.classList.remove("active");
+            c.style.display = "none";
+        }
+    });
+}
+window.switchAdminTab = switchAdminTab;
+
+function setupAdminTabs() {
+    const tabs = document.querySelectorAll(".admin-tab");
 
     tabs.forEach(function (tab) {
         tab.addEventListener("click", function () {
             const targetId = tab.getAttribute("data-tab");
-
-            tabs.forEach((t) => t.classList.remove("active"));
-            contents.forEach((c) => c.classList.remove("active"));
-
-            tab.classList.add("active");
-            const targetContent = document.getElementById(targetId);
-            if (targetContent) {
-                targetContent.classList.add("active");
-            }
+            switchAdminTab(targetId);
         });
     });
 
@@ -215,8 +237,7 @@ function setupAdminTabs() {
     const quickAddPlantBtn = document.getElementById("quickAddPlantBtn");
     if (quickAddPlantBtn) {
         quickAddPlantBtn.addEventListener("click", function () {
-            const plantTabBtn = document.querySelector('.admin-tab[data-tab="plantsTab"]');
-            if (plantTabBtn) plantTabBtn.click();
+            switchAdminTab("plantsTab");
             openAddPlantModal();
         });
     }
@@ -224,8 +245,7 @@ function setupAdminTabs() {
     const quickAddTestimonialBtn = document.getElementById("quickAddTestimonialBtn");
     if (quickAddTestimonialBtn) {
         quickAddTestimonialBtn.addEventListener("click", function () {
-            const testTabBtn = document.querySelector('.admin-tab[data-tab="testimonialsTab"]');
-            if (testTabBtn) testTabBtn.click();
+            switchAdminTab("testimonialsTab");
             openAddTestimonialModal();
         });
     }
@@ -233,16 +253,14 @@ function setupAdminTabs() {
     const quickManageAnnBtn = document.getElementById("quickManageAnnBtn");
     if (quickManageAnnBtn) {
         quickManageAnnBtn.addEventListener("click", function () {
-            const annTabBtn = document.querySelector('.admin-tab[data-tab="announcementTab"]');
-            if (annTabBtn) annTabBtn.click();
+            switchAdminTab("announcementTab");
         });
     }
 
     const quickAddNotifBtn = document.getElementById("quickAddNotifBtn");
     if (quickAddNotifBtn) {
         quickAddNotifBtn.addEventListener("click", function () {
-            const notifTabBtn = document.querySelector('.admin-tab[data-tab="notificationsTab"]');
-            if (notifTabBtn) notifTabBtn.click();
+            switchAdminTab("notificationsTab");
             openAddNotificationModal();
         });
     }

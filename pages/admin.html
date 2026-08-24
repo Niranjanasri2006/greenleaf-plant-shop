@@ -44,35 +44,35 @@
 
         <!-- Navigation Tabs -->
         <nav class="admin-tabs" role="tablist">
-            <button type="button" class="admin-tab active" data-tab="overviewTab">
+            <button type="button" class="admin-tab active" data-tab="overviewTab" onclick="switchAdminTab('overviewTab')">
                 <i class="fa-solid fa-chart-pie"></i>
                 <span>Overview</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="ordersTab">
+            <button type="button" class="admin-tab" data-tab="ordersTab" onclick="switchAdminTab('ordersTab')">
                 <i class="fa-solid fa-box-archive"></i>
                 <span>Customer Orders</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="couponsTab">
+            <button type="button" class="admin-tab" data-tab="couponsTab" onclick="switchAdminTab('couponsTab')">
                 <i class="fa-solid fa-tags"></i>
                 <span>Coupons & Offers</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="plantsTab">
+            <button type="button" class="admin-tab" data-tab="plantsTab" onclick="switchAdminTab('plantsTab')">
                 <i class="fa-solid fa-seedling"></i>
                 <span>Products Catalog</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="testimonialsTab">
+            <button type="button" class="admin-tab" data-tab="testimonialsTab" onclick="switchAdminTab('testimonialsTab')">
                 <i class="fa-solid fa-comment-dots"></i>
                 <span>Testimonials & Reviews</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="announcementTab">
+            <button type="button" class="admin-tab" data-tab="announcementTab" onclick="switchAdminTab('announcementTab')">
                 <i class="fa-solid fa-bullhorn"></i>
                 <span>Announcement Bar</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="notificationsTab">
+            <button type="button" class="admin-tab" data-tab="notificationsTab" onclick="switchAdminTab('notificationsTab')">
                 <i class="fa-solid fa-bell"></i>
                 <span>Notifications</span>
             </button>
-            <button type="button" class="admin-tab" data-tab="customersTab">
+            <button type="button" class="admin-tab" data-tab="customersTab" onclick="switchAdminTab('customersTab')">
                 <i class="fa-solid fa-users"></i>
                 <span>Customer Directory</span>
             </button>
@@ -160,22 +160,22 @@
                     store, publish or hide products in real-time, moderate customer testimonials, and manage users.
                 </p>
                 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                    <button type="button" class="admin-btn admin-btn-primary" id="quickAddPlantBtn">
+                    <button type="button" class="admin-btn admin-btn-primary" id="quickAddPlantBtn" onclick="switchAdminTab('plantsTab'); openAddPlantModal();">
                         <i class="fa-solid fa-plus"></i>
                         <span>Add New Plant Product</span>
                     </button>
                     <button type="button" class="admin-btn" style="background: #e9f5e8; color: #2f7d32;"
-                        id="quickAddTestimonialBtn">
+                        id="quickAddTestimonialBtn" onclick="switchAdminTab('testimonialsTab'); openAddTestimonialModal();">
                         <i class="fa-solid fa-plus"></i>
                         <span>Add Customer Testimonial</span>
                     </button>
                     <button type="button" class="admin-btn" style="background: #eff6ff; color: #1e40af;"
-                        id="quickManageAnnBtn">
+                        id="quickManageAnnBtn" onclick="switchAdminTab('announcementTab');">
                         <i class="fa-solid fa-bullhorn"></i>
                         <span>Manage Announcement Bar</span>
                     </button>
                     <button type="button" class="admin-btn" style="background: #ffe4e6; color: #be123c;"
-                        id="quickAddNotifBtn">
+                        id="quickAddNotifBtn" onclick="switchAdminTab('notificationsTab'); openAddNotificationModal();">
                         <i class="fa-solid fa-plus"></i>
                         <span>Create Notification</span>
                     </button>
@@ -257,7 +257,7 @@
                     <span style="font-size: 13.5px; color: #64748b; font-weight: 600;">
                         Total Coupons: <strong id="couponsCountBadge" style="color: #2f7d32;">0</strong>
                     </span>
-                    <button type="button" class="admin-btn admin-btn-primary" id="addNewCouponBtn">
+                    <button type="button" class="admin-btn admin-btn-primary" id="addNewCouponBtn" onclick="openAddCouponModal()">
                         <i class="fa-solid fa-plus"></i>
                         <span>Create New Coupon</span>
                     </button>
@@ -313,7 +313,7 @@
                         </div>
                     </div>
 
-                    <button type="button" class="admin-btn admin-btn-primary" id="openAddPlantModalBtn">
+                    <button type="button" class="admin-btn admin-btn-primary" id="openAddPlantModalBtn" onclick="openAddPlantModal()">
                         <i class="fa-solid fa-plus"></i>
                         <span>Add Plant</span>
                     </button>
@@ -354,7 +354,7 @@
                     <input type="text" id="testimonialSearchInput" placeholder="Search testimonials...">
                 </div>
 
-                <button type="button" class="admin-btn admin-btn-primary" id="openAddTestimonialModalBtn">
+                <button type="button" class="admin-btn admin-btn-primary" id="openAddTestimonialModalBtn" onclick="openAddTestimonialModal()">
                     <i class="fa-solid fa-plus"></i>
                     <span>Add Testimonial</span>
                 </button>
@@ -539,7 +539,7 @@
                         </div>
                     </div>
 
-                    <button type="button" class="admin-btn admin-btn-primary" id="openAddNotificationBtn">
+                    <button type="button" class="admin-btn admin-btn-primary" id="openAddNotificationBtn" onclick="openAddNotificationModal()">
                         <i class="fa-solid fa-plus"></i>
                         <span>Create Notification</span>
                     </button>

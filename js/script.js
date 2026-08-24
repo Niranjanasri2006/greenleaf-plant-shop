@@ -10,11 +10,17 @@
    ===================================================== */
 function getApiBaseUrl() {
     if (typeof window === "undefined" || !window.location) {
-        return "http://localhost:5000";
+        return "https://greenleaf-plant-shop.onrender.com";
     }
     const { protocol, hostname, port } = window.location;
-    if (protocol === "file:" || (hostname === "localhost" && port === "3000") || (hostname === "127.0.0.1" && port === "3000")) {
+    if (protocol === "file:") {
+        return "https://greenleaf-plant-shop.onrender.com";
+    }
+    if ((hostname === "localhost" && port === "3000") || (hostname === "127.0.0.1" && port === "3000")) {
         return "http://localhost:5000";
+    }
+    if (hostname === "localhost" || hostname === "127.0.0.1") {
+        return window.location.origin;
     }
     return window.location.origin;
 }

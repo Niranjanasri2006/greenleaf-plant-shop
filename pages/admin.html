@@ -614,7 +614,7 @@
         <div class="admin-modal-box">
             <div class="admin-modal-header">
                 <h3 id="plantModalTitle">Add New Plant Product</h3>
-                <button type="button" class="admin-modal-close" id="closePlantModalBtn">
+                <button type="button" class="admin-modal-close" id="closePlantModalBtn" onclick="closePlantModal()">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -917,7 +917,7 @@
                     </div>
                 </div>
                 <div class="admin-modal-footer">
-                    <button type="button" class="admin-btn" id="cancelPlantModalBtn"
+                    <button type="button" class="admin-btn" id="cancelPlantModalBtn" onclick="closePlantModal()"
                         style="background: #e2e8f0; color: #475569;">Cancel</button>
                     <button type="submit" class="admin-btn admin-btn-primary" id="savePlantBtn">Save Plant
                         Product</button>
@@ -931,7 +931,7 @@
         <div class="admin-modal-box" style="max-width: 520px;">
             <div class="admin-modal-header">
                 <h3 id="testimonialModalTitle">Add Customer Testimonial</h3>
-                <button type="button" class="admin-modal-close" id="closeTestimonialModalBtn">
+                <button type="button" class="admin-modal-close" id="closeTestimonialModalBtn" onclick="closeTestimonialModal()">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -974,7 +974,7 @@
                     </div>
                 </div>
                 <div class="admin-modal-footer">
-                    <button type="button" class="admin-btn" id="cancelTestimonialModalBtn"
+                    <button type="button" class="admin-btn" id="cancelTestimonialModalBtn" onclick="closeTestimonialModal()"
                         style="background: #e2e8f0; color: #475569;">Cancel</button>
                     <button type="submit" class="admin-btn admin-btn-primary" id="saveTestimonialBtn">Save
                         Testimonial</button>
@@ -1034,7 +1034,7 @@
         <div class="admin-modal-box" style="max-width: 680px;">
             <div class="admin-modal-header">
                 <h3 id="notificationModalTitle">Create Store Offer & Notification</h3>
-                <button type="button" class="admin-modal-close" id="closeNotificationModalBtn">
+                <button type="button" class="admin-modal-close" id="closeNotificationModalBtn" onclick="closeNotificationModal()">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -1097,40 +1097,50 @@
                             </div>
                         </div>
 
-                        <!-- Offer Badge & Discount Text -->
+                        <!-- Notification Category & Badge Text -->
                         <div class="admin-form-group">
-                            <label for="notifOfferBadge">Offer Tag / Badge *</label>
-                            <input type="text" id="notifOfferBadge" placeholder="e.g. NEW OFFER or WEEKEND SALE" value="NEW OFFER" required>
+                            <label for="notifCategory">Category Type *</label>
+                            <div class="custom-dropdown-wrap" id="notifCategoryWrap">
+                                <button type="button" class="custom-dropdown-btn" id="notifCategoryBtn">
+                                    <span class="selected-text">Promotional Offer 🏷️</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="custom-dropdown-menu">
+                                    <div class="custom-dropdown-opt active" data-value="promo">Promotional Offer 🏷️</div>
+                                    <div class="custom-dropdown-opt" data-value="product">New Arrival 🌿</div>
+                                    <div class="custom-dropdown-opt" data-value="shipping">Delivery Update 🚚</div>
+                                    <div class="custom-dropdown-opt" data-value="info">General Info 📢</div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="admin-form-group">
-                            <label for="notifOfferDiscount">Offer Discount / Highlight *</label>
-                            <input type="text" id="notifOfferDiscount" placeholder="e.g. 50% OFF, 20% OFF, ₹100 OFF" value="50% OFF" required>
+                            <label for="notifBadgeText">Badge Highlight Text</label>
+                            <input type="text" id="notifBadgeText" placeholder="e.g. FLASH SALE or 20% OFF" style="text-transform: uppercase; font-weight: 700;">
                         </div>
 
-                        <!-- Notification Title -->
+                        <!-- Main Title & Message -->
                         <div class="admin-form-group full-span">
-                            <label for="notifFormTitle">Notification Title *</label>
-                            <input type="text" id="notifFormTitle" placeholder="e.g. Weekend Sale – 20% OFF or Money Plant 50% OFF" required>
+                            <label for="notifTitle">Notification Title *</label>
+                            <input type="text" id="notifTitle" placeholder="e.g. Weekend Flash Sale – 20% Flat Discount" required>
                         </div>
 
-                        <!-- Notification Description -->
                         <div class="admin-form-group full-span">
-                            <label for="notifFormMessage">Notification Message</label>
-                            <textarea id="notifFormMessage" rows="3" placeholder="Description shown in customer notification bell and offer banners..."></textarea>
+                            <label for="notifMessage">Notification Body Message *</label>
+                            <textarea id="notifMessage" rows="3" placeholder="Enter clear, concise notification details..." required></textarea>
                         </div>
 
-                        <div class="admin-form-group full-span" style="display: flex; align-items: center; gap: 10px;">
-                            <input type="checkbox" id="notifFormPublished" checked style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
-                            <label for="notifFormPublished" style="margin: 0; cursor: pointer; font-size: 14px; font-weight: 600;">
-                                Publish immediately to customer website (Live)
+                        <div class="admin-form-group full-span" style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+                            <input type="checkbox" id="notifIsPublished" checked style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
+                            <label for="notifIsPublished" style="margin: 0; cursor: pointer; font-size: 14px; font-weight: 600;">
+                                Publish immediately on store header bell icon
                             </label>
                         </div>
                     </div>
                 </div>
                 <div class="admin-modal-footer">
-                    <button type="button" class="admin-btn" id="cancelNotificationModalBtn" style="background: #e2e8f0; color: #475569;">Cancel</button>
-                    <button type="submit" class="admin-btn admin-btn-primary" id="saveNotificationBtn">Save Notification</button>
+                    <button type="button" class="admin-btn" id="cancelNotifModalBtn" onclick="closeNotificationModal()" style="background: #e2e8f0; color: #475569;">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="saveNotifBtn">Broadcast Notification</button>
                 </div>
             </form>
         </div>
@@ -1141,7 +1151,7 @@
         <div class="admin-modal-box" style="max-width: 580px;">
             <div class="admin-modal-header">
                 <h3 id="couponModalTitle">Create New Coupon</h3>
-                <button type="button" class="admin-modal-close" id="closeCouponModalBtn">&times;</button>
+                <button type="button" class="admin-modal-close" id="closeCouponModalBtn" onclick="closeCouponModal()">&times;</button>
             </div>
             <form id="couponForm">
                 <input type="hidden" id="couponEditId" value="">
@@ -1195,51 +1205,8 @@
                     </div>
                 </div>
                 <div class="admin-modal-footer">
-                    <button type="button" class="admin-btn" id="cancelCouponModalBtn" style="background: #e2e8f0; color: #475569;">Cancel</button>
+                    <button type="button" class="admin-btn" id="cancelCouponModalBtn" onclick="closeCouponModal()" style="background: #e2e8f0; color: #475569;">Cancel</button>
                     <button type="submit" class="admin-btn admin-btn-primary" id="saveCouponBtn">Save Coupon</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ================= ADMIN AUTH MODAL ================= -->
-    <div class="admin-modal-overlay" id="adminAuthModal" style="display: none; z-index: 99999; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); position: fixed; inset: 0; align-items: center; justify-content: center; padding: 20px;">
-        <div class="admin-modal-box" style="max-width: 440px; width: 100%; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); padding: 32px 28px; background: white; text-align: left;">
-            <div style="text-align: center; margin-bottom: 24px;">
-                <div style="width: 64px; height: 64px; border-radius: 50%; background: #e8f5e9; color: #2f7d32; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px;">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3 style="font-size: 22px; font-weight: 800; color: #1e293b; margin-bottom: 6px;">GreenLeaf Admin Access</h3>
-                <p style="font-size: 13.5px; color: #64748b; margin: 0;">Please sign in with an Admin account to manage store operations.</p>
-            </div>
-
-            <form id="adminLoginForm" onsubmit="event.preventDefault(); handleAdminModalLogin();">
-                <div style="margin-bottom: 16px;">
-                    <label style="display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px;">Admin Email Address</label>
-                    <div style="position: relative;">
-                        <i class="fa-solid fa-envelope" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                        <input type="email" id="adminLoginEmail" placeholder="niranjanasrizz18@gmail.com" value="niranjanasrizz18@gmail.com" required style="width: 100%; padding: 12px 14px 12px 40px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; box-sizing: border-box;">
-                    </div>
-                </div>
-
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px;">Admin Password</label>
-                    <div style="position: relative;">
-                        <i class="fa-solid fa-lock" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
-                        <input type="password" id="adminLoginPassword" placeholder="Enter password (srizz@123)" required style="width: 100%; padding: 12px 14px 12px 40px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; box-sizing: border-box;">
-                    </div>
-                </div>
-
-                <div id="adminLoginErrorMsg" style="display: none; padding: 10px 14px; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 13px; font-weight: 600; margin-bottom: 16px; text-align: center;"></div>
-
-                <button type="submit" id="adminLoginSubmitBtn" style="width: 100%; padding: 13px; background: #2f7d32; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;">
-                    <i class="fa-solid fa-right-to-bracket"></i> Sign In to Admin Panel
-                </button>
-
-                <div style="text-align: center; margin-top: 18px;">
-                    <a href="../index.html" style="font-size: 13px; color: #64748b; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-                        <i class="fa-solid fa-arrow-left"></i> Return to Store Homepage
-                    </a>
                 </div>
             </form>
         </div>
@@ -1250,7 +1217,7 @@
 
     <!-- JavaScript -->
     <script src="../js/script.js?v=4"></script>
-    <script src="../js/admin.js?v=2"></script>
+    <script src="../js/admin.js?v=3"></script>
 </body>
 
 </html>

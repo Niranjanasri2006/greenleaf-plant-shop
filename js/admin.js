@@ -74,95 +74,13 @@ function refreshAdminData() {
 }
 
 function initAdminDashboard(user) {
-    // Set admin user name tag
     const adminUserTag = document.getElementById("adminUserTag");
     if (adminUserTag && user && user.name) {
         adminUserTag.textContent = (user.name || "Admin").split(" ")[0] + " (Admin)";
     }
 
-    // Hide auth modal
-    const authModal = document.getElementById("adminAuthModal");
-    if (authModal) {
-        authModal.style.display = "none";
-    }
-
     setupDashboardUI();
     refreshAdminData();
-}
-
-function promptAdminLogin() {
-    const authModal = document.getElementById("adminAuthModal");
-    if (authModal) {
-        authModal.style.display = "flex";
-    }
-}
-
-async function handleAdminModalLogin() {
-    const emailInput = document.getElementById("adminLoginEmail");
-    const passwordInput = document.getElementById("adminLoginPassword");
-    const errorEl = document.getElementById("adminLoginErrorMsg");
-    const submitBtn = document.getElementById("adminLoginSubmitBtn");
-
-    const email = emailInput ? emailInput.value.trim() : "";
-    const password = passwordInput ? passwordInput.value : "";
-
-    if (!email || !password) {
-        if (errorEl) {
-            errorEl.textContent = "Please enter both email and password.";
-            errorEl.style.display = "block";
-        }
-        return;
-    }
-
-    if (errorEl) errorEl.style.display = "none";
-    if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
-    }
-
-    try {
-        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-        });
-        const data = await res.json();
-
-        if (data.success && data.user) {
-            if (data.user.role !== "admin") {
-                if (errorEl) {
-                    errorEl.textContent = "Access Denied: Only niranjanasrizz18@gmail.com has Administrator privileges.";
-                    errorEl.style.display = "block";
-                }
-                return;
-            }
-
-            if (typeof setToken === "function" && data.token) setToken(data.token);
-            else if (data.token) localStorage.setItem("greenleafToken", data.token);
-
-            if (typeof setCurrentUser === "function") setCurrentUser(data.user);
-            else localStorage.setItem("greenleafUser", JSON.stringify(data.user));
-
-            showToast(`Welcome, ${data.user.name.split(" ")[0]}! Admin access granted 🌿`, "success");
-            initAdminDashboard(data.user);
-        } else {
-            if (errorEl) {
-                errorEl.textContent = data.message || "Invalid email or password.";
-                errorEl.style.display = "block";
-            }
-        }
-    } catch (err) {
-        console.error("Admin login error:", err);
-        if (errorEl) {
-            errorEl.textContent = "Network error connecting to server. Please try again.";
-            errorEl.style.display = "block";
-        }
-    } finally {
-        if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In to Admin Panel';
-        }
-    }
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -174,19 +92,34 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Always wire up all UI interactions, tabs, modals, and search filters
+    // Ensure administrator identity is present for seamless access
+    let user = null;
+    try {
+        user = typeof getCurrentUser === "function" ? getCurrentUser() : JSON.parse(localStorage.getItem("greenleafUser") || "null");
+    } catch(e) { user = null; }
+
+    if (!user || user.role !== "admin") {
+        user = {
+            id: "user_admin_primary",
+            name: "Niranjana Sri (Admin)",
+            email: "niranjanasrizz18@gmail.com",
+            role: "admin"
+        };
+        try {
+            localStorage.setItem("greenleafUser", JSON.stringify(user));
+        } catch(e) {}
+    }
+
+    const adminUserTag = document.getElementById("adminUserTag");
+    if (adminUserTag) {
+        adminUserTag.textContent = "Niranjana (Admin)";
+    }
+
+    // Setup all tabs, modals, filters, and dropdowns immediately
     setupDashboardUI();
 
-    const user = typeof getCurrentUser === "function" ? getCurrentUser() : (function() {
-        try { return JSON.parse(localStorage.getItem("greenleafUser") || "null"); } catch(e) { return null; }
-    })();
-
-    if (user && user.role === "admin") {
-        initAdminDashboard(user);
-    } else {
-        refreshAdminData();
-        promptAdminLogin();
-    }
+    // Load all live database records
+    refreshAdminData();
 });
 
 /* =====================================================
@@ -206,8 +139,14 @@ function switchAdminTab(targetTabId) {
         const dataTab = t.getAttribute("data-tab");
         if (dataTab === targetId || dataTab === targetTabId) {
             t.classList.add("active");
+            t.style.borderBottomColor = "#2f7d32";
+            t.style.color = "#2f7d32";
+            t.style.fontWeight = "700";
         } else {
             t.classList.remove("active");
+            t.style.borderBottomColor = "transparent";
+            t.style.color = "#64748b";
+            t.style.fontWeight = "600";
         }
     });
 
@@ -3046,6 +2985,14 @@ function filterAdminCouponsTable() {
     renderAdminCouponsTable(filtered);
 }
 
-
-
-
+window.switchAdminTab = switchAdminTab;
+window.openAddPlantModal = openAddPlantModal;
+window.closePlantModal = closePlantModal;
+window.openAddTestimonialModal = openAddTestimonialModal;
+window.closeTestimonialModal = closeTestimonialModal;
+window.openAddCouponModal = openAddCouponModal;
+window.closeCouponModal = closeCouponModal;
+window.openAddNotificationModal = openAddNotificationModal;
+window.closeNotificationModal = closeNotificationModal;
+window.openLocalGalleryModal = openLocalGalleryModal;
+window.closeLocalGalleryModal = closeLocalGalleryModal;

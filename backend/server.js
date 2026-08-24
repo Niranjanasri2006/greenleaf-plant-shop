@@ -8,8 +8,8 @@ const multer = require("multer");
 require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const {
-    db,
     dbPath,
+    isPostgres,
     getUserByEmail,
     getUserById,
     getAllUsers,
@@ -112,14 +112,14 @@ function generateToken(userId) {
 }
 
 // Authentication Helper for Requests (Bearer Token or Header User)
-function getAuthUser(req) {
+async function getAuthUser(req) {
     const authHeader = req.headers.authorization;
     if (authHeader && authHeader.startsWith("Bearer ")) {
         const token = authHeader.split(" ")[1];
         try {
             const decoded = jwt.verify(token, JWT_SECRET);
             if (decoded && decoded.id) {
-                const user = getUserById(decoded.id);
+                const user = await getUserById(decoded.id);
                 if (user) return user;
             }
         } catch (e) {
@@ -129,13 +129,13 @@ function getAuthUser(req) {
 
     const customUserId = req.headers["x-user-id"] || (req.body && req.body.user_id);
     if (customUserId) {
-        const user = getUserById(customUserId);
+        const user = await getUserById(customUserId);
         if (user) return user;
     }
 
     const customUserEmail = req.headers["x-user-email"] || (req.body && req.body.customer_email);
     if (customUserEmail) {
-        const user = getUserByEmail(customUserEmail);
+        const user = await getUserByEmail(customUserEmail);
         if (user) return user;
     }
 
@@ -147,7 +147,7 @@ app.get(["/health", "/api/health"], (req, res) => {
     res.json({
         status: "ok",
         message: "GreenLeaf API Server is running 🌿",
-        database: "SQLite (Connected: " + path.basename(dbPath) + ")",
+        database: isPostgres ? "PostgreSQL (Managed Cloud)" : "SQLite Local",
         timestamp: new Date().toISOString()
     });
 });
@@ -155,7 +155,7 @@ app.get(["/health", "/api/health"], (req, res) => {
 // ==========================================
 // AUTH ENDPOINTS (/register & /login)
 // ==========================================
-const handleRegister = (req, res) => {
+const handleRegister = async (req, res) => {
     try {
         const { name, email, password, dob, address, phone } = req.body;
 
@@ -175,7 +175,7 @@ const handleRegister = (req, res) => {
 
         const normalizedEmail = email.toLowerCase().trim();
 
-        const existingUser = getUserByEmail(normalizedEmail);
+        const existingUser = await getUserByEmail(normalizedEmail);
         if (existingUser) {
             return res.status(400).json({
                 success: false,
@@ -186,7 +186,7 @@ const handleRegister = (req, res) => {
         const salt = bcrypt.genSaltSync(10);
         const hashedPassword = bcrypt.hashSync(password, salt);
 
-        const newUser = createUser({
+        const newUser = await createUser({
             name,
             email: normalizedEmail,
             password: hashedPassword,
@@ -216,7 +216,7 @@ const handleRegister = (req, res) => {
 app.post("/register", handleRegister);
 app.post("/api/auth/register", handleRegister);
 
-const handleLogin = (req, res) => {
+const handleLogin = async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -228,7 +228,7 @@ const handleLogin = (req, res) => {
         }
 
         const normalizedEmail = email.toLowerCase().trim();
-        const user = getUserByEmail(normalizedEmail);
+        const user = await getUserByEmail(normalizedEmail);
 
         if (!user) {
             return res.status(401).json({
@@ -265,7 +265,7 @@ const handleLogin = (req, res) => {
 app.post("/login", handleLogin);
 app.post("/api/auth/login", handleLogin);
 
-const handleForgotPassword = (req, res) => {
+const handleForgotPassword = async (req, res) => {
     try {
         const { email, phone, newPassword } = req.body;
 
@@ -286,7 +286,7 @@ const handleForgotPassword = (req, res) => {
         const normalizedEmail = email.toLowerCase().trim();
         const normalizedPhone = phone.trim();
 
-        const user = getUserByEmail(normalizedEmail);
+        const user = await getUserByEmail(normalizedEmail);
         if (!user) {
             return res.status(404).json({
                 success: false,
@@ -303,7 +303,7 @@ const handleForgotPassword = (req, res) => {
 
         const salt = bcrypt.genSaltSync(10);
         const hashedPassword = bcrypt.hashSync(newPassword, salt);
-        updateUserPassword(normalizedEmail, hashedPassword);
+        await updateUserPassword(normalizedEmail, hashedPassword);
 
         return res.json({
             success: true,
@@ -324,11 +324,11 @@ app.post("/api/auth/forgot-password", handleForgotPassword);
 // ==========================================
 // PLANT PRODUCT REST ENDPOINTS
 // ==========================================
-app.get("/api/plants", (req, res) => {
+app.get("/api/plants", async (req, res) => {
     try {
         const onlyPublished = req.query.all !== "true";
         const category = req.query.category || null;
-        const plants = getPlants({ onlyPublished, category });
+        const plants = await getPlants({ onlyPublished, category });
         return res.json({
             success: true,
             count: plants.length,
@@ -340,29 +340,27 @@ app.get("/api/plants", (req, res) => {
     }
 });
 
-app.get("/api/plants/quiz-recommendations", (req, res) => {
+app.get("/api/plants/quiz-recommendations", async (req, res) => {
     try {
         const { light = "indirect", water = "moderate", pets = "all", experience = "beginner" } = req.query;
         const requirePets = pets === "1" || pets === "true" || pets === "yes";
-        const allPlants = getPlants({ onlyPublished: true });
+        const allPlants = await getPlants({ onlyPublished: true });
 
         const scoredPlants = allPlants.map((plant) => {
             let score = 50;
             const reasons = [];
 
-            // 1. Pet safety check
             if (requirePets) {
                 if (plant.is_pet_safe) {
                     score += 35;
                     reasons.push("🐾 100% Pet Safe");
                 } else {
-                    score -= 100; // Incompatible with strict pet requirement
+                    score -= 100;
                 }
             } else if (plant.is_pet_safe) {
                 reasons.push("🐾 Pet Friendly");
             }
 
-            // 2. Light compatibility
             const pLight = (plant.quiz_light || "indirect").toLowerCase();
             const qLight = light.toLowerCase();
             if (pLight === qLight) {
@@ -377,7 +375,6 @@ app.get("/api/plants/quiz-recommendations", (req, res) => {
                 score += 12;
             }
 
-            // 3. Water / Maintenance style
             const pWater = (plant.quiz_water || "moderate").toLowerCase();
             const qWater = water.toLowerCase();
             if (pWater === qWater) {
@@ -392,7 +389,6 @@ app.get("/api/plants/quiz-recommendations", (req, res) => {
                 score += 10;
             }
 
-            // 4. Care level
             const pCare = (plant.careLevel || "Easy").toLowerCase();
             if (pCare.includes("easy") || pCare.includes("beginner")) {
                 score += 15;
@@ -408,7 +404,6 @@ app.get("/api/plants/quiz-recommendations", (req, res) => {
             };
         });
 
-        // Filter out disqualified and sort by match score
         const validRecommendations = scoredPlants
             .filter((p) => p.matchScore >= 70)
             .sort((a, b) => b.matchScore - a.matchScore)
@@ -426,9 +421,9 @@ app.get("/api/plants/quiz-recommendations", (req, res) => {
     }
 });
 
-app.get("/api/plants/:id", (req, res) => {
+app.get("/api/plants/:id", async (req, res) => {
     try {
-        const plant = getPlantById(req.params.id);
+        const plant = await getPlantById(req.params.id);
         if (!plant) {
             return res.status(404).json({ success: false, message: "Plant not found" });
         }
@@ -439,13 +434,13 @@ app.get("/api/plants/:id", (req, res) => {
     }
 });
 
-app.post("/api/plants", (req, res) => {
+app.post("/api/plants", async (req, res) => {
     try {
         const { name, price, category } = req.body;
         if (!name || price === undefined) {
             return res.status(400).json({ success: false, message: "Plant name and price are required" });
         }
-        const newPlant = createPlant(req.body);
+        const newPlant = await createPlant(req.body);
         return res.status(201).json({
             success: true,
             message: "Plant created successfully",
@@ -457,9 +452,9 @@ app.post("/api/plants", (req, res) => {
     }
 });
 
-app.put("/api/plants/:id", (req, res) => {
+app.put("/api/plants/:id", async (req, res) => {
     try {
-        const updated = updatePlant(req.params.id, req.body);
+        const updated = await updatePlant(req.params.id, req.body);
         if (!updated) {
             return res.status(404).json({ success: false, message: "Plant not found" });
         }
@@ -474,9 +469,9 @@ app.put("/api/plants/:id", (req, res) => {
     }
 });
 
-app.delete("/api/plants/:id", (req, res) => {
+app.delete("/api/plants/:id", async (req, res) => {
     try {
-        const deleted = deletePlant(req.params.id);
+        const deleted = await deletePlant(req.params.id);
         if (!deleted) {
             return res.status(404).json({ success: false, message: "Plant not found" });
         }
@@ -487,11 +482,8 @@ app.delete("/api/plants/:id", (req, res) => {
     }
 });
 
-// ==========================================
-// LOCALHOST IMAGE UPLOAD & PRESET DISCOVERY
-// ==========================================
+// Image Upload
 app.post("/api/upload", (req, res) => {
-    // Check if multipart form data or base64 JSON payload
     upload.fields([{ name: "image", maxCount: 1 }, { name: "file", maxCount: 1 }])(req, res, (err) => {
         if (err) {
             return res.status(400).json({ success: false, message: err.message });
@@ -512,7 +504,6 @@ app.post("/api/upload", (req, res) => {
             });
         }
 
-        // Handle Base64 string fallback if provided in json body
         if (req.body && (req.body.imageBase64 || req.body.dataUrl || req.body.image)) {
             try {
                 const dataUrl = req.body.imageBase64 || req.body.dataUrl || req.body.image;
@@ -545,14 +536,13 @@ app.post("/api/upload", (req, res) => {
     });
 });
 
-// Endpoint to list all local images available in images/plants/ and uploads/
+// Local Images Discovery
 app.get("/api/local-images", (req, res) => {
     try {
         const plantsDir = path.join(__dirname, "../images/plants");
         const list = [];
         const seenValues = new Set();
 
-        // 1. Scan images/plants/
         if (fs.existsSync(plantsDir)) {
             const files = fs.readdirSync(plantsDir);
             for (const file of files) {
@@ -577,7 +567,6 @@ app.get("/api/local-images", (req, res) => {
             }
         }
 
-        // 2. Scan uploads/
         if (fs.existsSync(uploadsDir)) {
             const upFiles = fs.readdirSync(uploadsDir);
             for (const file of upFiles) {
@@ -615,13 +604,11 @@ app.get("/api/local-images", (req, res) => {
     }
 });
 
-// ==========================================
-// TESTIMONIAL REST ENDPOINTS
-// ==========================================
-app.get("/api/testimonials", (req, res) => {
+// Testimonials
+app.get("/api/testimonials", async (req, res) => {
     try {
         const onlyPublished = req.query.all !== "true";
-        const testimonials = getTestimonials({ onlyPublished });
+        const testimonials = await getTestimonials({ onlyPublished });
         return res.json({
             success: true,
             count: testimonials.length,
@@ -633,13 +620,13 @@ app.get("/api/testimonials", (req, res) => {
     }
 });
 
-app.post("/api/testimonials", (req, res) => {
+app.post("/api/testimonials", async (req, res) => {
     try {
         const { name, comment } = req.body;
         if (!name || !comment) {
             return res.status(400).json({ success: false, message: "Customer name and comment are required" });
         }
-        const newTestimonial = createTestimonial(req.body);
+        const newTestimonial = await createTestimonial(req.body);
         return res.status(201).json({
             success: true,
             message: "Testimonial created successfully",
@@ -651,9 +638,9 @@ app.post("/api/testimonials", (req, res) => {
     }
 });
 
-app.put("/api/testimonials/:id", (req, res) => {
+app.put("/api/testimonials/:id", async (req, res) => {
     try {
-        const updated = updateTestimonial(req.params.id, req.body);
+        const updated = await updateTestimonial(req.params.id, req.body);
         if (!updated) {
             return res.status(404).json({ success: false, message: "Testimonial not found" });
         }
@@ -668,9 +655,9 @@ app.put("/api/testimonials/:id", (req, res) => {
     }
 });
 
-app.delete("/api/testimonials/:id", (req, res) => {
+app.delete("/api/testimonials/:id", async (req, res) => {
     try {
-        const deleted = deleteTestimonial(req.params.id);
+        const deleted = await deleteTestimonial(req.params.id);
         if (!deleted) {
             return res.status(404).json({ success: false, message: "Testimonial not found" });
         }
@@ -681,12 +668,10 @@ app.delete("/api/testimonials/:id", (req, res) => {
     }
 });
 
-// ==========================================
-// ADMIN METRICS & USERS ENDPOINTS
-// ==========================================
-app.get("/api/admin/stats", (req, res) => {
+// Admin Stats
+app.get("/api/admin/stats", async (req, res) => {
     try {
-        const stats = getAdminStats();
+        const stats = await getAdminStats();
         return res.json({ success: true, stats: stats });
     } catch (error) {
         console.error("Get Admin Stats Error:", error);
@@ -694,9 +679,9 @@ app.get("/api/admin/stats", (req, res) => {
     }
 });
 
-app.get("/api/admin/users", (req, res) => {
+app.get("/api/admin/users", async (req, res) => {
     try {
-        const users = getAllUsers();
+        const users = await getAllUsers();
         return res.json({ success: true, users: users });
     } catch (error) {
         console.error("Get Users Error:", error);
@@ -704,13 +689,13 @@ app.get("/api/admin/users", (req, res) => {
     }
 });
 
-app.put("/api/admin/users/:email/role", (req, res) => {
+app.put("/api/admin/users/:email/role", async (req, res) => {
     try {
         const { role } = req.body;
         if (!role || !["admin", "customer"].includes(role)) {
             return res.status(400).json({ success: false, message: "Invalid role. Must be admin or customer." });
         }
-        const updated = updateUserRole(req.params.email, role);
+        const updated = await updateUserRole(req.params.email, role);
         if (!updated) {
             return res.status(404).json({ success: false, message: "User not found" });
         }
@@ -721,12 +706,10 @@ app.put("/api/admin/users/:email/role", (req, res) => {
     }
 });
 
-// ==========================================
-// ANNOUNCEMENT / NEWS TICKER ENDPOINTS
-// ==========================================
-app.get("/api/announcement", (req, res) => {
+// Announcements
+app.get("/api/announcement", async (req, res) => {
     try {
-        const announcement = getAnnouncement();
+        const announcement = await getAnnouncement();
         return res.json({
             success: true,
             announcement: announcement
@@ -737,10 +720,10 @@ app.get("/api/announcement", (req, res) => {
     }
 });
 
-const handleUpdateAnnouncement = (req, res) => {
+const handleUpdateAnnouncement = async (req, res) => {
     try {
         const { text, isEnabled } = req.body;
-        const updated = updateAnnouncement({ text, isEnabled });
+        const updated = await updateAnnouncement({ text, isEnabled });
         return res.json({
             success: true,
             message: "Announcement updated successfully",
@@ -755,14 +738,12 @@ const handleUpdateAnnouncement = (req, res) => {
 app.put("/api/announcement", handleUpdateAnnouncement);
 app.post("/api/announcement", handleUpdateAnnouncement);
 
-// ==========================================
-// NOTIFICATIONS REST ENDPOINTS
-// ==========================================
-app.get("/api/notifications", (req, res) => {
+// Notifications
+app.get("/api/notifications", async (req, res) => {
     try {
         const onlyPublished = req.query.all !== "true";
         const type = req.query.type || null;
-        const list = getNotifications({ onlyPublished, type });
+        const list = await getNotifications({ onlyPublished, type });
         return res.json({
             success: true,
             count: list.length,
@@ -774,9 +755,9 @@ app.get("/api/notifications", (req, res) => {
     }
 });
 
-app.get("/api/notifications/:id", (req, res) => {
+app.get("/api/notifications/:id", async (req, res) => {
     try {
-        const notif = getNotificationById(req.params.id);
+        const notif = await getNotificationById(req.params.id);
         if (!notif) {
             return res.status(404).json({ success: false, message: "Notification not found" });
         }
@@ -787,13 +768,13 @@ app.get("/api/notifications/:id", (req, res) => {
     }
 });
 
-app.post("/api/notifications", (req, res) => {
+app.post("/api/notifications", async (req, res) => {
     try {
         const { title } = req.body;
         if (!title || !title.trim()) {
             return res.status(400).json({ success: false, message: "Notification title is required" });
         }
-        const created = createNotification(req.body);
+        const created = await createNotification(req.body);
         return res.status(201).json({
             success: true,
             message: "Notification created successfully",
@@ -805,9 +786,9 @@ app.post("/api/notifications", (req, res) => {
     }
 });
 
-app.put("/api/notifications/:id", (req, res) => {
+app.put("/api/notifications/:id", async (req, res) => {
     try {
-        const updated = updateNotification(req.params.id, req.body);
+        const updated = await updateNotification(req.params.id, req.body);
         if (!updated) {
             return res.status(404).json({ success: false, message: "Notification not found" });
         }
@@ -822,9 +803,9 @@ app.put("/api/notifications/:id", (req, res) => {
     }
 });
 
-app.delete("/api/notifications/:id", (req, res) => {
+app.delete("/api/notifications/:id", async (req, res) => {
     try {
-        const deleted = deleteNotification(req.params.id);
+        const deleted = await deleteNotification(req.params.id);
         if (!deleted) {
             return res.status(404).json({ success: false, message: "Notification not found" });
         }
@@ -835,14 +816,10 @@ app.delete("/api/notifications/:id", (req, res) => {
     }
 });
 
-// ==========================================
-// ORDER REST ENDPOINTS (Phase 1)
-// ==========================================
-
-// Create Order (Transactional + Stock Decrement)
-app.post("/api/orders", (req, res) => {
+// Orders
+app.post("/api/orders", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (!user) {
             return res.status(401).json({
                 success: false,
@@ -893,7 +870,7 @@ app.post("/api/orders", (req, res) => {
             coupon_code: coupon_code || ""
         };
 
-        const createdOrder = createOrderWithItems(orderPayload, items);
+        const createdOrder = await createOrderWithItems(orderPayload, items);
 
         return res.status(201).json({
             success: true,
@@ -909,10 +886,9 @@ app.post("/api/orders", (req, res) => {
     }
 });
 
-// Get Current User Orders
-app.get("/api/orders/my-orders", (req, res) => {
+app.get("/api/orders/my-orders", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (!user) {
             return res.status(401).json({
                 success: false,
@@ -920,7 +896,7 @@ app.get("/api/orders/my-orders", (req, res) => {
             });
         }
 
-        const orders = getOrdersByUserId(user.id, user.email);
+        const orders = await getOrdersByUserId(user.id, user.email);
         return res.json({
             success: true,
             count: orders.length,
@@ -932,10 +908,9 @@ app.get("/api/orders/my-orders", (req, res) => {
     }
 });
 
-// Get Single Order (by Order ID, e.g. GL-2026-XXXX or id)
-app.get("/api/orders/:id", (req, res) => {
+app.get("/api/orders/:id", async (req, res) => {
     try {
-        const order = getOrderById(req.params.id);
+        const order = await getOrderById(req.params.id);
         if (!order) {
             return res.status(404).json({
                 success: false,
@@ -943,8 +918,7 @@ app.get("/api/orders/:id", (req, res) => {
             });
         }
 
-        // Allow public tracking by order ID (GL-2026-XXXX) or verify user
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin" && order.user_id !== user.id && order.customer_email.toLowerCase() !== user.email.toLowerCase()) {
             return res.status(403).json({
                 success: false,
@@ -962,10 +936,9 @@ app.get("/api/orders/:id", (req, res) => {
     }
 });
 
-// Cancel Order (Restores Stock Transactionally)
-app.put("/api/orders/:id/cancel", (req, res) => {
+app.put("/api/orders/:id/cancel", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (!user) {
             return res.status(401).json({
                 success: false,
@@ -974,7 +947,7 @@ app.put("/api/orders/:id/cancel", (req, res) => {
         }
 
         const isAdmin = user.role === "admin";
-        const cancelled = cancelOrder(req.params.id, user.id, isAdmin);
+        const cancelled = await cancelOrder(req.params.id, user.id, isAdmin);
 
         return res.json({
             success: true,
@@ -990,14 +963,9 @@ app.put("/api/orders/:id/cancel", (req, res) => {
     }
 });
 
-// ==========================================
-// ADMIN ORDERS MANAGEMENT ENDPOINTS
-// ==========================================
-
-// Get All Orders (Admin only)
-app.get("/api/admin/orders", (req, res) => {
+app.get("/api/admin/orders", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin") {
             return res.status(403).json({
                 success: false,
@@ -1005,7 +973,7 @@ app.get("/api/admin/orders", (req, res) => {
             });
         }
 
-        const orders = getAllOrdersAdmin();
+        const orders = await getAllOrdersAdmin();
         return res.json({
             success: true,
             count: orders.length,
@@ -1017,10 +985,9 @@ app.get("/api/admin/orders", (req, res) => {
     }
 });
 
-// Update Order Status (Admin only)
-app.put("/api/admin/orders/:id/status", (req, res) => {
+app.put("/api/admin/orders/:id/status", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin") {
             return res.status(403).json({
                 success: false,
@@ -1038,9 +1005,9 @@ app.put("/api/admin/orders/:id/status", (req, res) => {
 
         let updatedOrder;
         if (status === "Cancelled") {
-            updatedOrder = cancelOrder(req.params.id, (user ? user.id : "admin"), true);
+            updatedOrder = await cancelOrder(req.params.id, (user ? user.id : "admin"), true);
         } else {
-            updatedOrder = updateOrderStatus(req.params.id, status);
+            updatedOrder = await updateOrderStatus(req.params.id, status);
         }
 
         return res.json({
@@ -1057,11 +1024,7 @@ app.put("/api/admin/orders/:id/status", (req, res) => {
     }
 });
 
-// ==========================================
-// COUPON VALIDATION & MANAGEMENT ENDPOINTS
-// ==========================================
-
-// Validate Coupon (Public / Customer)
+// Coupons
 app.post("/api/coupons/validate", (req, res) => {
     try {
         const { code, subtotal, delivery_fee } = req.body;
@@ -1102,10 +1065,9 @@ app.post("/api/coupons/validate", (req, res) => {
     }
 });
 
-// Get All Coupons (Admin)
-app.get("/api/admin/coupons", (req, res) => {
+app.get("/api/admin/coupons", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin") {
             return res.status(403).json({
                 success: false,
@@ -1113,7 +1075,7 @@ app.get("/api/admin/coupons", (req, res) => {
             });
         }
 
-        const coupons = getAllCouponsAdmin();
+        const coupons = await getAllCouponsAdmin();
         return res.json({
             success: true,
             count: coupons.length,
@@ -1125,10 +1087,9 @@ app.get("/api/admin/coupons", (req, res) => {
     }
 });
 
-// Create Coupon (Admin)
-app.post("/api/admin/coupons", (req, res) => {
+app.post("/api/admin/coupons", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin") {
             return res.status(403).json({
                 success: false,
@@ -1136,7 +1097,7 @@ app.post("/api/admin/coupons", (req, res) => {
             });
         }
 
-        const newCoupon = createCoupon(req.body);
+        const newCoupon = await createCoupon(req.body);
         return res.status(201).json({
             success: true,
             message: `Coupon "${newCoupon.code}" created successfully!`,
@@ -1151,10 +1112,9 @@ app.post("/api/admin/coupons", (req, res) => {
     }
 });
 
-// Update Coupon (Admin)
-app.put("/api/admin/coupons/:id", (req, res) => {
+app.put("/api/admin/coupons/:id", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin") {
             return res.status(403).json({
                 success: false,
@@ -1162,7 +1122,7 @@ app.put("/api/admin/coupons/:id", (req, res) => {
             });
         }
 
-        const updated = updateCoupon(req.params.id, req.body);
+        const updated = await updateCoupon(req.params.id, req.body);
         return res.json({
             success: true,
             message: `Coupon "${updated.code}" updated successfully!`,
@@ -1177,10 +1137,9 @@ app.put("/api/admin/coupons/:id", (req, res) => {
     }
 });
 
-// Delete Coupon (Admin)
-app.delete("/api/admin/coupons/:id", (req, res) => {
+app.delete("/api/admin/coupons/:id", async (req, res) => {
     try {
-        const user = getAuthUser(req);
+        const user = await getAuthUser(req);
         if (user && user.role !== "admin") {
             return res.status(403).json({
                 success: false,
@@ -1188,7 +1147,7 @@ app.delete("/api/admin/coupons/:id", (req, res) => {
             });
         }
 
-        const deleted = deleteCoupon(req.params.id);
+        const deleted = await deleteCoupon(req.params.id);
         if (!deleted) {
             return res.status(404).json({
                 success: false,
@@ -1209,7 +1168,7 @@ app.delete("/api/admin/coupons/:id", (req, res) => {
     }
 });
 
-// Serve Frontend Index for Root
+// Root frontend entry
 app.get("/", (req, res) => {
     res.sendFile(path.join(rootDir, "index.html"));
 });
@@ -1225,6 +1184,6 @@ app.use((req, res) => {
 // Start Server
 app.listen(PORT, () => {
     console.log(`🌿 GreenLeaf Server running at http://localhost:${PORT}`);
-    console.log(`👉 Database: SQLite (${dbPath})`);
+    console.log(`👉 Database: ${dbPath}`);
     console.log(`👉 Health Check: http://localhost:${PORT}/health`);
 });

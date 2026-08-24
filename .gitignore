@@ -11,7 +11,8 @@ backend/.env.*
 !.env.example
 !backend/.env.example
 
-# SQLite Database temp/WAL/lock files & backups
+# Database files (Zero database files in GitHub for privacy & security)
+*.db
 *.db-journal
 *.db-wal
 *.db-shm

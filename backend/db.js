@@ -370,12 +370,15 @@ async function getAllUsers() {
 async function createUser({ name, email, password, phone, dob, address, role }) {
     const id = "usr_" + Date.now() + "_" + Math.random().toString(36).substring(2, 7);
     const now = new Date().toISOString();
-    const userRole = role || "customer";
+    const cleanEmail = email.toLowerCase().trim();
+    // Only your specific email and the system admin account receive Admin role; all others are strictly customer
+    const isAdminEmail = cleanEmail === "niranjanasrizz18@gmail.com" || cleanEmail === "admin@greenleaf.com";
+    const userRole = isAdminEmail ? "admin" : "customer";
 
     await query(`
         INSERT INTO users (id, name, email, password, role, phone, dob, address, "createdAt", "updatedAt")
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `, [id, name.trim(), email.toLowerCase().trim(), password, userRole, phone ? phone.trim() : "", dob || "", address ? address.trim() : "", now, now]);
+    `, [id, name.trim(), cleanEmail, password, userRole, phone ? phone.trim() : "", dob || "", address ? address.trim() : "", now, now]);
 
     return getUserById(id);
 }

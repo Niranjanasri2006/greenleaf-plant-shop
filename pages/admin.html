@@ -1167,9 +1167,55 @@
         </div>
     </div>
 
+    <!-- ================= ADMIN AUTH MODAL ================= -->
+    <div class="admin-modal-overlay" id="adminAuthModal" style="display: none; z-index: 99999; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); position: fixed; inset: 0; align-items: center; justify-content: center; padding: 20px;">
+        <div class="admin-modal-box" style="max-width: 440px; width: 100%; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); padding: 32px 28px; background: white; text-align: left;">
+            <div style="text-align: center; margin-bottom: 24px;">
+                <div style="width: 64px; height: 64px; border-radius: 50%; background: #e8f5e9; color: #2f7d32; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 style="font-size: 22px; font-weight: 800; color: #1e293b; margin-bottom: 6px;">GreenLeaf Admin Access</h3>
+                <p style="font-size: 13.5px; color: #64748b; margin: 0;">Please sign in with an Admin account to manage store operations.</p>
+            </div>
+
+            <form id="adminLoginForm" onsubmit="event.preventDefault(); handleAdminModalLogin();">
+                <div style="margin-bottom: 16px;">
+                    <label style="display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px;">Admin Email Address</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-envelope" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="email" id="adminLoginEmail" placeholder="admin@greenleaf.com or niranjanasrizz18@gmail.com" required style="width: 100%; padding: 12px 14px 12px 40px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 6px;">Password</label>
+                    <div style="position: relative;">
+                        <i class="fa-solid fa-lock" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8;"></i>
+                        <input type="password" id="adminLoginPassword" placeholder="Enter password (e.g. 123456)" required style="width: 100%; padding: 12px 14px 12px 40px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 14px; outline: none; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div id="adminLoginErrorMsg" style="display: none; padding: 10px 14px; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 13px; font-weight: 600; margin-bottom: 16px; text-align: center;"></div>
+
+                <button type="submit" id="adminLoginSubmitBtn" style="width: 100%; padding: 13px; background: #2f7d32; color: white; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.2s;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In to Admin Panel
+                </button>
+
+                <div style="text-align: center; margin-top: 18px;">
+                    <a href="../index.html" style="font-size: 13px; color: #64748b; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-arrow-left"></i> Return to Store Homepage
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="adminToastContainer" class="admin-toast-container"></div>
+
     <!-- JavaScript -->
-    <script src="../js/script.js?v=3"></script>
-    <script src="../js/admin.js?v=1"></script>
+    <script src="../js/script.js?v=4"></script>
+    <script src="../js/admin.js?v=2"></script>
 </body>
 
 </html>

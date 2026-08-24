@@ -6,39 +6,75 @@ const API_BASE_URL = (typeof window !== "undefined" && window.API_BASE_URL)
     ? window.API_BASE_URL
     : (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
 
-document.addEventListener("DOMContentLoaded", function () {
-    // 1. Guard check for admin authentication
-    const user = getCurrentUser();
-    if (!user || user.role !== "admin") {
-        showToast("Access Denied: Admin privileges required.", "error");
-        setTimeout(function () {
-            window.location.href = "../index.html";
-        }, 1200);
-        return;
+function getAdminAuthHeaders() {
+    const token = typeof getToken === "function" ? getToken() : localStorage.getItem("greenleafToken");
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : (function() {
+        try { return JSON.parse(localStorage.getItem("greenleafUser") || "null"); } catch(e) { return null; }
+    })();
+    const headers = { "Content-Type": "application/json" };
+    if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
     }
+    if (user && user.id) {
+        headers["x-user-id"] = user.id;
+    }
+    if (user && user.email) {
+        headers["x-user-email"] = user.email;
+    }
+    return headers;
+}
 
+function logoutUser() {
+    if (typeof clearToken === "function") clearToken();
+    else localStorage.removeItem("greenleafToken");
+
+    if (typeof clearCurrentUser === "function") clearCurrentUser();
+    else localStorage.removeItem("greenleafUser");
+
+    localStorage.removeItem("greenleafToken");
+    localStorage.removeItem("greenleafUser");
+
+    window.location.href = "../index.html";
+}
+
+let isDashboardInitialized = false;
+
+function initAdminDashboard(user) {
     // Set admin user name tag
     const adminUserTag = document.getElementById("adminUserTag");
-    if (adminUserTag && user.name) {
+    if (adminUserTag && user && user.name) {
         adminUserTag.textContent = user.name.split(" ")[0] + " (Admin)";
     }
 
-    // Admin Logout button
-    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
-    if (adminLogoutBtn) {
-        adminLogoutBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            logoutUser();
-        });
+    // Hide auth modal
+    const authModal = document.getElementById("adminAuthModal");
+    if (authModal) {
+        authModal.style.display = "none";
     }
 
-    // Initialize custom dropdowns
-    initCustomDropdowns();
+    if (!isDashboardInitialized) {
+        isDashboardInitialized = true;
 
-    // 2. Setup Tab Switching
-    setupAdminTabs();
+        // Initialize custom dropdowns
+        initCustomDropdowns();
 
-    // 3. Load Data
+        // 2. Setup Tab Switching
+        setupAdminTabs();
+
+        // 3. Setup Modals and Event Listeners
+        setupPlantModalEvents();
+        setupPlantImageHandlers();
+        setupLocalGalleryPicker();
+        setupTestimonialModalEvents();
+        setupNotificationModalEvents();
+        setupCouponModalEvents();
+        setupSearchFilters();
+        setupOrderSearchFilters();
+        setupCouponSearchFilters();
+        setupAnnouncementEvents();
+    }
+
+    // Load Live Data
     loadAdminStats();
     loadAdminOrders();
     loadAdminCoupons();
@@ -47,18 +83,101 @@ document.addEventListener("DOMContentLoaded", function () {
     loadAdminCustomers();
     loadAdminAnnouncement();
     loadAdminNotifications();
+}
 
-    // 4. Setup Modals and Event Listeners
-    setupPlantModalEvents();
-    setupPlantImageHandlers();
-    setupLocalGalleryPicker();
-    setupTestimonialModalEvents();
-    setupNotificationModalEvents();
-    setupCouponModalEvents();
-    setupSearchFilters();
-    setupOrderSearchFilters();
-    setupCouponSearchFilters();
-    setupAnnouncementEvents();
+function promptAdminLogin() {
+    const authModal = document.getElementById("adminAuthModal");
+    if (authModal) {
+        authModal.style.display = "flex";
+    }
+}
+
+async function handleAdminModalLogin() {
+    const emailInput = document.getElementById("adminLoginEmail");
+    const passwordInput = document.getElementById("adminLoginPassword");
+    const errorEl = document.getElementById("adminLoginErrorMsg");
+    const submitBtn = document.getElementById("adminLoginSubmitBtn");
+
+    const email = emailInput ? emailInput.value.trim() : "";
+    const password = passwordInput ? passwordInput.value : "";
+
+    if (!email || !password) {
+        if (errorEl) {
+            errorEl.textContent = "Please enter both email and password.";
+            errorEl.style.display = "block";
+        }
+        return;
+    }
+
+    if (errorEl) errorEl.style.display = "none";
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+    }
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (data.success && data.user) {
+            if (data.user.role !== "admin") {
+                if (errorEl) {
+                    errorEl.textContent = "Access Denied: This account is a regular customer and does not have Admin privileges.";
+                    errorEl.style.display = "block";
+                }
+                return;
+            }
+
+            if (typeof setToken === "function" && data.token) setToken(data.token);
+            else if (data.token) localStorage.setItem("greenleafToken", data.token);
+
+            if (typeof setCurrentUser === "function") setCurrentUser(data.user);
+            else localStorage.setItem("greenleafUser", JSON.stringify(data.user));
+
+            showToast(`Welcome, ${data.user.name.split(" ")[0]}! Admin access granted 🌿`, "success");
+            initAdminDashboard(data.user);
+        } else {
+            if (errorEl) {
+                errorEl.textContent = data.message || "Invalid email or password.";
+                errorEl.style.display = "block";
+            }
+        }
+    } catch (err) {
+        console.error("Admin login error:", err);
+        if (errorEl) {
+            errorEl.textContent = "Network error connecting to server. Please try again.";
+            errorEl.style.display = "block";
+        }
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In to Admin Panel';
+        }
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const adminLogoutBtn = document.getElementById("adminLogoutBtn");
+    if (adminLogoutBtn) {
+        adminLogoutBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            logoutUser();
+        });
+    }
+
+    const user = typeof getCurrentUser === "function" ? getCurrentUser() : (function() {
+        try { return JSON.parse(localStorage.getItem("greenleafUser") || "null"); } catch(e) { return null; }
+    })();
+
+    if (user && user.role === "admin") {
+        initAdminDashboard(user);
+    } else {
+        promptAdminLogin();
+    }
 });
 
 /* =====================================================
@@ -126,7 +245,7 @@ function setupAdminTabs() {
 let cachedStats = {};
 
 function loadAdminStats() {
-    fetch(`${API_BASE_URL}/api/admin/stats`)
+    fetch(`${API_BASE_URL}/api/admin/stats`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success && data.stats) {
@@ -167,7 +286,7 @@ function loadAdminPlants() {
     const tableBody = document.getElementById("adminPlantsTableBody");
     if (!tableBody) return;
 
-    fetch(`${API_BASE_URL}/api/plants?all=true`)
+    fetch(`${API_BASE_URL}/api/plants?all=true`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success) {
@@ -992,7 +1111,7 @@ function loadAdminTestimonials() {
     const tableBody = document.getElementById("adminTestimonialsTableBody");
     if (!tableBody) return;
 
-    fetch(`${API_BASE_URL}/api/testimonials?all=true`)
+    fetch(`${API_BASE_URL}/api/testimonials?all=true`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success) {
@@ -1254,7 +1373,7 @@ function loadAdminCustomers() {
     const tableBody = document.getElementById("adminCustomersTableBody");
     if (!tableBody) return;
 
-    fetch(`${API_BASE_URL}/api/admin/users`)
+    fetch(`${API_BASE_URL}/api/admin/users`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success) {
@@ -1600,7 +1719,7 @@ function loadAdminAnnouncement() {
     const textInput = document.getElementById("adminAnnText");
     if (!enabledInput || !textInput) return;
 
-    fetch(`${API_BASE_URL}/api/announcement`)
+    fetch(`${API_BASE_URL}/api/announcement`, { headers: getAdminAuthHeaders() })
         .then(function (res) {
             return res.json();
         })
@@ -1890,7 +2009,7 @@ function loadAdminNotifications() {
     const tableBody = document.getElementById("adminNotificationsTableBody");
     if (!tableBody) return;
 
-    fetch(`${API_BASE_URL}/api/notifications?all=true`)
+    fetch(`${API_BASE_URL}/api/notifications?all=true`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success) {
@@ -2351,7 +2470,7 @@ function loadAdminOrders() {
     const tableBody = document.getElementById("adminOrdersTableBody");
     if (!tableBody) return;
 
-    fetch(`${API_BASE_URL}/api/admin/orders`)
+    fetch(`${API_BASE_URL}/api/admin/orders`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success && Array.isArray(data.orders)) {
@@ -2567,7 +2686,7 @@ function loadAdminCoupons() {
     const tableBody = document.getElementById("adminCouponsTableBody");
     if (!tableBody) return;
 
-    fetch(`${API_BASE_URL}/api/admin/coupons`)
+    fetch(`${API_BASE_URL}/api/admin/coupons`, { headers: getAdminAuthHeaders() })
         .then((res) => res.json())
         .then((data) => {
             if (data.success && Array.isArray(data.coupons)) {

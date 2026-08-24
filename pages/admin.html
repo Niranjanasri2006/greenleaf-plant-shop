@@ -16,6 +16,41 @@
     <link rel="stylesheet" href="../css/style.css?v=3">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Immediate Tab Switcher Engine -->
+    <script>
+        function switchAdminTab(targetTabId) {
+            if (!targetTabId) return;
+            var targetId = targetTabId;
+            if (!targetId.endsWith("Tab")) {
+                targetId = targetId + "Tab";
+            }
+            var tabs = document.querySelectorAll(".admin-tab");
+            var contents = document.querySelectorAll(".admin-tab-content");
+
+            for (var i = 0; i < tabs.length; i++) {
+                var t = tabs[i];
+                var dataTab = t.getAttribute("data-tab");
+                if (dataTab === targetId || dataTab === targetTabId) {
+                    t.classList.add("active");
+                } else {
+                    t.classList.remove("active");
+                }
+            }
+
+            for (var j = 0; j < contents.length; j++) {
+                var c = contents[j];
+                if (c.id === targetId || c.id === targetTabId) {
+                    c.classList.add("active");
+                    c.style.display = "block";
+                } else {
+                    c.classList.remove("active");
+                    c.style.display = "none";
+                }
+            }
+        }
+        window.switchAdminTab = switchAdminTab;
+    </script>
 </head>
 
 <body class="admin-page-body">

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Wishlist | GreenLeaf</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .wishlist-page {
+            padding: 60px 6% 70px;
+            min-height: 70vh;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .wishlist-grid.is-empty {
+            display: flex;
+            justify-content: center;
+        }
+
+        .wishlist-card {
+            background: white;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: #c4ddc1;
+        }
+
+        .wishlist-image {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            background: radial-gradient(circle, #ffffff 40%, #edf5eb 100%);
+        }
+
+        .wishlist-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .wishlist-card:hover .wishlist-image img {
+            transform: scale(1.05);
+        }
+
+        .wishlist-content {
+            padding: 18px 20px;
+        }
+
+        .wishlist-content small {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+
+        .wishlist-content h3 {
+            color: var(--dark);
+            margin: 4px 0 8px;
+            font-size: 17.5px;
+            font-weight: 700;
+        }
+
+        .wishlist-price {
+            color: var(--dark);
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .wishlist-cart-btn,
+        .wishlist-remove-btn {
+            flex: 1;
+            border: none;
+            padding: 10px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12.5px;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .wishlist-cart-btn {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 6px rgba(47, 125, 50, 0.20);
+        }
+
+        .wishlist-cart-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(47, 125, 50, 0.28);
+        }
+
+        .wishlist-cart-btn:active {
+            transform: scale(0.96);
+        }
+
+        .wishlist-remove-btn {
+            background: #fdf2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .wishlist-remove-btn:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .wishlist-remove-btn:active {
+            transform: scale(0.96);
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-wishlist i {
+            font-size: 55px;
+            color: #9ab493;
+            margin-bottom: 20px;
+        }
+
+        .empty-wishlist h2 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .empty-wishlist p {
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 26px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(47, 125, 50, 0.20);
+            transition: all 0.2s ease;
+        }
+
+        .shop-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(47, 125, 50, 0.28);
+        }
+
+        @media (max-width: 1000px) {
+
+            .wishlist-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .wishlist-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 450px) {
+
+            .wishlist-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <span>
+                GreenLeaf
+            </span>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="plants.html">
+                Plants
+            </a>
+
+            <a href="categories.html">
+                Categories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="header-icons">
+
+
+            <!-- Search -->
+
+            <a href="plants.html" title="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </a>
+
+
+            <!-- Notifications -->
+
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-count" id="notificationCountBadge"></span>
+
+                </button>
+
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+
+                    <div class="notification-dropdown-header">
+
+                        <div class="notif-header-title">
+
+                            <i class="fa-solid fa-bell"></i>
+
+                            <span>Notifications</span>
+
+                        </div>
+
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+
+                        </button>
+
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+
+                        <!-- Dynamically populated from API -->
+
+                    </div>
+
+                    <div class="notification-dropdown-footer">
+
+                        <span>GreenLeaf Store Updates 🌿</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Wishlist -->
+
+            <a href="wishlist.html" class="nav-icon" title="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span class="wishlist-count"></span>
+
+            </a>
+
+
+            <!-- Cart -->
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <!-- Login -->
+            <a href="login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- =================================================
+     WISHLIST
+     ================================================= -->
+
+    <!-- ================= PAGE HERO ================= -->
+
+    <section class="page-header">
+
+        <div class="section-heading">
+
+            <p>
+                YOUR FAVOURITES
+            </p>
+
+            <h2>
+                My Wishlist
+            </h2>
+
+            <span>
+                Save your favourite plants here and find them easily later.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <main class="wishlist-page">
+
+        <!-- Javascript will insert products here -->
+
+        <div class="wishlist-grid" id="wishlistContainer">
+        </div>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+
+        <div class="footer-container">
+
+
+            <!-- Footer About -->
+
+            <div class="footer-column">
+
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    GreenLeaf
+
+                </div>
+
+
+                <p>
+
+                    Your online destination for beautiful,
+
+                    healthy and affordable plants.
+
+                </p>
+
+
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+
+                <a href="plants.html">
+                    Plants
+                </a>
+
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Customer Service -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Customer Service
+                </h3>
+
+
+                <a href="login.html">
+                    My Account
+                </a>
+
+
+                <a href="cart.html">
+                    My Cart
+                </a>
+
+
+                <a href="#">
+                    Wishlist
+                </a>
+
+
+                <a href="contact.html">
+                    Help Center
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Tamil Nadu, India
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@greenleaf.com
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 GreenLeaf. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- COMMON SCRIPT -->
+
+    <script src="../js/script.js?v=2"></script>
+
+
+    <!-- WISHLIST PAGE SCRIPT -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayWishlist();
+
+            }
+        );
+
+
+        function displayWishlist() {
+
+            const container =
+                document.getElementById(
+                    "wishlistContainer"
+                );
+
+
+            const wishlist =
+                getWishlist();
+
+
+            if (wishlist.length === 0) {
+
+                container.classList.add("is-empty");
+
+                container.innerHTML = `
+
+            <div class="empty-wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <h2>Your Wishlist is Empty</h2>
+
+                <p>
+                    Save your favourite plants here
+                    and find them easily later.
+                </p>
+
+                <a
+                    href="plants.html"
+                    class="shop-btn">
+
+                    Explore Plants
+
+                </a>
+
+            </div>
+
+        `;
+
+                return;
+
+            }
+
+
+            container.classList.remove("is-empty");
+
+            container.innerHTML = "";
+
+
+            wishlist.forEach(function (product) {
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "wishlist-card";
+
+
+                card.innerHTML = `
+
+            <div class="wishlist-image">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}">
+
+            </div>
+
+
+            <div class="wishlist-content">
+
+                <small>
+                    ${product.category || "Plant"}
+                </small>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <div class="wishlist-price">
+                    ₹${product.price}
+                </div>
+
+
+                <div class="wishlist-actions">
+
+                    <button
+                        class="wishlist-cart-btn"
+                        onclick='addProductToCart(${JSON.stringify(product)})'>
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+
+                        Add to Cart
+
+                    </button>
+
+
+                    <button
+                        class="wishlist-remove-btn"
+                        onclick='removeWishlistItem("${product.id}")'>
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+                container.appendChild(card);
+
+            });
+
+        }
+
+
+        function removeWishlistItem(id) {
+
+            removeFromWishlist(id);
+
+            displayWishlist();
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

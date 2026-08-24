@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenLeaf | Our Plants</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <!-- Logo -->
+        <a href="../index.html" class="logo">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <span>
+                GreenLeaf
+            </span>
+
+        </a>
+
+
+        <!-- Navigation -->
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="plants.html" class="active">
+                Plants
+            </a>
+
+            <a href="categories.html">
+                Categories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <!-- Header Icons -->
+        <div class="header-icons">
+
+            <!-- Search -->
+            <a href="plants.html" title="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </a>
+
+            <!-- Notifications -->
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-count" id="notificationCountBadge"></span>
+                </button>
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+                    <div class="notification-dropdown-header">
+                        <div class="notif-header-title">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Dynamically populated from API -->
+                    </div>
+                    <div class="notification-dropdown-footer">
+                        <span>GreenLeaf Store Updates 🌿</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wishlist -->
+            <a href="wishlist.html" title="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span class="wishlist-count"></span>
+
+            </a>
+
+
+            <!-- Cart -->
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <!-- Login -->
+            <a href="login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= PAGE HERO ================= -->
+
+    <section class="plants-page-header">
+
+        <div class="section-heading">
+
+            <p>
+                GREENLEAF COLLECTION
+            </p>
+
+            <h1>
+                Our Plants
+            </h1>
+
+            <span>
+                Discover beautiful plants for your home and garden.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PLANTS GRID ================= -->
+
+    <section class="plants-grid-section">
+
+        <!-- ================= FILTER TOOLBAR (mobile toggle + sort) ================= -->
+        <div class="plants-toolbar">
+
+            <button type="button" class="filter-toggle-btn" id="filterToggleBtn">
+                <i class="fa-solid fa-sliders"></i>
+                Filters
+            </button>
+
+            <span class="results-count" id="resultsCount"></span>
+
+            <div class="sort-wrap">
+                <label for="sortSelect">Sort by</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="default">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="rating">Customer Rating</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="plants-layout">
+
+            <!-- ================= FILTER SIDEBAR ================= -->
+            <aside class="filter-sidebar" id="filterSidebar">
+
+                <div class="filter-sidebar-head">
+                    <h3>Filters</h3>
+                    <button type="button" class="clear-filters-btn" id="clearFiltersBtn">Clear All</button>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Category</h4>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="category-filter" value="indoor">
+                        <span>Indoor Plant</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="category-filter" value="outdoor">
+                        <span>Outdoor Plant</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="category-filter" value="flowering">
+                        <span>Flowering Plant</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="checkbox" class="category-filter" value="medicinal">
+                        <span>Medicinal Plant</span>
+                    </label>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Price</h4>
+
+                    <label class="filter-option">
+                        <input type="radio" name="priceFilter" class="price-filter" value="all" checked>
+                        <span>All Prices</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="radio" name="priceFilter" class="price-filter" value="0-200">
+                        <span>Under ₹200</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="radio" name="priceFilter" class="price-filter" value="200-400">
+                        <span>₹200 - ₹400</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="radio" name="priceFilter" class="price-filter" value="400-600">
+                        <span>₹400 - ₹600</span>
+                    </label>
+
+                    <label class="filter-option">
+                        <input type="radio" name="priceFilter" class="price-filter" value="600-99999">
+                        <span>Above ₹600</span>
+                    </label>
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h4 class="filter-title">Customer Rating</h4>
+
+                    <label class="filter-option rating-option">
+                        <input type="radio" name="ratingFilter" class="rating-filter" value="0" checked>
+                        <span>All Ratings</span>
+                    </label>
+
+                    <label class="filter-option rating-option">
+                        <input type="radio" name="ratingFilter" class="rating-filter" value="4">
+                        <span class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span>&amp; above</span>
+                    </label>
+
+                    <label class="filter-option rating-option">
+                        <input type="radio" name="ratingFilter" class="rating-filter" value="3">
+                        <span class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span>&amp; above</span>
+                    </label>
+
+                    <label class="filter-option rating-option">
+                        <input type="radio" name="ratingFilter" class="rating-filter" value="2">
+                        <span class="rating-stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span>&amp; above</span>
+                    </label>
+                </div>
+
+            </aside>
+
+
+            <div class="plant-container">
+
+
+                <!-- ================= PLANT 1 ================= -->
+
+                <div class="plant-card" data-category="indoor" data-price="299" data-rating="4.5">
+
+                    <button class="wishlist-btn">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <div class="plant-image">
+
+                        <img src="../images/plants/money-plant.jpeg" alt="Money Plant">
+
+                    </div>
+
+
+                    <div class="plant-info">
+
+                        <small>
+                            Indoor Plant
+                        </small>
+
+                        <h3>
+                            Money Plant
+                        </h3>
+
+
+                        <div class="rating">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+
+                            <span>
+                                (4.5)
+                            </span>
+
+                        </div>
+
+
+                        <div class="plant-bottom">
+
+                            <strong>
+                                ₹299
+                            </strong>
+
+
+                            <button class="add-cart-btn">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="plant-card" data-category="indoor" data-price="449" data-rating="5.0">
+
+                    <button class="wishlist-btn">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <div class="plant-image">
+
+                        <img src="../images/plants/snake-plant.jpeg" alt="Snake Plant">
+
+                    </div>
+
+
+                    <div class="plant-info">
+
+                        <small>
+                            Indoor Plant
+                        </small>
+
+                        <h3>
+                            Snake Plant
+                        </h3>
+
+
+                        <div class="rating">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+
+                            <span>
+                                (5.0)
+                            </span>
+
+                        </div>
+
+
+                        <div class="plant-bottom">
+
+                            <strong>
+                                ₹449
+                            </strong>
+
+
+                            <button class="add-cart-btn">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="plant-card" data-category="outdoor" data-price="399" data-rating="4.0">
+
+                    <button class="wishlist-btn">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <div class="plant-image">
+
+                        <img src="../images/plants/jade-plant.jpeg" alt="Jade Plant">
+
+                    </div>
+
+
+                    <div class="plant-info">
+
+                        <small>
+                            Outdoor Plant
+                        </small>
+
+                        <h3>
+                            Jade Plant
+                        </h3>
+
+
+                        <div class="rating">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                            <span>
+                                (4.0)
+                            </span>
+
+                        </div>
+
+
+                        <div class="plant-bottom">
+
+                            <strong>
+                                ₹399
+                            </strong>
+
+
+                            <button class="add-cart-btn">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="plant-card" data-category="outdoor" data-price="599" data-rating="4.0">
+
+                    <button class="wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                    <div class="plant-image">
+                        <img src="../images/plants/outdoor-palm.jpeg" alt="Outdoor Palm">
+                    </div>
+
+                    <div class="plant-info">
+                        <small>Outdoor Plant</small>
+                        <h3>Outdoor Palm</h3>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            <span>(4.0)</span>
+                        </div>
+
+                        <div class="plant-bottom">
+                            <strong>₹599</strong>
+                            <button class="add-cart-btn">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="plant-card" data-category="flowering" data-price="349" data-rating="4.0">
+
+                    <button class="wishlist-btn">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <div class="plant-image">
+
+                        <img src="../images/plants/rose.jpeg" alt="Rose Plant">
+
+                    </div>
+
+
+                    <div class="plant-info">
+
+                        <small>
+                            Flowering Plant
+                        </small>
+
+                        <h3>
+                            Rose Plant
+                        </h3>
+
+
+                        <div class="rating">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                            <span>
+                                (4.0)
+                            </span>
+
+                        </div>
+
+
+                        <div class="plant-bottom">
+
+                            <strong>
+                                ₹349
+                            </strong>
+
+
+                            <button class="add-cart-btn">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="plant-card" data-category="flowering" data-price="299" data-rating="4.5">
+
+                    <button class="wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                    <div class="plant-image">
+                        <img src="../images/plants/hibiscus.jpeg" alt="Hibiscus">
+                    </div>
+
+                    <div class="plant-info">
+                        <small>Flowering Plant</small>
+                        <h3>Hibiscus</h3>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                            <span>(4.5)</span>
+                        </div>
+
+                        <div class="plant-bottom">
+                            <strong>₹299</strong>
+                            <button class="add-cart-btn">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="plant-card" data-category="medicinal" data-price="249" data-rating="4.0">
+
+                    <button class="wishlist-btn">
+
+                        <i class="fa-regular fa-heart"></i>
+
+                    </button>
+
+
+                    <div class="plant-image">
+
+                        <img src="../images/plants/aloe-vera.jpeg" alt="Aloe Vera">
+
+                    </div>
+
+
+                    <div class="plant-info">
+
+                        <small>
+                            Medicinal Plant
+                        </small>
+
+                        <h3>
+                            Aloe Vera
+                        </h3>
+
+
+                        <div class="rating">
+
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+
+                            <span>
+                                (4.0)
+                            </span>
+
+                        </div>
+
+
+                        <div class="plant-bottom">
+
+                            <strong>
+                                ₹249
+                            </strong>
+
+
+                            <button class="add-cart-btn">
+
+                                <i class="fa-solid fa-cart-plus"></i>
+
+                                Add
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="plant-card" data-category="medicinal" data-price="149" data-rating="5.0">
+
+                    <button class="wishlist-btn">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                    <div class="plant-image">
+                        <img src="../images/plants/tulsi.jpeg" alt="Tulsi">
+                    </div>
+
+                    <div class="plant-info">
+                        <small>Medicinal Plant</small>
+                        <h3>Tulsi</h3>
+
+                        <div class="rating">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <span>(5.0)</span>
+                        </div>
+
+                        <div class="plant-bottom">
+                            <strong>₹149</strong>
+                            <button class="add-cart-btn">
+                                <i class="fa-solid fa-cart-plus"></i> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="no-results-msg" id="noResultsMsg">
+                    No plants match the selected filters. Try clearing some filters.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+
+            <!-- Footer About -->
+
+            <div class="footer-column">
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    GreenLeaf
+
+                </div>
+
+
+                <p>
+                    Your online destination for beautiful,
+                    healthy and affordable plants.
+                </p>
+
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="plants.html">
+                    Plants
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+            </div>
+
+
+
+            <!-- Customer Service -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Customer Service
+                </h3>
+
+
+                <a href="login.html">
+                    My Account
+                </a>
+
+                <a href="cart.html">
+                    My Cart
+                </a>
+
+                <a href="wishlist.html">
+                    Wishlist
+                </a>
+
+                <a href="contact.html">
+                    Help Center
+                </a>
+
+            </div>
+
+
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Tamil Nadu, India
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    support@greenleaf.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 GreenLeaf. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="../js/script.js?v=2"></script>
+
+    <!-- ================= PLANTS PAGE FILTER & SORT ================= -->
+    <script>
+        (function () {
+
+            var container = document.querySelector(".plant-container");
+            if (!container) return;
+
+            var cards = Array.prototype.slice.call(
+                container.querySelectorAll(".plant-card")
+            );
+
+            // keep the original DOM order so "Featured" sort can restore it
+            var originalOrder = cards.slice();
+
+            var categoryInputs = Array.prototype.slice.call(
+                document.querySelectorAll(".category-filter")
+            );
+            var priceInputs = Array.prototype.slice.call(
+                document.querySelectorAll(".price-filter")
+            );
+            var ratingInputs = Array.prototype.slice.call(
+                document.querySelectorAll(".rating-filter")
+            );
+            var sortSelect = document.getElementById("sortSelect");
+            var resultsCount = document.getElementById("resultsCount");
+            var noResultsMsg = document.getElementById("noResultsMsg");
+            var clearBtn = document.getElementById("clearFiltersBtn");
+            var filterToggleBtn = document.getElementById("filterToggleBtn");
+            var filterSidebar = document.getElementById("filterSidebar");
+
+            function getCheckedValues(inputs) {
+                return inputs
+                    .filter(function (input) { return input.checked; })
+                    .map(function (input) { return input.value; });
+            }
+
+            function getSingleValue(inputs) {
+                var checked = inputs.filter(function (input) { return input.checked; });
+                return checked.length ? checked[0].value : null;
+            }
+
+            function applyFilters() {
+
+                var activeCategories = getCheckedValues(categoryInputs);
+                var priceValue = getSingleValue(priceInputs) || "all";
+                var minRating = parseFloat(getSingleValue(ratingInputs) || "0");
+
+                var visibleCount = 0;
+
+                cards.forEach(function (card) {
+
+                    var category = card.getAttribute("data-category");
+                    var price = parseFloat(card.getAttribute("data-price"));
+                    var rating = parseFloat(card.getAttribute("data-rating"));
+
+                    var categoryMatch =
+                        activeCategories.length === 0 ||
+                        activeCategories.indexOf(category) !== -1;
+
+                    var priceMatch = true;
+                    if (priceValue !== "all") {
+                        var range = priceValue.split("-");
+                        var min = parseFloat(range[0]);
+                        var max = parseFloat(range[1]);
+                        priceMatch = price >= min && price <= max;
+                    }
+
+                    var ratingMatch = rating >= minRating;
+
+                    var isVisible = categoryMatch && priceMatch && ratingMatch;
+
+                    card.style.display = isVisible ? "" : "none";
+
+                    if (isVisible) visibleCount++;
+
+                });
+
+                if (resultsCount) {
+                    resultsCount.textContent =
+                        visibleCount + " plant" + (visibleCount === 1 ? "" : "s") + " found";
+                }
+
+                if (noResultsMsg) {
+                    noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
+                }
+
+                applySort();
+            }
+
+            function applySort() {
+
+                var sortValue = sortSelect ? sortSelect.value : "default";
+
+                var visibleCards = cards.filter(function (card) {
+                    return card.style.display !== "none";
+                });
+
+                var sorted;
+
+                if (sortValue === "price-low") {
+                    sorted = visibleCards.slice().sort(function (a, b) {
+                        return parseFloat(a.getAttribute("data-price")) -
+                            parseFloat(b.getAttribute("data-price"));
+                    });
+                } else if (sortValue === "price-high") {
+                    sorted = visibleCards.slice().sort(function (a, b) {
+                        return parseFloat(b.getAttribute("data-price")) -
+                            parseFloat(a.getAttribute("data-price"));
+                    });
+                } else if (sortValue === "rating") {
+                    sorted = visibleCards.slice().sort(function (a, b) {
+                        return parseFloat(b.getAttribute("data-rating")) -
+                            parseFloat(a.getAttribute("data-rating"));
+                    });
+                } else {
+                    sorted = originalOrder.filter(function (card) {
+                        return card.style.display !== "none";
+                    });
+                }
+
+                sorted.forEach(function (card) {
+                    container.appendChild(card);
+                });
+            }
+
+            categoryInputs.forEach(function (input) {
+                input.addEventListener("change", applyFilters);
+            });
+
+            priceInputs.forEach(function (input) {
+                input.addEventListener("change", applyFilters);
+            });
+
+            ratingInputs.forEach(function (input) {
+                input.addEventListener("change", applyFilters);
+            });
+
+            if (sortSelect) {
+                sortSelect.addEventListener("change", applySort);
+            }
+
+            if (clearBtn) {
+                clearBtn.addEventListener("click", function () {
+
+                    categoryInputs.forEach(function (input) {
+                        input.checked = false;
+                    });
+
+                    priceInputs.forEach(function (input) {
+                        input.checked = input.value === "all";
+                    });
+
+                    ratingInputs.forEach(function (input) {
+                        input.checked = input.value === "0";
+                    });
+
+                    if (sortSelect) sortSelect.value = "default";
+
+                    applyFilters();
+
+                });
+            }
+
+            if (filterToggleBtn && filterSidebar) {
+                filterToggleBtn.addEventListener("click", function () {
+                    filterSidebar.classList.toggle("active");
+                });
+            }
+
+            // initial state
+            applyFilters();
+
+        })();
+    </script>
+
+</body>
+
+</html>

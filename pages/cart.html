@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cart | GreenLeaf</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css?v=3">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .cart-page {
+            padding: 60px 6% 70px;
+            min-height: 70vh;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .cart-items {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .cart-item:hover {
+            box-shadow: var(--shadow);
+            border-color: #c9dec6;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: radial-gradient(circle, #ffffff 40%, #edf5eb 100%);
+            border: 1px solid var(--border);
+        }
+
+        .cart-item-image img,
+        .cart-item img {
+            width: 100%;
+            height: 100%;
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-info small {
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .cart-item-info h3 {
+            color: var(--dark);
+            margin: 4px 0 6px;
+            font-size: 17.5px;
+            font-weight: 700;
+        }
+
+        .cart-item-price {
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #dce8dc;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .quantity-box button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #f4faf3;
+            color: var(--primary-dark);
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            transition: background 0.15s ease;
+        }
+
+        .quantity-box button:hover {
+            background: var(--light-green);
+        }
+
+        .quantity-box button:active {
+            background: #d8ebd6;
+        }
+
+        .quantity-box span {
+            width: 35px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .remove-cart {
+            border: none;
+            background: none;
+            color: #dc2626;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+            padding: 6px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .remove-cart:hover {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .cart-summary {
+            background: #ffffff;
+            border: 1.5px solid #dce8dc;
+            border-radius: 18px;
+            padding: 26px;
+            position: sticky;
+            top: 100px;
+            box-shadow: var(--shadow);
+        }
+
+        .cart-summary h2 {
+            color: var(--dark);
+            margin-top: 0;
+            margin-bottom: 22px;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            color: var(--text);
+            font-size: 14.5px;
+        }
+
+        .summary-row.discount {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .summary-total {
+            border-top: 1.5px dashed #d8e4d5;
+            padding-top: 18px;
+            margin-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--dark);
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        /* Clean Cart Promo & Offers Section */
+        .cart-promo-container {
+            margin: 16px 0;
+            background: #ffffff;
+            border: 1px solid #e2ece0;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+
+        .promo-input-box {
+            display: flex;
+            align-items: center;
+            background: #f8faf8;
+            border: 1.5px solid #dce8db;
+            border-radius: 8px;
+            padding: 3px 4px 3px 10px;
+            transition: all 0.2s ease;
+        }
+
+        .promo-input-box:focus-within {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(47, 125, 50, 0.1);
+        }
+
+        .promo-icon {
+            color: #719b6e;
+            font-size: 13px;
+            margin-right: 6px;
+        }
+
+        .promo-input-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #1b4317;
+            outline: none;
+            min-width: 0;
+        }
+
+        .promo-input-box input::placeholder {
+            text-transform: none;
+            font-weight: 400;
+            letter-spacing: normal;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .promo-input-box button {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .promo-input-box button:hover {
+            background: var(--primary-dark);
+        }
+
+        .promo-applied-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #e9f5e8;
+            border: 1px solid #a7d7a9;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            color: #1b5e20;
+        }
+
+        .applied-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .applied-left strong {
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .applied-left span {
+            font-size: 11.5px;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .promo-remove-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .promo-remove-btn:hover {
+            text-decoration: underline;
+        }
+
+        .promo-feedback-msg {
+            font-size: 11.5px;
+            margin-top: 6px;
+            line-height: 1.35;
+            font-weight: 600;
+        }
+
+        .available-offers-section {
+            margin-top: 8px;
+            border-top: 1px dashed #e2ece0;
+            padding-top: 8px;
+        }
+
+        .offers-toggle-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: none;
+            border: none;
+            padding: 3px 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+
+        .offers-toggle-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        .offers-dropdown-body {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .offer-card {
+            background: #fbfdfb;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 7px 9px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .offer-card:hover {
+            background: #edf5eb;
+            border-color: var(--primary);
+        }
+
+        .offer-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .offer-code-pill {
+            font-family: monospace;
+            font-size: 11px;
+            font-weight: 800;
+            color: #1b5e20;
+            background: #e9f5e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .offer-code-pill.freeship {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .offer-apply-text {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .offer-card-desc {
+            font-size: 11px;
+            color: #64748b;
+            margin: 3px 0 0;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            border: none;
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(47, 125, 50, 0.22);
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(47, 125, 50, 0.30);
+        }
+
+        .checkout-btn:active {
+            transform: scale(0.98);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .empty-cart i {
+            font-size: 55px;
+            color: #9ab493;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            color: #234d20;
+        }
+
+        .empty-cart p {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: #315f2b;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+
+        @media (max-width: 900px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                position: static;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .cart-item-image {
+                width: 90px;
+                height: 90px;
+            }
+
+            .cart-item-info {
+                min-width: calc(100% - 110px);
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <span>
+                GreenLeaf
+            </span>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="plants.html">
+                Plants
+            </a>
+
+            <a href="categories.html">
+                Categories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="header-icons">
+
+            <a href="plants.html">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <!-- Notifications -->
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-count" id="notificationCountBadge"></span>
+                </button>
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+                    <div class="notification-dropdown-header">
+                        <div class="notif-header-title">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Dynamically populated from API -->
+                    </div>
+                    <div class="notification-dropdown-footer">
+                        <span>GreenLeaf Store Updates 🌿</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="wishlist.html" class="nav-icon">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span class="wishlist-count"></span>
+
+            </a>
+
+
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <a href="login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CART ================= -->
+
+    <!-- ================= PAGE HERO ================= -->
+
+    <section class="page-header">
+
+        <div class="section-heading">
+
+            <p>
+                YOUR SHOPPING BAG
+            </p>
+
+            <h2>
+                My Cart
+            </h2>
+
+            <span>
+                Review your selected plants before checkout.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <main class="cart-page">
+
+
+        <div class="cart-layout" id="cartLayout">
+
+
+            <!-- CART ITEMS -->
+
+            <div class="cart-items" id="cartItems">
+
+            </div>
+
+
+            <!-- SUMMARY -->
+
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <span id="subtotal">
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row discount">
+
+                    <span id="discountLabel">Offer Discount</span>
+
+                    <span id="discount">
+                        - ₹0
+                    </span>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Delivery</span>
+
+                    <span id="delivery">
+                        ₹0
+                    </span>
+
+                </div>
+
+                <!-- SLEEK PROMO CODE & OFFERS -->
+                <div class="cart-promo-container">
+                    <div id="couponInputContainer" class="promo-input-box">
+                        <i class="fa-solid fa-tags promo-icon"></i>
+                        <input type="text" id="couponCodeInput" placeholder="Enter coupon code (e.g. GREEN20)" autocomplete="off">
+                        <button type="button" id="applyCouponBtn" onclick="applyCouponCode()">Apply</button>
+                    </div>
+
+                    <div id="appliedCouponTag" class="promo-applied-box" style="display: none;">
+                        <div class="applied-left">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong id="appliedCodeText"></strong>
+                                <span id="appliedDiscountText"></span>
+                            </div>
+                        </div>
+                        <button type="button" class="promo-remove-btn" onclick="removeCouponCode()">
+                            <i class="fa-solid fa-xmark"></i> Remove
+                        </button>
+                    </div>
+
+                    <div id="couponMessage" class="promo-feedback-msg" style="display: none;"></div>
+
+                    <!-- Collapsible Available Offers Accordion -->
+                    <div class="available-offers-section">
+                        <button type="button" class="offers-toggle-btn" id="offersToggleBtn" onclick="toggleOffersDropdown()">
+                            <span><i class="fa-solid fa-percent" style="font-size: 11px;"></i> View Available Offers (3)</span>
+                            <i class="fa-solid fa-chevron-down" id="offersChevron" style="transition: transform 0.2s ease;"></i>
+                        </button>
+
+                        <div class="offers-dropdown-body" id="offersDropdownBody" style="display: none;">
+                            <div class="offer-card" onclick="quickApplyCoupon('GREEN20')">
+                                <div class="offer-card-top">
+                                    <span class="offer-code-pill">GREEN20</span>
+                                    <span class="offer-apply-text">Apply <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                                <p class="offer-card-desc">Get <strong>20% OFF</strong> on orders above ₹500 (Max ₹300)</p>
+                            </div>
+
+                            <div class="offer-card" onclick="quickApplyCoupon('WELCOME50')">
+                                <div class="offer-card-top">
+                                    <span class="offer-code-pill">WELCOME50</span>
+                                    <span class="offer-apply-text">Apply <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                                <p class="offer-card-desc">Flat <strong>₹50 OFF</strong> on orders above ₹299</p>
+                            </div>
+
+                            <div class="offer-card" onclick="quickApplyCoupon('FREESHIP')">
+                                <div class="offer-card-top">
+                                    <span class="offer-code-pill freeship">FREESHIP</span>
+                                    <span class="offer-apply-text">Apply <i class="fa-solid fa-arrow-right"></i></span>
+                                </div>
+                                <p class="offer-card-desc">Get <strong>Free Delivery</strong> on orders above ₹300</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>Total</span>
+
+                    <span id="grandTotal">
+                        ₹0
+                    </span>
+
+                </div>
+
+
+                <button class="checkout-btn" onclick="checkout()">
+
+                    Proceed to Checkout
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+
+        <div class="footer-container">
+
+
+            <!-- Footer About -->
+
+            <div class="footer-column">
+
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    GreenLeaf
+
+                </div>
+
+
+                <p>
+
+                    Your online destination for beautiful,
+
+                    healthy and affordable plants.
+
+                </p>
+
+
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+
+                <a href="plants.html">
+                    Plants
+                </a>
+
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Customer Service -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Customer Service
+                </h3>
+
+
+                <a href="login.html">
+                    My Account
+                </a>
+
+
+                <a href="cart.html">
+                    My Cart
+                </a>
+
+
+                <a href="wishlist.html">
+                    Wishlist
+                </a>
+
+
+                <a href="contact.html">
+                    Help Center
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Tamil Nadu, India
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@greenleaf.com
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 GreenLeaf. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+
+    </footer>
+
+
+    <!-- COMMON SCRIPT -->
+
+    <script src="../js/script.js?v=2"></script>
+
+
+    <!-- CART PAGE SCRIPT -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                loadSavedCoupon();
+                displayCart();
+
+                const couponInput = document.getElementById("couponCodeInput");
+                if (couponInput) {
+                    couponInput.addEventListener("keydown", function (e) {
+                        if (e.key === "Enter") {
+                            e.preventDefault();
+                            applyCouponCode();
+                        }
+                    });
+                }
+
+            }
+        );
+
+        let appliedCouponData = null;
+
+        async function loadSavedCoupon() {
+            try {
+                const saved = sessionStorage.getItem("greenleafAppliedCoupon");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.coupon && parsed.coupon.code) {
+                        const cart = getCart();
+                        let subtotal = 0;
+                        cart.forEach(p => subtotal += (p.price * p.quantity));
+                        const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                        const res = await fetch(`${apiBase}/api/coupons/validate`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                code: parsed.coupon.code,
+                                subtotal: subtotal,
+                                delivery_fee: deliveryFee
+                            })
+                        });
+
+                        const data = await res.json();
+                        if (data.success && data.valid) {
+                            appliedCouponData = data;
+                            sessionStorage.setItem("greenleafAppliedCoupon", JSON.stringify(data));
+                        } else {
+                            appliedCouponData = null;
+                            sessionStorage.removeItem("greenleafAppliedCoupon");
+                            const msgEl = document.getElementById("couponMessage");
+                            if (msgEl) {
+                                msgEl.style.display = "block";
+                                msgEl.style.color = "#dc2626";
+                                msgEl.textContent = data.message || "Coupon is not valid at the moment.";
+                            }
+                        }
+                    }
+                }
+            } catch (e) {
+                appliedCouponData = null;
+            }
+            renderCouponUI();
+            updateSummary();
+        }
+
+        function renderCouponUI() {
+            const inputContainer = document.getElementById("couponInputContainer");
+            const tagContainer = document.getElementById("appliedCouponTag");
+            const codeText = document.getElementById("appliedCodeText");
+            const discText = document.getElementById("appliedDiscountText");
+            const msgEl = document.getElementById("couponMessage");
+
+            if (appliedCouponData && appliedCouponData.valid) {
+                if (inputContainer) inputContainer.style.display = "none";
+                if (tagContainer) tagContainer.style.display = "flex";
+                if (codeText) codeText.textContent = appliedCouponData.coupon.code;
+                if (discText) {
+                    discText.textContent = appliedCouponData.is_free_shipping
+                        ? "(Free Delivery)"
+                        : `(-₹${appliedCouponData.discount})`;
+                }
+                if (msgEl) {
+                    msgEl.style.display = "block";
+                    msgEl.style.color = "#16a34a";
+                    msgEl.textContent = appliedCouponData.message || "Coupon applied!";
+                }
+            } else {
+                if (inputContainer) inputContainer.style.display = "flex";
+                if (tagContainer) tagContainer.style.display = "none";
+                const input = document.getElementById("couponCodeInput");
+                if (input) input.value = "";
+            }
+        }
+
+        async function applyCouponCode() {
+            const input = document.getElementById("couponCodeInput");
+            const msgEl = document.getElementById("couponMessage");
+            if (!input || !input.value.trim()) {
+                if (msgEl) {
+                    msgEl.style.display = "block";
+                    msgEl.style.color = "#dc2626";
+                    msgEl.textContent = "Please enter a coupon code.";
+                }
+                return;
+            }
+
+            const code = input.value.trim().toUpperCase();
+            const cart = getCart();
+            let subtotal = 0;
+            cart.forEach(p => subtotal += (p.price * p.quantity));
+
+            if (subtotal <= 0) {
+                if (msgEl) {
+                    msgEl.style.display = "block";
+                    msgEl.style.color = "#dc2626";
+                    msgEl.textContent = "Your cart is empty.";
+                }
+                return;
+            }
+
+            let deliveryFee = subtotal >= 1500 ? 0 : 50;
+
+            const applyBtn = document.getElementById("applyCouponBtn");
+            if (applyBtn) {
+                applyBtn.disabled = true;
+                applyBtn.textContent = "Applying...";
+            }
+
+            try {
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const res = await fetch(`${apiBase}/api/coupons/validate`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        code: code,
+                        subtotal: subtotal,
+                        delivery_fee: deliveryFee
+                    })
+                });
+
+                const data = await res.json();
+                if (applyBtn) {
+                    applyBtn.disabled = false;
+                    applyBtn.textContent = "Apply";
+                }
+
+                if (data.success && data.valid) {
+                    appliedCouponData = data;
+                    sessionStorage.setItem("greenleafAppliedCoupon", JSON.stringify(data));
+                    renderCouponUI();
+                    updateSummary();
+                } else {
+                    appliedCouponData = null;
+                    sessionStorage.removeItem("greenleafAppliedCoupon");
+                    if (msgEl) {
+                        msgEl.style.display = "block";
+                        msgEl.style.color = "#dc2626";
+                        msgEl.textContent = data.message || "Coupon is not valid at the moment.";
+                    }
+                    updateSummary();
+                }
+            } catch (err) {
+                if (applyBtn) {
+                    applyBtn.disabled = false;
+                    applyBtn.textContent = "Apply";
+                }
+                if (msgEl) {
+                    msgEl.style.display = "block";
+                    msgEl.style.color = "#dc2626";
+                    msgEl.textContent = "Failed to validate coupon. Please try again.";
+                }
+            }
+        }
+
+        function removeCouponCode() {
+            appliedCouponData = null;
+            sessionStorage.removeItem("greenleafAppliedCoupon");
+            const msgEl = document.getElementById("couponMessage");
+            if (msgEl) msgEl.style.display = "none";
+            renderCouponUI();
+            updateSummary();
+        }
+
+        function toggleOffersDropdown() {
+            const body = document.getElementById("offersDropdownBody");
+            const chevron = document.getElementById("offersChevron");
+            if (!body) return;
+            const isHidden = body.style.display === "none" || body.style.display === "";
+            body.style.display = isHidden ? "flex" : "none";
+            if (chevron) {
+                chevron.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+            }
+        }
+
+        function quickApplyCoupon(code) {
+            const input = document.getElementById("couponCodeInput");
+            if (input) {
+                input.value = code;
+                applyCouponCode();
+            }
+        }
+
+        function displayCart() {
+
+            const cart =
+                getCart();
+
+
+            const container =
+                document.getElementById(
+                    "cartItems"
+                );
+
+
+            /* EMPTY CART */
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `
+
+            <div class="empty-cart">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <h2>Your Cart is Empty</h2>
+
+                <p>
+                    Add some beautiful plants
+                    to your cart.
+                </p>
+
+                <a
+                    href="plants.html"
+                    class="shop-btn">
+
+                    Shop Plants
+
+                </a>
+
+            </div>
+
+        `;
+
+                removeCouponCode();
+                updateSummary();
+
+                return;
+
+            }
+
+
+            container.innerHTML = "";
+
+
+            cart.forEach(function (product) {
+
+                const item =
+                    document.createElement("div");
+
+                item.classList.add(
+                    "cart-item"
+                );
+
+                item.innerHTML = `
+
+            <div class="cart-item-image">
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    onerror="this.src='../images/plants/money-plant.jpeg'">
+            </div>
+
+            <div class="cart-item-info">
+                <small>
+                    ${product.category || "Plant"}
+                </small>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <div class="cart-item-price">
+                    ₹${product.price}
+                </div>
+            </div>
+
+
+            <div class="quantity-box">
+
+                <button
+                    onclick="updateCartQuantity(
+                        '${product.id}',
+                        -1
+                    )">
+
+                    −
+
+                </button>
+
+
+                <span>
+                    ${product.quantity}
+                </span>
+
+
+                <button
+                    onclick="updateCartQuantity(
+                        '${product.id}',
+                        1
+                    )">
+
+                    +
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="remove-cart"
+                onclick="removeCartItem(
+                    '${product.id}'
+                )">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </button>
+
+        `;
+
+
+                container.appendChild(item);
+
+            });
+
+
+            updateSummary();
+
+        }
+
+
+        function updateCartQuantity(id, change) {
+
+            changeQuantity(id, change);
+
+            displayCart();
+
+        }
+
+
+        function removeCartItem(id) {
+
+            removeFromCart(id);
+
+            displayCart();
+
+        }
+
+
+        function updateSummary() {
+
+            const cart =
+                getCart();
+
+
+            let subtotal = 0;
+
+
+            cart.forEach(function (product) {
+
+                subtotal +=
+                    product.price *
+                    product.quantity;
+
+            });
+
+
+            let delivery = subtotal > 0 ? (subtotal >= 1500 ? 0 : 50) : 0;
+            let discount = 0;
+            let discountLabel = "Offer Discount";
+
+            if (appliedCouponData && appliedCouponData.valid) {
+                const c = appliedCouponData.coupon;
+                // Re-check min order amount client-side
+                if (c.min_order_amount > 0 && subtotal < c.min_order_amount) {
+                    removeCouponCode();
+                    return;
+                }
+
+                if (appliedCouponData.is_free_shipping || c.discount_type === "freeship" || c.code === "FREESHIP") {
+                    discount = delivery;
+                    delivery = 0;
+                    discountLabel = `Free Shipping (${c.code})`;
+                } else if (c.discount_type === "percentage") {
+                    discount = Math.round((subtotal * c.discount_value) / 100);
+                    if (c.max_discount > 0 && discount > c.max_discount) {
+                        discount = c.max_discount;
+                    }
+                    discount = Math.min(discount, subtotal);
+                    discountLabel = `Coupon (${c.code} - ${c.discount_value}%)`;
+                } else {
+                    discount = Math.min(c.discount_value, subtotal);
+                    discountLabel = `Coupon (${c.code})`;
+                }
+            } else {
+                /* 10% OFFER DEFAULT */
+                if (subtotal >= 1000) {
+                    discount = subtotal * 0.10;
+                    discountLabel = "Offer Discount (10%)";
+                }
+            }
+
+
+            const total =
+                Math.max(0, subtotal - (appliedCouponData && appliedCouponData.is_free_shipping ? 0 : discount) + delivery);
+
+
+            document.getElementById(
+                "subtotal"
+            ).textContent =
+                "₹" + subtotal.toFixed(0);
+
+
+            const discLabelEl = document.getElementById("discountLabel");
+            if (discLabelEl) discLabelEl.textContent = discountLabel;
+
+
+            document.getElementById(
+                "discount"
+            ).textContent =
+                "- ₹" + discount.toFixed(0);
+
+
+            document.getElementById(
+                "delivery"
+            ).textContent =
+                delivery === 0
+                    ? "FREE"
+                    : "₹" + delivery;
+
+
+            document.getElementById(
+                "grandTotal"
+            ).textContent =
+                "₹" + total.toFixed(0);
+
+        }
+
+
+        function checkout() {
+            const cart = getCart();
+            if (!cart || cart.length === 0) {
+                alert("Your cart is empty! Please add plants to your cart first.");
+                return;
+            }
+            // Ensure any previous single Buy Now item is cleared so checkout processes the full shopping cart
+            sessionStorage.removeItem("greenleafBuyNowItem");
+
+            if (!isLoggedIn()) {
+                window.location.href = "login.html?redirect=checkout.html";
+                return;
+            }
+            window.location.href = "checkout.html";
+        }
+
+    </script>
+
+
+</body>
+
+</html>

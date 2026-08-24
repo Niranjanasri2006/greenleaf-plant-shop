@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenLeaf | Plant Delivery</title>
+
+    <meta name="description" content="GreenLeaf - Buy beautiful indoor, outdoor and flowering plants online.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css?v=3">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <span>
+                GreenLeaf
+            </span>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="index.html" class="active">
+                Home
+            </a>
+
+            <a href="pages/plants.html">
+                Plants
+            </a>
+
+            <a href="pages/categories.html">
+                Categories
+            </a>
+
+            <a href="pages/about.html">
+                About
+            </a>
+
+            <a href="pages/contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="header-icons">
+
+
+            <!-- Search -->
+
+            <a href="pages/plants.html" title="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </a>
+
+
+            <!-- Notifications -->
+
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-count" id="notificationCountBadge"></span>
+
+                </button>
+
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+
+                    <div class="notification-dropdown-header">
+
+                        <div class="notif-header-title">
+
+                            <i class="fa-solid fa-bell"></i>
+
+                            <span>Notifications</span>
+
+                        </div>
+
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+
+                        </button>
+
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+
+                        <!-- Dynamically populated from API -->
+
+                    </div>
+
+                    <div class="notification-dropdown-footer">
+
+                        <span>GreenLeaf Store Updates 🌿</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="pages/wishlist.html" class="nav-icon">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count"></span>
+            </a>
+
+
+            <!-- Cart -->
+            <a href="pages/cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="pages/quiz.html" class="nav-icon quiz-nav-icon" title="Find Your Perfect Plant Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <!-- Login -->
+            <a href="pages/login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= ANNOUNCEMENT / NEWS TICKER ================= -->
+
+    <div class="announcement-ticker" id="announcementTicker" style="display: none;" role="region" aria-label="Store Announcement">
+
+        <div class="announcement-ticker-inner">
+
+            <div class="announcement-badge">
+
+                <i class="fa-solid fa-bullhorn"></i>
+
+                <span>Announcement</span>
+
+            </div>
+
+            <div class="announcement-track-wrapper">
+
+                <div class="announcement-track" id="announcementTrack">
+
+                    <!-- Populated dynamically via backend API -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+
+        <div class="hero-content">
+
+            <p class="hero-small-title">
+
+                <i class="fa-solid fa-leaf"></i>
+
+                Bring Nature Home
+
+            </p>
+
+
+            <h1>
+
+                Make Your Home<br>
+
+                <span>
+                    Green & Beautiful
+                </span>
+
+            </h1>
+
+
+            <p class="hero-description">
+
+                Discover beautiful plants for your home and garden.
+
+                Order your favourite plants online and get them
+
+                delivered safely to your doorstep.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+
+                <!-- Shop Now → Products -->
+
+                <a href="pages/plants.html" class="btn primary-btn">
+
+                    Shop Now
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+
+                <!-- Explore Plants → Categories -->
+
+                <a href="pages/categories.html" class="btn secondary-btn">
+
+                    Explore Plants
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-image">
+
+            <div class="plant-circle">
+
+                <i class="fa-solid fa-seedling"></i>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+
+    <section class="features">
+
+
+        <div class="feature-box">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-truck"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Fast Delivery
+                </h3>
+
+                <p>
+                    Plants delivered safely to your doorstep.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="feature-box">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-seedling"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Fresh Plants
+                </h3>
+
+                <p>
+                    Healthy and carefully selected plants.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="feature-box">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-shield-heart"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Safe Packaging
+                </h3>
+
+                <p>
+                    Plants packed with care and protection.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="feature-box">
+
+            <div class="feature-icon">
+
+                <i class="fa-solid fa-headset"></i>
+
+            </div>
+
+            <div>
+
+                <h3>
+                    Customer Support
+                </h3>
+
+                <p>
+                    We are always here to help you.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories-section" id="categories">
+
+
+        <div class="section-heading">
+
+            <p>
+                EXPLORE
+            </p>
+
+            <h2>
+                Shop Plants by Category
+            </h2>
+
+            <span>
+                Find the perfect plant for every space.
+            </span>
+
+        </div>
+
+
+
+        <div class="category-container">
+
+
+            <!-- Indoor Plants -->
+
+            <a href="pages/categories.html?category=indoor" class="category-card">
+
+                <div class="category-image indoor-image">
+
+                    <img src="images/categories/indoor-plants.jpeg" alt="Indoor Plants" loading="lazy">
+
+                </div>
+
+
+                <div class="category-content">
+
+                    <h3>
+                        Indoor Plants
+                    </h3>
+
+                    <p>
+                        Perfect plants for your home.
+                    </p>
+
+                    <span>
+
+                        Explore
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- Outdoor Plants -->
+
+            <a href="pages/categories.html?category=outdoor" class="category-card">
+
+                <div class="category-image outdoor-image">
+
+                    <img src="images/categories/outdoor-plants.jpeg" alt="Outdoor Plants" loading="lazy">
+
+                </div>
+
+
+                <div class="category-content">
+
+                    <h3>
+                        Outdoor Plants
+                    </h3>
+
+                    <p>
+                        Beautiful plants for your garden.
+                    </p>
+
+                    <span>
+
+                        Explore
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- Flowering Plants -->
+
+            <a href="pages/categories.html?category=flowering" class="category-card">
+
+                <div class="category-image flowering-image">
+
+                    <img src="images/categories/flowering-plants.jpeg" alt="Flowering Plants" loading="lazy">
+
+                </div>
+
+
+                <div class="category-content">
+
+                    <h3>
+                        Flowering Plants
+                    </h3>
+
+                    <p>
+                        Add colour and beauty to your space.
+                    </p>
+
+                    <span>
+
+                        Explore
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+
+
+            <!-- Medicinal Plants -->
+
+            <a href="pages/categories.html?category=medicinal" class="category-card">
+
+                <div class="category-image medicinal-image">
+
+                    <img src="images/categories/medicinal-plants.jpeg" alt="Medicinal Plants" loading="lazy">
+
+                </div>
+
+
+                <div class="category-content">
+
+                    <h3>
+                        Medicinal Plants
+                    </h3>
+
+                    <p>
+                        Natural plants for a healthy lifestyle.
+                    </p>
+
+                    <span>
+
+                        Explore
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </span>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= POPULAR PLANTS ================= -->
+
+    <section class="popular-section">
+
+
+        <div class="section-heading">
+
+            <p>
+                OUR COLLECTION
+            </p>
+
+            <h2>
+                Popular Plants
+            </h2>
+
+            <span>
+                Some of our most loved plants.
+            </span>
+
+        </div>
+
+
+
+        <div class="plant-container">
+
+
+            <!-- Plant 1 -->
+
+            <div class="plant-card">
+
+
+                <button class="wishlist-btn">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <div class="plant-image">
+
+                    <img src="images/plants/money-plant.jpeg" alt="Money Plant" loading="lazy">
+
+                </div>
+
+
+                <div class="plant-info">
+
+                    <small>
+                        Indoor Plant
+                    </small>
+
+                    <h3>
+                        Money Plant
+                    </h3>
+
+
+                    <div class="rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star-half-stroke"></i>
+
+                        <span>
+                            (4.5)
+                        </span>
+
+                    </div>
+
+
+                    <div class="plant-bottom">
+
+                        <strong>
+                            ₹299
+                        </strong>
+
+
+                        <button class="add-cart-btn">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Plant 2 -->
+
+            <div class="plant-card">
+
+
+                <button class="wishlist-btn">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <div class="plant-image">
+
+                    <img src="images/plants/snake-plant.jpeg" alt="Snake Plant" loading="lazy">
+
+                </div>
+
+
+                <div class="plant-info">
+
+                    <small>
+                        Indoor Plant
+                    </small>
+
+                    <h3>
+                        Snake Plant
+                    </h3>
+
+
+                    <div class="rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <span>
+                            (5.0)
+                        </span>
+
+                    </div>
+
+
+                    <div class="plant-bottom">
+
+                        <strong>
+                            ₹449
+                        </strong>
+
+
+                        <button class="add-cart-btn">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Plant 3 -->
+
+            <div class="plant-card">
+
+
+                <button class="wishlist-btn">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <div class="plant-image">
+
+                    <img src="images/plants/rose.jpeg" alt="Rose Plant" loading="lazy">
+
+                </div>
+
+
+                <div class="plant-info">
+
+                    <small>
+                        Flowering Plant
+                    </small>
+
+                    <h3>
+                        Rose Plant
+                    </h3>
+
+
+                    <div class="rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-regular fa-star"></i>
+
+                        <span>
+                            (4.0)
+                        </span>
+
+                    </div>
+
+
+                    <div class="plant-bottom">
+
+                        <strong>
+                            ₹349
+                        </strong>
+
+
+                        <button class="add-cart-btn">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Plant 4 -->
+
+            <div class="plant-card">
+
+
+                <button class="wishlist-btn">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                </button>
+
+
+                <div class="plant-image">
+
+                    <img src="images/plants/aloe-vera.jpeg" alt="Aloe Vera" loading="lazy">
+
+                </div>
+
+
+                <div class="plant-info">
+
+                    <small>
+                        Medicinal Plant
+                    </small>
+
+                    <h3>
+                        Aloe Vera
+                    </h3>
+
+
+                    <div class="rating">
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-solid fa-star"></i>
+
+                        <i class="fa-regular fa-star"></i>
+
+                        <span>
+                            (4.0)
+                        </span>
+
+                    </div>
+
+
+                    <div class="plant-bottom">
+
+                        <strong>
+                            ₹249
+                        </strong>
+
+
+                        <button class="add-cart-btn">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- Our Collection / View All → Products -->
+
+        <div class="view-all">
+
+            <a href="pages/plants.html" class="btn primary-btn">
+
+                View All Plants
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about-section" id="about">
+
+
+        <div class="about-image">
+
+            <div class="about-icon">
+
+                <img src="images/nature-image.jpeg" alt="GreenLeaf nature">
+
+            </div>
+
+        </div>
+
+
+        <div class="about-content">
+
+            <p>
+                ABOUT GREENLEAF
+            </p>
+
+
+            <h2>
+
+                Bringing Nature<br>
+
+                Closer to You
+
+            </h2>
+
+
+            <p class="about-text">
+
+                GreenLeaf is a simple online plant store created
+
+                for plant lovers. We provide a variety of indoor,
+
+                outdoor, flowering and medicinal plants.
+
+            </p>
+
+
+            <p class="about-text">
+
+                Our goal is to make buying plants easy, affordable
+
+                and convenient for everyone.
+
+            </p>
+
+
+            <!-- Highlights -->
+
+            <div class="about-highlights">
+
+                <div class="highlight-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    Free Delivery
+                </div>
+
+                <div class="highlight-item">
+                    <i class="fa-solid fa-leaf"></i>
+                    100% Organic
+                </div>
+
+                <div class="highlight-item">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    Quality Assured
+                </div>
+
+            </div>
+
+
+            <!-- Mini Stats -->
+
+            <div class="about-mini-stats">
+
+                <div>
+                    <h4>50K+</h4>
+                    <span>Happy Customers</span>
+                </div>
+
+                <div>
+                    <h4>120+</h4>
+                    <span>Cities Served</span>
+                </div>
+
+                <div>
+                    <h4>6+</h4>
+                    <span>Years Growing</span>
+                </div>
+
+            </div>
+
+
+            <!-- Start Shopping → Products -->
+
+            <a href="pages/plants.html" class="btn primary-btn">
+
+                Start Shopping
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+
+        <div class="footer-container">
+
+
+            <!-- Footer About -->
+
+            <div class="footer-column">
+
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    GreenLeaf
+
+                </div>
+
+
+                <p>
+
+                    Your online destination for beautiful,
+
+                    healthy and affordable plants.
+
+                </p>
+
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <a href="index.html">
+                    Home
+                </a>
+
+
+                <a href="pages/plants.html">
+                    Plants
+                </a>
+
+
+                <a href="pages/categories.html">
+                    Categories
+                </a>
+
+
+                <a href="pages/about.html">
+                    About Us
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Customer Service -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Customer Service
+                </h3>
+
+
+                <a href="pages/login.html">
+                    My Account
+                </a>
+
+
+                <a href="pages/cart.html">
+                    My Cart
+                </a>
+
+
+                <a href="#">
+                    Wishlist
+                </a>
+
+
+                <a href="pages/contact.html">
+                    Help Center
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Tamil Nadu, India
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@greenleaf.com
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 GreenLeaf. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="js/script.js?v=2"></script>
+
+
+</body>
+
+</html>

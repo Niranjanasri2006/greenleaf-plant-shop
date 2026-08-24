@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect Plant Quiz | GreenLeaf Botanical Matchmaker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=4">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <a href="../index.html" class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>GreenLeaf</span>
+        </a>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="plants.html">Plants</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-icons">
+            <!-- Search -->
+            <a href="plants.html" title="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <!-- Notifications -->
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-count" id="notificationCountBadge"></span>
+                </button>
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+                    <div class="notification-dropdown-header">
+                        <div class="notif-header-title">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Dynamically populated from API -->
+                    </div>
+                    <div class="notification-dropdown-footer">
+                        <span>GreenLeaf Store Updates 🌿</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wishlist -->
+            <a href="wishlist.html" title="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count"></span>
+            </a>
+
+            <!-- Cart -->
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz Icon (Active, Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon active" title="Plant Match Quiz" style="color: #2f7d32; background: #e8f5e9;">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <!-- Login -->
+            <a href="login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= ANNOUNCEMENT TICKER ================= -->
+    <div class="announcement-ticker" id="announcementTicker" style="display: none;" role="region" aria-label="Store Announcement">
+        <div class="announcement-ticker-inner">
+            <div class="announcement-badge">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Announcement</span>
+            </div>
+            <div class="announcement-track-wrapper">
+                <div class="announcement-track" id="announcementTrack">
+                    <!-- Populated dynamically via backend API -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE HERO BANNER ================= -->
+    <section class="plants-page-header">
+        <div class="section-heading">
+            <p>BOTANICAL MATCHMAKER</p>
+            <h1>Find Your Perfect Plant</h1>
+            <span>Answer 3 quick lifestyle questions — our plant doctor algorithms will match your ideal green companions.</span>
+        </div>
+    </section>
+
+    <!-- ================= 3-STEP INTERACTIVE QUIZ SECTION ================= -->
+    <section class="plant-quiz-section" id="plantQuizSection" style="border: none; padding: 40px 6% 80px;">
+        <div class="quiz-container">
+
+            <!-- Quiz Steps Tracker -->
+            <div class="quiz-stepper">
+                <div class="quiz-step-indicator active" data-step="1">
+                    <span class="step-num">1</span>
+                    <span class="step-title">Room Light</span>
+                </div>
+                <div class="quiz-step-line"></div>
+                <div class="quiz-step-indicator" data-step="2">
+                    <span class="step-num">2</span>
+                    <span class="step-title">Care Routine</span>
+                </div>
+                <div class="quiz-step-line"></div>
+                <div class="quiz-step-indicator" data-step="3">
+                    <span class="step-num">3</span>
+                    <span class="step-title">Pet Presence</span>
+                </div>
+                <div class="quiz-step-line"></div>
+                <div class="quiz-step-indicator" data-step="4">
+                    <span class="step-num"><i class="fa-solid fa-check"></i></span>
+                    <span class="step-title">Matches</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Light -->
+            <div class="quiz-step-panel active" id="quizStep1">
+                <div class="quiz-question-box">
+                    <h3>Where will your plant live?</h3>
+                    <p>Select the typical sunlight condition for your room or space:</p>
+                </div>
+                <div class="quiz-options-grid">
+                    <button type="button" class="quiz-option-card" data-group="light" data-val="low">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-cloud-moon"></i></div>
+                        <h4>Low Light / Shady Corner</h4>
+                        <p>Bedrooms, darker hallways, or office cubicles with minimal direct sun.</p>
+                    </button>
+
+                    <button type="button" class="quiz-option-card selected" data-group="light" data-val="indirect">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-sun-plant-wilt"></i></div>
+                        <h4>Indirect / Filtered Sunlight</h4>
+                        <p>Living rooms, well-lit spaces near sheer-curtain windows, or bright offices.</p>
+                    </button>
+
+                    <button type="button" class="quiz-option-card" data-group="light" data-val="bright">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-sun"></i></div>
+                        <h4>Direct Bright Sunlight</h4>
+                        <p>Sunny window sills, open balconies, or outdoor patios with 4+ hours of sun.</p>
+                    </button>
+                </div>
+                <div class="quiz-nav-row">
+                    <span></span>
+                    <button type="button" class="quiz-nav-btn next-btn" onclick="goToQuizStep(2)">
+                        <span>Next: Care Routine</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Care / Watering -->
+            <div class="quiz-step-panel" id="quizStep2">
+                <div class="quiz-question-box">
+                    <h3>What is your plant parenting style?</h3>
+                    <p>How often are you able to water or check on your plants?</p>
+                </div>
+                <div class="quiz-options-grid">
+                    <button type="button" class="quiz-option-card" data-group="water" data-val="low">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4>Forgetful / Low Maintenance</h4>
+                        <p>Drought-tolerant plants that thrive on neglect (water every 2–3 weeks).</p>
+                    </button>
+
+                    <button type="button" class="quiz-option-card selected" data-group="water" data-val="moderate">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <h4>Weekly Caretaker</h4>
+                        <p>Standard weekly routine (check & water every 7–10 days when soil is dry).</p>
+                    </button>
+
+                    <button type="button" class="quiz-option-card" data-group="water" data-val="frequent">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-hand-holding-droplet"></i></div>
+                        <h4>Dedicated Plant Enthusiast</h4>
+                        <p>Loves frequent watering, daily misting, and tending to flowering foliage.</p>
+                    </button>
+                </div>
+                <div class="quiz-nav-row">
+                    <button type="button" class="quiz-nav-btn back-btn" onclick="goToQuizStep(1)">
+                        <i class="fa-solid fa-arrow-left"></i> <span>Back</span>
+                    </button>
+                    <button type="button" class="quiz-nav-btn next-btn" onclick="goToQuizStep(3)">
+                        <span>Next: Pet Safety</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 3: Pet Safety -->
+            <div class="quiz-step-panel" id="quizStep3">
+                <div class="quiz-question-box">
+                    <h3>Do you have furry friends at home?</h3>
+                    <p>Tell us if we should filter specifically for 100% non-toxic & pet-safe plants:</p>
+                </div>
+                <div class="quiz-options-grid quiz-options-grid-2">
+                    <button type="button" class="quiz-option-card" data-group="pets" data-val="1">
+                        <div class="quiz-option-icon pet"><i class="fa-solid fa-shield-dog"></i></div>
+                        <h4>Yes, I Have Pets (Dogs / Cats) 🐾</h4>
+                        <p>Show me strictly 100% non-toxic, pet-friendly botanical species certified safe.</p>
+                    </button>
+
+                    <button type="button" class="quiz-option-card selected" data-group="pets" data-val="all">
+                        <div class="quiz-option-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                        <h4>No Pets / High Shelves 🪴</h4>
+                        <p>Explore all botanical varieties, including standard air purifiers and tropical favorites.</p>
+                    </button>
+                </div>
+                <div class="quiz-nav-row">
+                    <button type="button" class="quiz-nav-btn back-btn" onclick="goToQuizStep(2)">
+                        <i class="fa-solid fa-arrow-left"></i> <span>Back</span>
+                    </button>
+                    <button type="button" class="quiz-nav-btn match-btn" onclick="calculateAndShowQuizMatches()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Find My Botanical Matches</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 4: Results -->
+            <div class="quiz-step-panel" id="quizResultsStep">
+                <div class="quiz-results-header">
+                    <div class="results-badge"><i class="fa-solid fa-circle-check"></i> Perfect Matches Found!</div>
+                    <h3>Here are Your Tailored Botanical Matches</h3>
+                    <p id="quizResultsSummaryText">Based on your room lighting, care routine, and pet preferences:</p>
+                </div>
+
+                <div class="quiz-matched-cards-grid" id="quizMatchedGrid">
+                    <!-- Populated dynamically with matched plant cards -->
+                </div>
+
+                <div class="quiz-results-footer">
+                    <button type="button" class="quiz-reset-btn" onclick="resetPlantQuiz()">
+                        <i class="fa-solid fa-rotate-left"></i> Retake Quiz
+                    </button>
+                    <a href="plants.html" class="quiz-browse-all-btn">
+                        Browse Full Catalog <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>About GreenLeaf</h3>
+                <p>Bringing nature closer to you with carefully nurtured indoor, outdoor, flowering, and medicinal plants.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="plants.html">Plants</a>
+                <a href="categories.html">Categories</a>
+                <a href="quiz.html">Plant Quiz</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <a href="contact.html">Help Center</a>
+                <a href="about.html#guarantee">7-Day Guarantee</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="wishlist.html">My Wishlist</a>
+            </div>
+            <div class="footer-column">
+                <h3>Connect With Us</h3>
+                <p><i class="fa-solid fa-envelope"></i> care@greenleafbotanicals.com</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <div class="social-icons" style="margin-top: 14px;">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GreenLeaf Botanicals. All rights reserved. Grown with love & care.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

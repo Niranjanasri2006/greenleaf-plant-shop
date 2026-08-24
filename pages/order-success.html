@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Placed Successfully! | GreenLeaf</title>
+    <meta name="description" content="Your GreenLeaf plant order has been confirmed.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .success-page {
+            padding: 50px 6% 90px;
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .success-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 40px 45px;
+            max-width: 760px;
+            width: 100%;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .success-icon-wrap {
+            width: 84px;
+            height: 84px;
+            background: #e9f5e8;
+            color: #2f7d32;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 0 12px rgba(47, 125, 50, 0.08);
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 10px rgba(47, 125, 50, 0.08); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(47, 125, 50, 0.14); }
+        }
+
+        .success-card h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .success-card p.subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        .order-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f4faf3;
+            border: 1px solid #d4ebd2;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+        }
+
+        .order-details-box {
+            background: #fafdfa;
+            border: 1px solid #e1eee0;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #dce8dc;
+        }
+
+        .info-cell h5 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin: 0 0 4px;
+        }
+
+        .info-cell p {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .order-items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .order-items-table th {
+            text-align: left;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #edf4eb;
+        }
+
+        .order-items-table td {
+            padding: 12px 0;
+            font-size: 14px;
+            color: var(--dark);
+            border-bottom: 1px solid #edf4eb;
+            vertical-align: middle;
+        }
+
+        .item-cell-flex {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .item-cell-flex img {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        .financial-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .financial-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .financial-row.total {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            padding-top: 10px;
+            margin-top: 6px;
+            border-top: 1.5px dashed #d8e4d5;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Printable Tax Invoice Styles */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printableInvoice, #printableInvoice * {
+                visibility: visible;
+            }
+
+            #printableInvoice {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 40px;
+                background: white;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header no-print">
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>GreenLeaf</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="plants.html">Plants</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-icons">
+            <a href="plants.html" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="wishlist.html" class="nav-icon" title="Wishlist"><i class="fa-regular fa-heart"></i><span class="wishlist-count"></span></a>
+            <a href="cart.html" title="Cart"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count"></span></a>
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz"><i class="fa-solid fa-wand-magic-sparkles"></i></a>
+            <a href="login.html" title="Login"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- ================= SUCCESS CONTENT ================= -->
+    <main class="success-page">
+        <div class="success-card" id="printableInvoice">
+
+            <div class="success-icon-wrap no-print">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <!-- Tax Invoice Header for Print -->
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2f7d32; padding-bottom: 16px; margin-bottom: 24px;">
+                <div style="text-align: left;">
+                    <div style="display: flex; align-items: center; gap: 8px; font-size: 24px; font-weight: 800; color: #2f7d32;">
+                        <i class="fa-solid fa-leaf"></i> GreenLeaf Plant Shop
+                    </div>
+                    <small style="color: #64748b;">Eco-Friendly Botanical Nursery • GSTIN: 33AAAAA0000A1Z5</small>
+                </div>
+                <div style="text-align: right;">
+                    <h3 style="margin: 0; color: #0f172a; font-size: 18px;">TAX INVOICE</h3>
+                    <small id="invoiceDate" style="color: #64748b; font-weight: 600;"></small>
+                </div>
+            </div>
+
+            <h1 class="no-print">Order Placed Successfully! 🎉</h1>
+            <p class="subtitle no-print">Thank you for your green purchase. We are packing your plants with extreme care and sustainable love.</p>
+
+            <div class="order-badge-pill">
+                <span>Order ID: <strong id="orderIdText">Loading...</strong></span>
+                <span>•</span>
+                <span>Status: <strong id="orderStatusText" style="color: #2f7d32;">Pending Confirmation</strong></span>
+            </div>
+
+            <div class="order-details-box">
+                <div class="info-grid">
+                    <div class="info-cell">
+                        <h5>Estimated Delivery Date</h5>
+                        <p id="estDeliveryDate">3–5 Business Days</p>
+                    </div>
+                    <div class="info-cell">
+                        <h5>Delivery Method</h5>
+                        <p id="delMethodText">Standard Eco Delivery</p>
+                    </div>
+                    <div class="info-cell">
+                        <h5>Shipping Address</h5>
+                        <p id="shipAddressText">...</p>
+                    </div>
+                    <div class="info-cell">
+                        <h5>Payment Information</h5>
+                        <p id="payMethodText">UPI (Simulator) • Paid</p>
+                    </div>
+                </div>
+
+                <div id="giftMessageBox" style="display: none; background: #fff8eb; border: 1px solid #fed7aa; padding: 12px 14px; border-radius: 10px; margin-bottom: 18px; font-size: 13.5px; color: #9a3412;">
+                    <strong>🎁 Gift Message:</strong> <span id="giftMessageText"></span>
+                </div>
+
+                <!-- Products Table -->
+                <table class="order-items-table">
+                    <thead>
+                        <tr>
+                            <th>Botanical Plant</th>
+                            <th style="text-align: center;">Qty</th>
+                            <th style="text-align: right;">Price</th>
+                            <th style="text-align: right;">Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceItemsTbody">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+
+                <!-- Financial Totals -->
+                <div class="financial-summary">
+                    <div class="financial-row">
+                        <span>Items Subtotal</span>
+                        <span id="subtotalAmount">₹0</span>
+                    </div>
+                    <div class="financial-row" style="color: #16a34a;">
+                        <span id="discountLabelText">Discount</span>
+                        <span id="discountAmount">- ₹0</span>
+                    </div>
+                    <div class="financial-row">
+                        <span>Delivery & Packaging</span>
+                        <span id="deliveryAmount">₹0</span>
+                    </div>
+                    <div class="financial-row" id="giftWrapAmountRow" style="display: none;">
+                        <span>Eco Gift Wrapping</span>
+                        <span>₹40</span>
+                    </div>
+                    <div class="financial-row total">
+                        <span>Total Paid</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="success-actions no-print">
+                <button type="button" class="btn" style="background: #2f7d32; color: #ffffff;" id="downloadInvoiceBtn">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Download / Print Tax Invoice
+                </button>
+                <a href="track-order.html" class="btn" style="background: #eff6ff; color: #1e40af;" id="trackOrderBtn">
+                    <i class="fa-solid fa-truck-fast"></i> Track Order
+                </a>
+                <a href="orders.html" class="btn" style="background: #f1f5f9; color: #334155;">
+                    <i class="fa-solid fa-box-archive"></i> View All Orders
+                </a>
+                <a href="plants.html" class="btn primary-btn">
+                    <i class="fa-solid fa-seedling"></i> Continue Shopping
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer no-print">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-leaf"></i> GreenLeaf
+                </div>
+                <p>Your online destination for beautiful, healthy, and sustainably packaged plants.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="plants.html">Plants</a>
+                <a href="categories.html">Categories</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <a href="login.html">My Account</a>
+                <a href="cart.html">My Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="contact.html">Help Center</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Tamil Nadu, India</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> support@greenleaf.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GreenLeaf. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/script.js?v=3"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get("orderId");
+
+            let order = null;
+
+            // 1. Try to load from sessionStorage
+            const cached = sessionStorage.getItem("greenleafLastOrder");
+            if (cached) {
+                try {
+                    const parsed = JSON.parse(cached);
+                    if (!orderId || parsed.order_id === orderId) {
+                        order = parsed;
+                    }
+                } catch (e) {
+                    // Ignore
+                }
+            }
+
+            // 2. If not cached, fetch from backend API
+            if (!order && orderId) {
+                try {
+                    const token = getToken();
+                    const headers = token ? { "Authorization": "Bearer " + token } : {};
+                    const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                    const res = await fetch(`${apiBase}/api/orders/${encodeURIComponent(orderId)}`, { headers });
+                    const data = await res.json();
+                    if (data.success && data.order) {
+                        order = data.order;
+                    }
+                } catch (err) {
+                    console.error("Error fetching order:", err);
+                }
+            }
+
+            if (!order) {
+                document.getElementById("orderIdText").textContent = orderId || "Order Placed";
+                return;
+            }
+
+            renderOrderDetails(order);
+
+            // Setup Invoice Print button
+            document.getElementById("downloadInvoiceBtn").addEventListener("click", function () {
+                window.print();
+            });
+        });
+
+        function renderOrderDetails(order) {
+            document.getElementById("orderIdText").textContent = order.order_id;
+            document.getElementById("orderStatusText").textContent = order.order_status;
+
+            const orderDate = new Date(order.created_at || Date.now());
+            document.getElementById("invoiceDate").textContent = "Date: " + orderDate.toLocaleDateString("en-IN", {
+                day: "numeric", month: "short", year: "numeric"
+            });
+
+            // Delivery Date Calculation
+            let daysToAdd = 3;
+            if (order.delivery_method && order.delivery_method.includes("Express")) {
+                daysToAdd = 1;
+            }
+            const deliveryDate = new Date(orderDate.getTime() + daysToAdd * 24 * 60 * 60 * 1000);
+            document.getElementById("estDeliveryDate").textContent = deliveryDate.toLocaleDateString("en-IN", {
+                weekday: "short", day: "numeric", month: "short", year: "numeric"
+            });
+
+            document.getElementById("delMethodText").textContent = order.delivery_method || "Standard Eco Delivery";
+
+            // Address
+            let addr = order.shipping_address;
+            if (typeof addr === "object" && addr !== null) {
+                document.getElementById("shipAddressText").textContent = `${addr.fullName || ""}, ${addr.address || ""}, ${addr.city || ""}, ${addr.state || ""} - ${addr.pincode || ""} (Ph: ${addr.phone || ""})`;
+            } else {
+                document.getElementById("shipAddressText").textContent = String(addr || "Address provided");
+            }
+
+            document.getElementById("payMethodText").textContent = `${order.payment_method} • ${order.payment_status}`;
+
+            // Gift Message
+            if (order.gift_option && order.gift_message) {
+                document.getElementById("giftMessageBox").style.display = "block";
+                document.getElementById("giftMessageText").textContent = order.gift_message;
+            }
+
+            // Items Table
+            const tbody = document.getElementById("invoiceItemsTbody");
+            tbody.innerHTML = "";
+
+            if (order.items && Array.isArray(order.items)) {
+                order.items.forEach((item) => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td>
+                            <div class="item-cell-flex">
+                                <img src="${item.plant_image || '../images/plants/money-plant.jpeg'}" alt="${item.plant_name}" onerror="this.src='../images/plants/money-plant.jpeg'">
+                                <div>
+                                    <strong>${item.plant_name}</strong>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="text-align: center; font-weight: 700;">${item.quantity}</td>
+                        <td style="text-align: right;">₹${item.price}</td>
+                        <td style="text-align: right; font-weight: 700;">₹${item.subtotal}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // Totals
+            document.getElementById("subtotalAmount").textContent = "₹" + order.subtotal;
+            const discountLabel = order.coupon_code ? `Coupon Discount (${order.coupon_code})` : (order.discount > 0 ? "Offer Discount (10%)" : "Discount");
+            const discLabelEl = document.getElementById("discountLabelText");
+            if (discLabelEl) discLabelEl.textContent = discountLabel;
+            document.getElementById("discountAmount").textContent = "- ₹" + (order.discount || 0);
+            document.getElementById("deliveryAmount").textContent = order.delivery_fee === 0 ? "FREE" : "₹" + order.delivery_fee;
+
+            if (order.gift_wrap) {
+                document.getElementById("giftWrapAmountRow").style.display = "flex";
+            }
+
+            document.getElementById("totalAmount").textContent = "₹" + order.total;
+
+            // Update Track Order Link
+            const trackBtn = document.getElementById("trackOrderBtn");
+            if (trackBtn) {
+                trackBtn.href = `track-order.html?orderId=${encodeURIComponent(order.order_id)}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

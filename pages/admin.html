@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | GreenLeaf</title>
+    <meta name="description" content="GreenLeaf Admin Dashboard - Manage Products, Testimonials, and Customers">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="admin-page-body">
+
+    <!-- ================= ADMIN HEADER ================= -->
+    <header class="admin-header">
+        <div class="admin-brand">
+            <i class="fa-solid fa-leaf"></i>
+            <span>GreenLeaf Admin Center</span>
+        </div>
+        <div class="admin-nav-links">
+            <a href="../index.html" class="admin-nav-btn admin-store-link" title="Go to Store Homepage">
+                <i class="fa-solid fa-store"></i>
+                <span>View Store</span>
+            </a>
+            <span class="admin-user-tag" id="adminUserTag">Admin</span>
+            <button type="button" class="admin-nav-btn" id="adminLogoutBtn" title="Sign Out">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= ADMIN DASHBOARD ================= -->
+    <main class="admin-dashboard-container">
+
+        <!-- Navigation Tabs -->
+        <nav class="admin-tabs" role="tablist">
+            <button type="button" class="admin-tab active" data-tab="overviewTab">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Overview</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="ordersTab">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Customer Orders</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="couponsTab">
+                <i class="fa-solid fa-tags"></i>
+                <span>Coupons & Offers</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="plantsTab">
+                <i class="fa-solid fa-seedling"></i>
+                <span>Products Catalog</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="testimonialsTab">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Testimonials & Reviews</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="announcementTab">
+                <i class="fa-solid fa-bullhorn"></i>
+                <span>Announcement Bar</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="notificationsTab">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </button>
+            <button type="button" class="admin-tab" data-tab="customersTab">
+                <i class="fa-solid fa-users"></i>
+                <span>Customer Directory</span>
+            </button>
+        </nav>
+
+        <!-- ================= TAB 1: OVERVIEW ================= -->
+        <section class="admin-tab-content active" id="overviewTab">
+            <div class="admin-kpi-grid">
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon" style="background: #e0f2fe; color: #0284c7;">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Total Orders</h4>
+                        <div class="kpi-num" id="kpiTotalOrders">0</div>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon" style="background: #ecfdf5; color: #059669;">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Total Store Revenue</h4>
+                        <div class="kpi-num" id="kpiTotalRevenue">₹0</div>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon green">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Total Plants</h4>
+                        <div class="kpi-num" id="kpiTotalPlants">0</div>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon blue">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Published Plants</h4>
+                        <div class="kpi-num" id="kpiPublishedPlants">0</div>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon amber">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Active Testimonials</h4>
+                        <div class="kpi-num" id="kpiTestimonials">0</div>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Total Registered Users</h4>
+                        <div class="kpi-num" id="kpiTotalUsers">0</div>
+                    </div>
+                </div>
+
+                <div class="admin-kpi-card">
+                    <div class="admin-kpi-icon" style="background: #ffe4e6; color: #e11d48;">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div class="admin-kpi-info">
+                        <h4>Active Notifications</h4>
+                        <div class="kpi-num" id="kpiNotifications">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action Cards -->
+            <div class="admin-table-card" style="padding: 28px; margin-bottom: 24px;">
+                <h3 style="font-size: 18px; color: #0f172a; margin-bottom: 12px;">🌿 Quick Store Management</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 20px; line-height: 1.5;">
+                    Welcome to the GreenLeaf Admin Control Center. From here you can add new botanical plants to your
+                    store, publish or hide products in real-time, moderate customer testimonials, and manage users.
+                </p>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button type="button" class="admin-btn admin-btn-primary" id="quickAddPlantBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add New Plant Product</span>
+                    </button>
+                    <button type="button" class="admin-btn" style="background: #e9f5e8; color: #2f7d32;"
+                        id="quickAddTestimonialBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Customer Testimonial</span>
+                    </button>
+                    <button type="button" class="admin-btn" style="background: #eff6ff; color: #1e40af;"
+                        id="quickManageAnnBtn">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>Manage Announcement Bar</span>
+                    </button>
+                    <button type="button" class="admin-btn" style="background: #ffe4e6; color: #be123c;"
+                        id="quickAddNotifBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Create Notification</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: CUSTOMER ORDERS ================= -->
+        <section class="admin-tab-content" id="ordersTab">
+            <div class="admin-control-bar" style="flex-wrap: wrap; gap: 12px;">
+                <div class="admin-search-box" style="min-width: 260px;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="orderSearchInput" placeholder="Search orders by ID, customer name, email, tracking...">
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <div style="width: 190px;">
+                        <div class="custom-dropdown-wrap" id="orderStatusFilterWrap">
+                            <button type="button" class="custom-dropdown-btn" id="orderStatusFilterBtn">
+                                <span class="selected-text">All Statuses</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="custom-dropdown-menu" id="orderStatusFilterMenu">
+                                <div class="custom-dropdown-opt active" data-value="all">All Statuses</div>
+                                <div class="custom-dropdown-opt" data-value="Pending">Pending</div>
+                                <div class="custom-dropdown-opt" data-value="Confirmed">Confirmed</div>
+                                <div class="custom-dropdown-opt" data-value="Packed with Care">Packed with Care</div>
+                                <div class="custom-dropdown-opt" data-value="Out for Delivery">Out for Delivery</div>
+                                <div class="custom-dropdown-opt" data-value="Delivered">Delivered</div>
+                                <div class="custom-dropdown-opt" data-value="Cancelled">Cancelled</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-size: 14px; font-weight: 600; color: #64748b;">
+                        Total Orders: <span id="ordersCountBadge" style="color: #2f7d32; font-weight: 800;">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="admin-table-card">
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID / Ref</th>
+                                <th>Customer Info</th>
+                                <th>Ordered Plants</th>
+                                <th>Delivery Address</th>
+                                <th>Payment</th>
+                                <th>Total (₹)</th>
+                                <th>Date Placed</th>
+                                <th>Live Order Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminOrdersTableBody">
+                            <tr>
+                                <td colspan="9" style="text-align: center; padding: 40px; color: #64748b;">
+                                    Loading customer orders...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB: COUPONS & OFFERS ================= -->
+        <section class="admin-tab-content" id="couponsTab">
+            <div class="admin-control-bar" style="flex-wrap: wrap; gap: 12px;">
+                <div class="admin-search-box" style="min-width: 260px;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="couponSearchInput" placeholder="Search coupons by code or discount...">
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; margin-left: auto;">
+                    <span style="font-size: 13.5px; color: #64748b; font-weight: 600;">
+                        Total Coupons: <strong id="couponsCountBadge" style="color: #2f7d32;">0</strong>
+                    </span>
+                    <button type="button" class="admin-btn admin-btn-primary" id="addNewCouponBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Create New Coupon</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-table-card">
+                <div class="admin-table-wrap">
+                    <table class="admin-table admin-coupons-table">
+                        <thead>
+                            <tr>
+                                <th class="col-code">COUPON CODE</th>
+                                <th class="col-discount">DISCOUNT</th>
+                                <th class="col-min-order">MIN. ORDER</th>
+                                <th class="col-max-disc">MAX DISCOUNT</th>
+                                <th class="col-expiry">EXPIRY DATE</th>
+                                <th class="col-usage" style="text-align: center;">USAGE</th>
+                                <th class="col-status" style="text-align: center;">STATUS</th>
+                                <th class="col-actions" style="text-align: center;">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCouponsTableBody">
+                            <!-- Populated dynamically by admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: PLANTS CATALOG ================= -->
+        <section class="admin-tab-content" id="plantsTab">
+            <div class="admin-control-bar">
+                <div class="admin-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="plantSearchInput" placeholder="Search plants by name or category...">
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <div style="width: 170px;">
+                        <div class="custom-dropdown-wrap" id="plantCategoryFilterWrap">
+                            <button type="button" class="custom-dropdown-btn" id="plantCategoryFilterBtn">
+                                <span class="selected-text">All Categories</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="custom-dropdown-menu">
+                                <div class="custom-dropdown-opt active" data-value="all">All Categories</div>
+                                <div class="custom-dropdown-opt" data-value="indoor">Indoor Plants</div>
+                                <div class="custom-dropdown-opt" data-value="outdoor">Outdoor Plants</div>
+                                <div class="custom-dropdown-opt" data-value="flowering">Flowering Plants</div>
+                                <div class="custom-dropdown-opt" data-value="medicinal">Medicinal Plants</div>
+                                <div class="custom-dropdown-opt" data-value="succulent">Succulents</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="admin-btn admin-btn-primary" id="openAddPlantModalBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Add Plant</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Plants Table -->
+            <div class="admin-table-card">
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Plant Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Rating</th>
+                                <th>Status (Live UI)</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminPlantsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">
+                                    Loading plants catalog...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: TESTIMONIALS ================= -->
+        <section class="admin-tab-content" id="testimonialsTab">
+            <div class="admin-control-bar">
+                <div class="admin-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="testimonialSearchInput" placeholder="Search testimonials...">
+                </div>
+
+                <button type="button" class="admin-btn admin-btn-primary" id="openAddTestimonialModalBtn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Testimonial</span>
+                </button>
+            </div>
+
+            <!-- Testimonials Table -->
+            <div class="admin-table-card">
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Rating</th>
+                                <th>Feedback / Quote</th>
+                                <th>Location</th>
+                                <th>Status (Homepage)</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTestimonialsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">
+                                    Loading customer testimonials...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: CUSTOMERS ================= -->
+        <section class="admin-tab-content" id="customersTab">
+            <div class="admin-control-bar">
+                <div class="admin-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="customerSearchInput" placeholder="Search users by name or email...">
+                </div>
+                <div style="font-size: 14px; font-weight: 600; color: #64748b;">
+                    Total Registered: <span id="customerCountBadge" style="color: #2f7d32;">0</span>
+                </div>
+            </div>
+
+            <!-- Customers Table -->
+            <div class="admin-table-card">
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Customer Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role (Editable)</th>
+                                <th>Saved Address</th>
+                                <th>Joined Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminCustomersTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">
+                                    Loading customer directory...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: ANNOUNCEMENT BAR ================= -->
+        <section class="admin-tab-content" id="announcementTab">
+            <div class="admin-table-card" style="padding: 28px; max-width: 920px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h3 style="font-size: 20px; color: #0f172a; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fa-solid fa-bullhorn" style="color: #2f7d32;"></i>
+                            Homepage Announcement / News Ticker
+                        </h3>
+                        <p style="font-size: 14px; color: #64748b; margin: 0; line-height: 1.5;">
+                            Control the scrolling announcement bar displayed at the top of the homepage Hero Section.
+                        </p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span id="adminAnnStatusBadge" class="status-badge published">Active (Visible)</span>
+                    </div>
+                </div>
+
+                <form id="adminAnnouncementForm">
+                    <!-- Enable/Disable Switch -->
+                    <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px 20px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                        <div>
+                            <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">
+                                Enable Announcement Bar
+                            </div>
+                            <div style="font-size: 13px; color: #64748b;">
+                                When enabled with text, the banner will continuously scroll on the homepage. When disabled or empty, it stays completely hidden.
+                            </div>
+                        </div>
+                        <label style="display: inline-flex; align-items: center; cursor: pointer; gap: 10px;">
+                            <input type="checkbox" id="adminAnnEnabled" style="width: 22px; height: 22px; accent-color: #2f7d32; cursor: pointer;">
+                            <span style="font-size: 14px; font-weight: 600; color: #1e293b;" id="adminAnnToggleLabel">Enabled</span>
+                        </label>
+                    </div>
+
+                    <!-- Announcement Text Field -->
+                    <div class="admin-form-group" style="margin-bottom: 22px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label for="adminAnnText" style="font-size: 14px; font-weight: 700; color: #0f172a;">
+                                Announcement Message / News Content *
+                            </label>
+                            <span id="adminAnnCharCount" style="font-size: 12px; color: #94a3b8; font-weight: 600;">0 characters</span>
+                        </div>
+                        <textarea id="adminAnnText" rows="3" placeholder="e.g. 🌿 Spring Plant Festival! Enjoy 20% off all indoor plants with coupon code SPRING20. Free shipping above $50!" style="width: 100%; padding: 12px 16px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; font-family: inherit; resize: vertical; line-height: 1.5; outline: none;"></textarea>
+                        <div style="font-size: 12.5px; color: #64748b; margin-top: 5px;">
+                            Tip: You can use emojis (🌿, 🌸, 🎉, 🚚, ⭐) and mention special codes, discounts, or seasonal delivery notices.
+                        </div>
+                    </div>
+
+                    <!-- Live Preview Box -->
+                    <div style="margin-bottom: 26px;">
+                        <div style="font-size: 13px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-eye" style="color: #2f7d32;"></i>
+                            Live Website Preview
+                        </div>
+                        <div id="adminAnnPreviewContainer" style="border: 1px dashed #cbd5e1; border-radius: 10px; overflow: hidden; background: #ffffff; padding: 4px;">
+                            <div class="announcement-ticker" id="adminAnnPreviewTicker" style="display: flex;">
+                                <div class="announcement-ticker-inner">
+                                    <div class="announcement-badge">
+                                        <i class="fa-solid fa-bullhorn"></i>
+                                        <span>Announcement</span>
+                                    </div>
+                                    <div class="announcement-track-wrapper">
+                                        <div class="announcement-track" id="adminAnnPreviewTrack">
+                                            <!-- Dynamically generated live preview items -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="adminAnnPreviewHiddenNotice" style="display: none; padding: 18px; text-align: center; color: #94a3b8; font-size: 13.5px; font-style: italic; background: #f8fafc;">
+                                <i class="fa-solid fa-eye-slash" style="margin-right: 6px;"></i> Announcement bar is currently disabled or empty (Hidden from live website)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Actions -->
+                    <div style="display: flex; gap: 12px; justify-content: flex-end; align-items: center; border-top: 1px solid #e2e8f0; padding-top: 20px;">
+                        <button type="button" class="admin-btn" id="adminAnnResetBtn" style="background: #f1f5f9; color: #475569;">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Discard Changes</span>
+                        </button>
+                        <button type="submit" class="admin-btn admin-btn-primary" id="adminAnnSaveBtn">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Save Announcement</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: NOTIFICATIONS MANAGEMENT ================= -->
+        <section class="admin-tab-content" id="notificationsTab">
+            <div class="admin-control-bar">
+                <div class="admin-search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="notifSearchInput" placeholder="Search notifications by title or message...">
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <div style="width: 190px;">
+                        <div class="custom-dropdown-wrap" id="notifTypeFilterWrap">
+                            <button type="button" class="custom-dropdown-btn" id="notifTypeFilterBtn">
+                                <span class="selected-text">All Types</span>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </button>
+                            <div class="custom-dropdown-menu">
+                                <div class="custom-dropdown-opt active" data-value="all">All Types</div>
+                                <div class="custom-dropdown-opt" data-value="promo">Sale & Offers 🏷️</div>
+                                <div class="custom-dropdown-opt" data-value="product">New Arrivals 🌱</div>
+                                <div class="custom-dropdown-opt" data-value="shipping">Shipping & Delivery 🚚</div>
+                                <div class="custom-dropdown-opt" data-value="info">Store Notice 📢</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="admin-btn admin-btn-primary" id="openAddNotificationBtn">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Create Notification</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notifications Table -->
+            <div class="admin-table-card">
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Notification Details</th>
+                                <th>Category / Type</th>
+                                <th>Target Link</th>
+                                <th>Date Published</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminNotificationsTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px; color: #64748b;">
+                                    Loading store notifications...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= ADD / EDIT PLANT MODAL ================= -->
+    <div class="admin-modal-overlay" id="plantModalOverlay">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3 id="plantModalTitle">Add New Plant Product</h3>
+                <button type="button" class="admin-modal-close" id="closePlantModalBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="plantForm">
+                <input type="hidden" id="plantFormId" value="">
+                <div class="admin-modal-body">
+                    <div class="admin-form-grid">
+                        <div class="admin-form-group">
+                            <label for="plantFormName">Plant Name *</label>
+                            <input type="text" id="plantFormName" placeholder="e.g. Fiddle Leaf Fig" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormCategory">Category *</label>
+                            <div class="custom-dropdown-wrap" id="plantFormCategoryWrap">
+                                <button type="button" class="custom-dropdown-btn" id="plantFormCategoryBtn">
+                                    <span class="selected-text">Indoor Plant</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="custom-dropdown-menu">
+                                    <div class="custom-dropdown-opt active" data-value="Indoor Plant">Indoor Plant</div>
+                                    <div class="custom-dropdown-opt" data-value="Outdoor Plant">Outdoor Plant</div>
+                                    <div class="custom-dropdown-opt" data-value="Flowering Plant">Flowering Plant</div>
+                                    <div class="custom-dropdown-opt" data-value="Medicinal Plant">Medicinal Plant</div>
+                                    <div class="custom-dropdown-opt" data-value="Succulent Plant">Succulent Plant</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormPrice">Price (₹) *</label>
+                            <input type="number" id="plantFormPrice" placeholder="299" min="1" step="1" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormRating">Rating (1.0 to 5.0)</label>
+                            <input type="number" id="plantFormRating" placeholder="4.8" min="1" max="5" step="0.1"
+                                value="5.0">
+                        </div>
+
+                        <!-- 1. Front View Image (Primary) -->
+                        <div class="admin-form-group full-span">
+                            <label for="plantFormImage">1. Front View Image (Default / Primary) *</label>
+
+                            <!-- Source Actions Toolbar -->
+                            <div class="admin-image-toolbar">
+                                <label class="admin-action-chip upload-chip" for="plantFormImageFile"
+                                    title="Upload front view image directly from your computer">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Upload From Computer</span>
+                                    <input type="file" id="plantFormImageFile" accept="image/*" style="display: none;">
+                                </label>
+
+                                <button type="button" class="admin-action-chip gallery-chip" id="openLocalGalleryBtn"
+                                    title="Browse all 50+ local stock plant images">
+                                    <i class="fa-solid fa-images"></i>
+                                    <span>Browse Local Gallery (50+)</span>
+                                </button>
+
+                                <div class="custom-dropdown-wrap" id="plantPresetImageWrap"
+                                    style="flex: 1; min-width: 160px;">
+                                    <button type="button" class="custom-dropdown-btn" id="plantPresetImageBtn">
+                                        <span class="selected-text">Quick Stock Preset</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                    <div class="custom-dropdown-menu" id="plantPresetImageMenu">
+                                        <div class="custom-dropdown-opt" data-value="images/plants/money-plant.jpeg">
+                                            Money Plant</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/snake-plant.jpeg">
+                                            Snake Plant</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/jade-plant.jpeg">Jade
+                                            Plant</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/outdoor-palm.jpeg">
+                                            Outdoor Palm</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/rose.jpeg">Rose</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/hibiscus.jpeg">
+                                            Hibiscus</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/aloe-vera.jpeg">Aloe
+                                            Vera</div>
+                                        <div class="custom-dropdown-opt" data-value="images/plants/tulsi.jpeg">Tulsi
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Manual Path Input -->
+                            <div style="margin-top: 10px;">
+                                <input type="text" id="plantFormImage"
+                                    placeholder="Upload from computer, browse stock gallery, or enter image path..."
+                                    value="" style="width: 100%; font-family: monospace; font-size: 13px;" required>
+                            </div>
+
+                            <!-- Live Image Preview Card -->
+                            <div class="admin-image-preview-card" id="plantImagePreviewCard" style="display: none;">
+                                <div class="admin-image-preview-thumb">
+                                    <img id="plantImagePreviewImg" src="" alt="Front View Preview">
+                                </div>
+                                <div class="admin-image-preview-details">
+                                    <div class="admin-image-preview-path" id="plantImagePreviewPath"></div>
+                                    <div class="admin-image-preview-badge" id="plantImagePreviewMeta"></div>
+                                </div>
+                                <button type="button" class="admin-image-preview-reset" id="resetPlantImageBtn"
+                                    title="Clear front view image">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Top View Image (Hover Thumbnail) -->
+                        <div class="admin-form-group full-span">
+                            <label for="plantFormTopImage">2. Top View Image (Hover Thumbnail / Secondary Angle)</label>
+
+                            <!-- Source Actions Toolbar -->
+                            <div class="admin-image-toolbar">
+                                <label class="admin-action-chip upload-chip" for="plantFormTopImageFile"
+                                    title="Upload top view image directly from your computer">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Upload Top View</span>
+                                    <input type="file" id="plantFormTopImageFile" accept="image/*" style="display: none;">
+                                </label>
+
+                                <div class="custom-dropdown-wrap" id="plantPresetTopImageWrap"
+                                    style="flex: 1; min-width: 160px;">
+                                    <button type="button" class="custom-dropdown-btn" id="plantPresetTopImageBtn">
+                                        <span class="selected-text">Quick Top-View Preset</span>
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </button>
+                                    <div class="custom-dropdown-menu" id="plantPresetTopImageMenu">
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/money-plant-diffangle.jpeg">
+                                            Money Plant (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/snake-plant-diffangle.jpeg">
+                                            Snake Plant (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/jade-plant-diffangle.jpeg">
+                                            Jade Plant (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/outdoor-palm-diffangle.jpeg">
+                                            Outdoor Palm (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/rose-diffangle.jpeg">
+                                            Rose (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/hibiscus-diffangle.jpeg">
+                                            Hibiscus (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/aloe-vera-diffangle.jpeg">
+                                            Aloe Vera (Top View)</div>
+                                        <div class="custom-dropdown-opt" data-value="images/diff_angle/tulsi-diffangle.jpeg">
+                                            Tulsi (Top View)</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Manual Path Input -->
+                            <div style="margin-top: 10px;">
+                                <input type="text" id="plantFormTopImage"
+                                    placeholder="Upload from computer, select top-view preset, or enter image path..."
+                                    value="" style="width: 100%; font-family: monospace; font-size: 13px;">
+                            </div>
+
+                            <!-- Live Top View Image Preview Card -->
+                            <div class="admin-image-preview-card" id="plantTopImagePreviewCard" style="display: none;">
+                                <div class="admin-image-preview-thumb">
+                                    <img id="plantTopImagePreviewImg" src="" alt="Top View Preview">
+                                </div>
+                                <div class="admin-image-preview-details">
+                                    <div class="admin-image-preview-path" id="plantTopImagePreviewPath"></div>
+                                    <div class="admin-image-preview-badge" id="plantTopImagePreviewMeta"></div>
+                                </div>
+                                <button type="button" class="admin-image-preview-reset" id="resetPlantTopImageBtn"
+                                    title="Clear top view image">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group full-span">
+                            <label for="plantFormDesc">Short Description</label>
+                            <textarea id="plantFormDesc" rows="2"
+                                placeholder="Brief appealing product overview..."></textarea>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormWatering">Watering Schedule</label>
+                            <input type="text" id="plantFormWatering" placeholder="e.g. Water once every 5-7 days">
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormSunlight">Sunlight Requirement</label>
+                            <input type="text" id="plantFormSunlight" placeholder="e.g. Bright indirect sunlight">
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormHeight">Height / Size</label>
+                            <input type="text" id="plantFormHeight" placeholder="e.g. 25 - 40 cm">
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormPotSize">Pot Size</label>
+                            <input type="text" id="plantFormPotSize" placeholder="e.g. 5-inch nursery pot">
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormCareLevel">Care Level</label>
+                            <div class="custom-dropdown-wrap" id="plantFormCareLevelWrap">
+                                <button type="button" class="custom-dropdown-btn" id="plantFormCareLevelBtn">
+                                    <span class="selected-text">Easy - Beginner Friendly</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="custom-dropdown-menu">
+                                    <div class="custom-dropdown-opt active" data-value="Easy - Beginner Friendly">Easy -
+                                        Beginner Friendly</div>
+                                    <div class="custom-dropdown-opt" data-value="Moderate">Moderate</div>
+                                    <div class="custom-dropdown-opt" data-value="Expert">Expert</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="plantFormPlace">Suitable Place</label>
+                            <input type="text" id="plantFormPlace" placeholder="e.g. Living room, Office desk">
+                        </div>
+
+                        <div class="admin-form-group full-span">
+                            <label for="plantFormCareTips">Care Instructions (Pro Tips)</label>
+                            <textarea id="plantFormCareTips" rows="2"
+                                placeholder="Detailed care guide and watering instructions..."></textarea>
+                        </div>
+
+                        <div class="admin-form-group full-span">
+                            <label for="plantFormBenefits">Key Benefits (One per line)</label>
+                            <textarea id="plantFormBenefits" rows="3"
+                                placeholder="Natural Air Purifier: Absorbs pollutants&#10;Vastu & Feng Shui: Brings prosperity&#10;Low Maintenance: Thrives in standard conditions"></textarea>
+                        </div>
+
+                        <!-- Pet Safety & Product Badge Controls -->
+                        <div class="admin-form-group full-span" style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 12px; padding: 16px 18px; margin-top: 6px;">
+                            <div style="font-size: 14px; font-weight: 700; color: #166534; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-shield-dog" style="font-size: 16px; color: #2f7d32;"></i>
+                                Pet Safety & PDP Badge Settings
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: center;">
+                                <div>
+                                    <label for="plantFormPetSafe" style="font-size: 13px; font-weight: 600; color: #166534; margin-bottom: 5px; display: block;">
+                                        Pet Safety Classification
+                                    </label>
+                                    <select id="plantFormPetSafe" style="width: 100%; padding: 9px 12px; border: 1.5px solid #86efac; border-radius: 8px; font-size: 13.5px; font-weight: 600; background: #ffffff; outline: none;">
+                                        <option value="1">🐾 Pet-Friendly (100% Non-Toxic to Pets)</option>
+                                        <option value="0">⚠️ Not Pet-Safe (Mildly/Moderately Toxic)</option>
+                                    </select>
+                                </div>
+                                <div style="padding-top: 18px;">
+                                    <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: #1e293b;">
+                                        <input type="checkbox" id="plantFormPetBadge" checked style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
+                                        <span>Show Pet Badge on Product Page</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Plant Match Quiz Recommendation Settings -->
+                        <div class="admin-form-group full-span" style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-top: 4px;">
+                            <div style="font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                                <i class="fa-solid fa-wand-magic-sparkles" style="font-size: 15px; color: #2f7d32;"></i>
+                                "Find Your Perfect Plant" Quiz Match Criteria
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+                                <div>
+                                    <label for="plantFormQuizLight" style="font-size: 12.5px; font-weight: 600; color: #475569; margin-bottom: 4px; display: block;">
+                                        Room Light Match
+                                    </label>
+                                    <select id="plantFormQuizLight" style="width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #ffffff; outline: none;">
+                                        <option value="low">Low Light / Shade</option>
+                                        <option value="indirect" selected>Indirect / Filtered Sun</option>
+                                        <option value="bright">Bright / Direct Sunlight</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="plantFormQuizWater" style="font-size: 12.5px; font-weight: 600; color: #475569; margin-bottom: 4px; display: block;">
+                                        Water Routine Match
+                                    </label>
+                                    <select id="plantFormQuizWater" style="width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; background: #ffffff; outline: none;">
+                                        <option value="low">Low (Every 2–3 weeks)</option>
+                                        <option value="moderate" selected>Moderate (Weekly)</option>
+                                        <option value="frequent">Frequent (Every 2–3 days)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="plantFormStockQty" style="font-size: 12.5px; font-weight: 600; color: #475569; margin-bottom: 4px; display: block;">
+                                        Stock Quantity
+                                    </label>
+                                    <input type="number" id="plantFormStockQty" min="0" value="25" style="width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13px; font-weight: 600; outline: none;">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="admin-form-group full-span" style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+                            <input type="checkbox" id="plantFormPublished" checked
+                                style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
+                            <label for="plantFormPublished"
+                                style="margin: 0; cursor: pointer; font-size: 14px; font-weight: 600;">
+                                Publish immediately on store UI
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-btn" id="cancelPlantModalBtn"
+                        style="background: #e2e8f0; color: #475569;">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="savePlantBtn">Save Plant
+                        Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADD / EDIT TESTIMONIAL MODAL ================= -->
+    <div class="admin-modal-overlay" id="testimonialModalOverlay">
+        <div class="admin-modal-box" style="max-width: 520px;">
+            <div class="admin-modal-header">
+                <h3 id="testimonialModalTitle">Add Customer Testimonial</h3>
+                <button type="button" class="admin-modal-close" id="closeTestimonialModalBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="testimonialForm">
+                <input type="hidden" id="testimonialFormId" value="">
+                <div class="admin-modal-body">
+                    <div class="admin-form-grid">
+                        <div class="admin-form-group full-span">
+                            <label for="testimonialFormName">Customer Name *</label>
+                            <input type="text" id="testimonialFormName" placeholder="e.g. Priya Sharma" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="testimonialFormRating">Rating (1 to 5) *</label>
+                            <input type="number" id="testimonialFormRating" min="1" max="5" step="0.5" value="5.0"
+                                required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="testimonialFormLocation">City / Location</label>
+                            <input type="text" id="testimonialFormLocation" placeholder="e.g. Bangalore, India"
+                                value="India">
+                        </div>
+
+                        <div class="admin-form-group full-span">
+                            <label for="testimonialFormComment">Customer Quote / Feedback *</label>
+                            <textarea id="testimonialFormComment" rows="3"
+                                placeholder="Share what the customer loved about GreenLeaf plants..."
+                                required></textarea>
+                        </div>
+
+                        <div class="admin-form-group full-span" style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="testimonialFormPublished" checked
+                                style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
+                            <label for="testimonialFormPublished"
+                                style="margin: 0; cursor: pointer; font-size: 14px; font-weight: 600;">
+                                Display live on homepage testimonials section
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-btn" id="cancelTestimonialModalBtn"
+                        style="background: #e2e8f0; color: #475569;">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="saveTestimonialBtn">Save
+                        Testimonial</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= LOCAL IMAGE GALLERY MODAL ================= -->
+    <div class="admin-modal-overlay" id="localGalleryModalOverlay">
+        <div class="admin-modal-box"
+            style="max-width: 860px; max-height: 88vh; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+            <div class="admin-modal-header" style="padding: 18px 24px;">
+                <div>
+                    <h3 style="margin: 0; font-size: 19px; display: flex; align-items: center; gap: 8px;">
+                        <i class="fa-solid fa-images" style="color: #2f7d32;"></i>
+                        Localhost Plant Image Gallery
+                    </h3>
+                    <p style="margin: 3px 0 0; font-size: 13px; color: #64748b;">
+                        Click any local photo to instantly attach it to this plant product
+                    </p>
+                </div>
+                <button type="button" class="admin-modal-close" id="closeLocalGalleryBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div
+                style="padding: 12px 24px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+                <div style="position: relative; flex: 1; min-width: 240px;">
+                    <i class="fa-solid fa-magnifying-glass"
+                        style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 13.5px;"></i>
+                    <input type="text" id="gallerySearchInput" placeholder="Search 50+ local plant photos..."
+                        style="width: 100%; padding: 8px 12px 8px 34px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 13.5px; outline: none;">
+                </div>
+                <span id="galleryCountBadge"
+                    style="font-size: 12.5px; font-weight: 600; color: #475569; background: #e2e8f0; padding: 5px 12px; border-radius: 20px;">
+                    Loading photos...
+                </span>
+            </div>
+
+            <div id="localGalleryGrid" class="admin-gallery-grid"
+                style="flex: 1; overflow-y: auto; padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 14px; max-height: 52vh;">
+                <!-- Dynamically populated from /api/local-images -->
+            </div>
+
+            <div class="admin-modal-footer"
+                style="padding: 14px 24px; background: #f8fafc; border-top: 1px solid #e2e8f0;">
+                <button type="button" class="admin-btn" id="cancelLocalGalleryBtn"
+                    style="background: #e2e8f0; color: #475569;">Close Gallery</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ADD / EDIT NOTIFICATION MODAL ================= -->
+    <div class="admin-modal-overlay" id="notificationModalOverlay">
+        <div class="admin-modal-box" style="max-width: 680px;">
+            <div class="admin-modal-header">
+                <h3 id="notificationModalTitle">Create Store Offer & Notification</h3>
+                <button type="button" class="admin-modal-close" id="closeNotificationModalBtn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="notificationForm">
+                <input type="hidden" id="notificationFormId" value="">
+                <div class="admin-modal-body">
+                    <div class="admin-form-grid">
+
+                        <!-- Destination Type Selector (Page vs Specific Plant) -->
+                        <div class="admin-form-group full-span">
+                            <label style="font-weight: 700; color: #0f172a; margin-bottom: 8px; display: block;">
+                                Destination Type *
+                            </label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                <label class="dest-type-pill active" id="destTypePageOption" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 2px solid #2f7d32; background: #e9f5e8; border-radius: 10px; cursor: pointer; transition: 0.2s;">
+                                    <input type="radio" name="destinationType" value="page" checked style="accent-color: #2f7d32; width: 18px; height: 18px;">
+                                    <div>
+                                        <strong style="display: block; font-size: 14px; color: #0f172a;"><i class="fa-solid fa-globe" style="color: #2f7d32; margin-right: 4px;"></i> Page</strong>
+                                        <span style="font-size: 12px; color: #64748b;">Plants, Categories, About, Contact</span>
+                                    </div>
+                                </label>
+                                <label class="dest-type-pill" id="destTypePlantOption" style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 2px solid #cbd5e1; background: #ffffff; border-radius: 10px; cursor: pointer; transition: 0.2s;">
+                                    <input type="radio" name="destinationType" value="plant" style="accent-color: #2f7d32; width: 18px; height: 18px;">
+                                    <div>
+                                        <strong style="display: block; font-size: 14px; color: #0f172a;"><i class="fa-solid fa-seedling" style="color: #059669; margin-right: 4px;"></i> Specific Plant</strong>
+                                        <span style="font-size: 12px; color: #64748b;">Direct link & Plant Detail Badge</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Target Page Selection (When Page selected) -->
+                        <div class="admin-form-group full-span" id="targetPageGroup">
+                            <label for="notifTargetPage">Select Target Page *</label>
+                            <div class="custom-dropdown-wrap" id="notifTargetPageWrap">
+                                <button type="button" class="custom-dropdown-btn" id="notifTargetPageBtn">
+                                    <span class="selected-text">Plants Catalog (plants.html)</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="custom-dropdown-menu">
+                                    <div class="custom-dropdown-opt active" data-value="plants">Plants Catalog (plants.html)</div>
+                                    <div class="custom-dropdown-opt" data-value="categories">Categories Page (categories.html)</div>
+                                    <div class="custom-dropdown-opt" data-value="about">About Us Page (about.html)</div>
+                                    <div class="custom-dropdown-opt" data-value="contact">Contact Us Page (contact.html)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Target Specific Plant Selection (When Specific Plant selected) -->
+                        <div class="admin-form-group full-span" id="targetPlantGroup" style="display: none;">
+                            <label for="notifTargetPlant">Select Plant Product *</label>
+                            <div class="custom-dropdown-wrap" id="notifTargetPlantWrap">
+                                <button type="button" class="custom-dropdown-btn" id="notifTargetPlantBtn" style="min-height: 48px;">
+                                    <span class="selected-text">Choose a plant...</span>
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                                <div class="custom-dropdown-menu" id="notifPlantDropdownList" style="max-height: 260px; overflow-y: auto;">
+                                    <!-- Dynamically filled with all existing plants + images -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Offer Badge & Discount Text -->
+                        <div class="admin-form-group">
+                            <label for="notifOfferBadge">Offer Tag / Badge *</label>
+                            <input type="text" id="notifOfferBadge" placeholder="e.g. NEW OFFER or WEEKEND SALE" value="NEW OFFER" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="notifOfferDiscount">Offer Discount / Highlight *</label>
+                            <input type="text" id="notifOfferDiscount" placeholder="e.g. 50% OFF, 20% OFF, ₹100 OFF" value="50% OFF" required>
+                        </div>
+
+                        <!-- Notification Title -->
+                        <div class="admin-form-group full-span">
+                            <label for="notifFormTitle">Notification Title *</label>
+                            <input type="text" id="notifFormTitle" placeholder="e.g. Weekend Sale – 20% OFF or Money Plant 50% OFF" required>
+                        </div>
+
+                        <!-- Notification Description -->
+                        <div class="admin-form-group full-span">
+                            <label for="notifFormMessage">Notification Message</label>
+                            <textarea id="notifFormMessage" rows="3" placeholder="Description shown in customer notification bell and offer banners..."></textarea>
+                        </div>
+
+                        <div class="admin-form-group full-span" style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="notifFormPublished" checked style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
+                            <label for="notifFormPublished" style="margin: 0; cursor: pointer; font-size: 14px; font-weight: 600;">
+                                Publish immediately to customer website (Live)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-btn" id="cancelNotificationModalBtn" style="background: #e2e8f0; color: #475569;">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="saveNotificationBtn">Save Notification</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= ADD / EDIT COUPON MODAL ================= -->
+    <div class="admin-modal-overlay" id="couponModalOverlay">
+        <div class="admin-modal-box" style="max-width: 580px;">
+            <div class="admin-modal-header">
+                <h3 id="couponModalTitle">Create New Coupon</h3>
+                <button type="button" class="admin-modal-close" id="closeCouponModalBtn">&times;</button>
+            </div>
+            <form id="couponForm">
+                <input type="hidden" id="couponEditId" value="">
+                <div class="admin-modal-body">
+                    <div class="admin-form-grid">
+                        <div class="admin-form-group full-span">
+                            <label for="formCouponCode">Coupon Code *</label>
+                            <input type="text" id="formCouponCode" placeholder="e.g. GREEN20 or FREESHIP" style="text-transform: uppercase; font-weight: 800; letter-spacing: 1px;" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="formCouponType">Discount Type *</label>
+                            <select id="formCouponType" style="width: 100%; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-weight: 600; outline: none;">
+                                <option value="percentage">Percentage Discount (%)</option>
+                                <option value="fixed">Fixed Amount (₹)</option>
+                                <option value="freeship">Free Shipping (₹0 Delivery)</option>
+                            </select>
+                        </div>
+
+                        <div class="admin-form-group" id="formCouponValueGroup">
+                            <label for="formCouponValue">Discount Value *</label>
+                            <input type="number" id="formCouponValue" placeholder="e.g. 20 (for 20%) or 50 (for ₹50)" min="0" step="1" required>
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="formCouponMinOrder">Minimum Order Subtotal (₹)</label>
+                            <input type="number" id="formCouponMinOrder" placeholder="e.g. 500 (0 for no min)" min="0" step="1" value="0">
+                        </div>
+
+                        <div class="admin-form-group" id="formCouponMaxDiscGroup">
+                            <label for="formCouponMaxDiscount">Max Discount Cap (₹)</label>
+                            <input type="number" id="formCouponMaxDiscount" placeholder="e.g. 300 (0 for uncapped)" min="0" step="1" value="0">
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="formCouponExpiry">Expiry Date (Optional)</label>
+                            <input type="date" id="formCouponExpiry">
+                        </div>
+
+                        <div class="admin-form-group">
+                            <label for="formCouponUsageLimit">Usage Limit</label>
+                            <input type="number" id="formCouponUsageLimit" placeholder="0 for unlimited" min="0" step="1" value="0">
+                        </div>
+
+                        <div class="admin-form-group full-span" style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
+                            <input type="checkbox" id="formCouponActive" checked style="width: 18px; height: 18px; accent-color: #2f7d32; cursor: pointer;">
+                            <label for="formCouponActive" style="margin: 0; cursor: pointer; font-size: 14px; font-weight: 600;">
+                                Coupon is Active & Redeemable by customers
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-modal-footer">
+                    <button type="button" class="admin-btn" id="cancelCouponModalBtn" style="background: #e2e8f0; color: #475569;">Cancel</button>
+                    <button type="submit" class="admin-btn admin-btn-primary" id="saveCouponBtn">Save Coupon</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/script.js?v=3"></script>
+    <script src="../js/admin.js?v=1"></script>
+</body>
+
+</html>

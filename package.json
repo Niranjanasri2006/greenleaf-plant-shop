@@ -1,0 +1,28 @@
+{
+  "name": "greenleaf-plant-shop",
+  "version": "1.0.0",
+  "description": "GreenLeaf - Online Plant Delivery Web Application",
+  "main": "index.html",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client\" --names \"BACKEND,FRONTEND\" --prefix-colors \"green,cyan\"",
+    "server": "node backend/server.js",
+    "server:dev": "node --watch backend/server.js",
+    "client": "serve . -l 3000 --no-port-switching -c serve.json",
+    "set-role": "node backend/set-role.js",
+    "install:backend": "npm --prefix backend install",
+    "postinstall": "npm --prefix backend install"
+  },
+  "keywords": [
+    "plant-shop",
+    "ecommerce",
+    "greenleaf",
+    "javascript"
+  ],
+  "author": "GreenLeaf",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "serve": "^14.2.3"
+  }
+}

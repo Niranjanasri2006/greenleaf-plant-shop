@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Details | GreenLeaf</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <!-- Logo -->
+        <a href="../index.html" class="logo">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <span>
+                GreenLeaf
+            </span>
+
+        </a>
+
+
+        <!-- Navigation -->
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="plants.html">
+                Plants
+            </a>
+
+            <a href="categories.html">
+                Categories
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <!-- Header Icons -->
+        <div class="header-icons">
+
+            <!-- Search -->
+            <a href="plants.html" title="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </a>
+
+            <!-- Notifications -->
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-count" id="notificationCountBadge"></span>
+                </button>
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+                    <div class="notification-dropdown-header">
+                        <div class="notif-header-title">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Dynamically populated from API -->
+                    </div>
+                    <div class="notification-dropdown-footer">
+                        <span>GreenLeaf Store Updates 🌿</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wishlist -->
+            <a href="wishlist.html" title="Wishlist">
+
+                <i class="fa-regular fa-heart"></i>
+
+                <span class="wishlist-count"></span>
+
+            </a>
+
+
+            <!-- Cart -->
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <!-- Login -->
+            <a href="login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= PAGE HERO ================= -->
+
+    <section class="plants-page-header">
+
+        <div class="section-heading">
+
+            <p>
+                GREENLEAF COLLECTION
+            </p>
+
+            <h1>
+                Plant Details
+            </h1>
+
+            <span>
+                Everything you need to know before you bring it home.
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= BREADCRUMB + PREV/NEXT ================= -->
+
+    <div class="breadcrumb-bar">
+
+        <nav class="breadcrumb" id="detailBreadcrumb" aria-label="Breadcrumb">
+        </nav>
+
+        <div class="detail-product-nav" id="categoryNavFloat">
+
+            <button type="button" class="detail-nav-link" id="categoryPrevBtn" title="Previous in this category">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Previous</span>
+            </button>
+
+            <span class="detail-nav-sep">|</span>
+
+            <button type="button" class="detail-nav-link" id="categoryNextBtn" title="Next in this category">
+                <span>Next</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= PLANT DETAIL ================= -->
+
+    <section class="detail-section">
+
+        <!-- JavaScript dynamically fills this container based on ?id= -->
+        <div class="detail-container" id="plantDetailContainer">
+        </div>
+
+    </section>
+
+
+    <!-- ================= YOU MIGHT ALSO LIKE ================= -->
+
+    <section class="related-section">
+
+        <div class="section-heading">
+
+            <p>
+                EXPLORE MORE
+            </p>
+
+            <h2>
+                You Might Also Like
+            </h2>
+
+        </div>
+
+        <div class="related-carousel">
+
+            <button type="button" class="carousel-arrow carousel-prev" id="relatedPrevBtn" aria-label="Previous plants">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="related-carousel-viewport">
+                <div class="related-track" id="relatedPlants">
+                </div>
+            </div>
+
+            <button type="button" class="carousel-arrow carousel-next" id="relatedNextBtn" aria-label="Next plants">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+
+            <!-- Footer About -->
+
+            <div class="footer-column">
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    GreenLeaf
+
+                </div>
+
+
+                <p>
+                    Your online destination for beautiful,
+                    healthy and affordable plants.
+                </p>
+
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+                <a href="plants.html">
+                    Plants
+                </a>
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+            </div>
+
+
+
+            <!-- Customer Service -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Customer Service
+                </h3>
+
+
+                <a href="login.html">
+                    My Account
+                </a>
+
+                <a href="cart.html">
+                    My Cart
+                </a>
+
+                <a href="wishlist.html">
+                    Wishlist
+                </a>
+
+                <a href="contact.html">
+                    Help Center
+                </a>
+
+            </div>
+
+
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Tamil Nadu, India
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>
+                    +91 98765 43210
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-envelope"></i>
+                    support@greenleaf.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 GreenLeaf. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= ORDER CONFIRMED POPUP ================= -->
+
+    <div class="order-confirm-overlay" id="orderConfirmOverlay">
+
+        <div class="order-confirm-box">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <h3>Order Confirmed!</h3>
+
+            <p>
+                Your order has been placed successfully.
+                You can track it anytime from My Orders.
+            </p>
+
+            <button type="button" class="btn primary-btn" id="orderConfirmViewBtn">
+                View My Orders
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= IMAGE FULLSCREEN LIGHTBOX ================= -->
+
+    <div class="image-lightbox-overlay" id="imageLightboxOverlay">
+
+        <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <button type="button" class="lightbox-nav-btn lightbox-prev-btn" id="lightboxPrevBtn"
+            aria-label="Previous image">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="lightbox-image-wrap">
+            <img id="lightboxImage" src="" alt="">
+        </div>
+
+        <button type="button" class="lightbox-nav-btn lightbox-next-btn" id="lightboxNextBtn" aria-label="Next image">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="../js/script.js?v=2"></script>
+
+</body>
+
+</html>

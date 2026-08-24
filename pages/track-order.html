@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | GreenLeaf</title>
+    <meta name="description" content="Track your GreenLeaf plant delivery in real-time.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .track-page {
+            padding: 50px 6% 90px;
+            min-height: 80vh;
+        }
+
+        .track-container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .track-search-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .track-search-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .track-input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--dark);
+            background: #ffffff;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .track-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(47, 125, 50, 0.15);
+            outline: none;
+        }
+
+        .track-result-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 34px 38px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 22px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #edf4eb;
+        }
+
+        .track-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #e9f5e8;
+            color: #2f7d32;
+        }
+
+        .track-status-pill.cancelled {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* 5-Step Timeline */
+        .timeline-wrapper {
+            position: relative;
+            margin: 35px 0 45px;
+        }
+
+        .timeline-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #f1f5f9;
+            color: #94a3b8;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 0 2px #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step.active .step-icon {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(47, 125, 50, 0.2);
+        }
+
+        .timeline-step.completed .step-icon {
+            background: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 0 0 2px #16a34a;
+        }
+
+        .step-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            line-height: 1.3;
+        }
+
+        .timeline-step.active .step-label {
+            color: var(--primary-dark);
+            font-weight: 800;
+        }
+
+        .timeline-step.completed .step-label {
+            color: #1e293b;
+        }
+
+        .timeline-progress-bar {
+            position: absolute;
+            top: 22px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .timeline-progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .track-info-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            background: #fafdfa;
+            border: 1px solid #e2eee1;
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 24px;
+        }
+
+        .track-info-cell h5 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin: 0 0 6px;
+        }
+
+        .track-info-cell p {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .track-items-list {
+            margin-top: 20px;
+            border-top: 1px solid #edf4eb;
+            padding-top: 20px;
+        }
+
+        .track-item-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .track-item-row img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 650px) {
+            .timeline-steps {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .timeline-step {
+                flex-direction: row;
+                gap: 14px;
+                text-align: left;
+            }
+
+            .timeline-progress-bar {
+                display: none;
+            }
+
+            .track-info-boxes {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>GreenLeaf</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="plants.html">Plants</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-icons">
+            <a href="plants.html" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="wishlist.html" class="nav-icon"><i class="fa-regular fa-heart"></i><span class="wishlist-count"></span></a>
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count"></span></a>
+            <a href="login.html"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-header">
+        <div class="section-heading">
+            <p>DELIVERY TRACKING</p>
+            <h2>Track Your Botanical Order</h2>
+            <span>Check live status & progress for your GreenLeaf plant delivery.</span>
+        </div>
+    </section>
+
+    <!-- ================= MAIN ================= -->
+    <main class="track-page">
+        <div class="track-container">
+
+            <!-- Search Form -->
+            <div class="track-search-card">
+                <h3 style="margin: 0; font-size: 18px; color: var(--dark);">Enter Order ID</h3>
+                <p style="margin: 4px 0 0; font-size: 13.5px; color: var(--text-muted);">Format: GL-2026-XXXX (from your order confirmation receipt)</p>
+
+                <form class="track-search-form" id="trackSearchForm">
+                    <input type="text" class="track-input" id="trackOrderInput" placeholder="e.g. GL-2026-8941" required>
+                    <button type="submit" class="btn primary-btn" id="trackSubmitBtn">
+                        <i class="fa-solid fa-magnifying-glass"></i> Track Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tracking Result -->
+            <div class="track-result-card" id="trackResultCard">
+                <div class="track-header">
+                    <div>
+                        <div style="font-size: 20px; font-weight: 800; color: var(--dark);" id="resultOrderId">GL-2026-XXXX</div>
+                        <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;" id="resultOrderDate">Placed on ...</div>
+                    </div>
+                    <div class="track-status-pill" id="resultStatusPill">
+                        <i class="fa-solid fa-circle-dot"></i>
+                        <span id="resultStatusText">Pending</span>
+                    </div>
+                </div>
+
+                <!-- 5-Step Visual Timeline -->
+                <div class="timeline-wrapper" id="timelineWrapper">
+                    <div class="timeline-progress-bar">
+                        <div class="timeline-progress-fill" id="timelineProgressFill"></div>
+                    </div>
+
+                    <div class="timeline-steps">
+                        <div class="timeline-step" id="step1">
+                            <div class="step-icon"><i class="fa-solid fa-receipt"></i></div>
+                            <div class="step-label">Order Placed</div>
+                        </div>
+                        <div class="timeline-step" id="step2">
+                            <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                            <div class="step-label">Confirmed</div>
+                        </div>
+                        <div class="timeline-step" id="step3">
+                            <div class="step-icon"><i class="fa-solid fa-box-archive"></i></div>
+                            <div class="step-label">Packed with Care</div>
+                        </div>
+                        <div class="timeline-step" id="step4">
+                            <div class="step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div class="step-label">Out for Delivery</div>
+                        </div>
+                        <div class="timeline-step" id="step5">
+                            <div class="step-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                            <div class="step-label">Delivered</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cancelled Notice (if status is Cancelled) -->
+                <div id="cancelledNotice" style="display: none; background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 14px; padding: 18px; margin-bottom: 24px; color: #991b1b;">
+                    <h4 style="margin: 0 0 4px; font-size: 16px;"><i class="fa-solid fa-circle-xmark"></i> This Order Has Been Cancelled</h4>
+                    <p style="margin: 0; font-size: 13.5px;">The items in this order were returned to catalog inventory. If you need assistance, please contact our support team.</p>
+                </div>
+
+                <!-- Info Boxes -->
+                <div class="track-info-boxes">
+                    <div class="track-info-cell">
+                        <h5>Tracking Reference ID</h5>
+                        <p id="resultTrackingNum">TRK-GL-XXXXXX</p>
+                    </div>
+                    <div class="track-info-cell">
+                        <h5>Delivery Method</h5>
+                        <p id="resultDelMethod">Standard Eco Delivery</p>
+                    </div>
+                    <div class="track-info-cell">
+                        <h5>Delivery Destination</h5>
+                        <p id="resultAddress">...</p>
+                    </div>
+                    <div class="track-info-cell">
+                        <h5>Order Total</h5>
+                        <p id="resultTotal">₹0</p>
+                    </div>
+                </div>
+
+                <!-- Items -->
+                <div class="track-items-list">
+                    <h4 style="font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 12px;">Ordered Plants:</h4>
+                    <div id="resultItemsContainer">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid #edf4eb; flex-wrap: wrap; gap: 10px;">
+                    <a href="orders.html" class="btn" style="background: #f1f5f9; color: #475569;">
+                        <i class="fa-solid fa-arrow-left"></i> My Orders
+                    </a>
+
+                    <button type="button" class="btn" style="background: #fee2e2; color: #b91c1c; display: none;" id="cancelOrderBtn">
+                        <i class="fa-solid fa-ban"></i> Cancel Order
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-leaf"></i> GreenLeaf
+                </div>
+                <p>Your online destination for beautiful, healthy, and sustainably packaged plants.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="plants.html">Plants</a>
+                <a href="categories.html">Categories</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <a href="login.html">My Account</a>
+                <a href="cart.html">My Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="contact.html">Help Center</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Tamil Nadu, India</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> support@greenleaf.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GreenLeaf. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/script.js?v=3"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const orderId = urlParams.get("orderId");
+
+            if (orderId) {
+                document.getElementById("trackOrderInput").value = orderId;
+                fetchAndRenderTracking(orderId);
+            }
+
+            document.getElementById("trackSearchForm").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const id = document.getElementById("trackOrderInput").value.trim();
+                if (id) {
+                    fetchAndRenderTracking(id);
+                }
+            });
+        });
+
+        let currentLoadedOrder = null;
+
+        async function fetchAndRenderTracking(orderId) {
+            const resultCard = document.getElementById("trackResultCard");
+            const submitBtn = document.getElementById("trackSubmitBtn");
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Searching...';
+
+            try {
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const res = await fetch(`${apiBase}/api/orders/${encodeURIComponent(orderId)}`, { headers });
+                const data = await res.json();
+
+                if (!res.ok || !data.success || !data.order) {
+                    throw new Error(data.message || "Order not found. Please verify your Order ID.");
+                }
+
+                currentLoadedOrder = data.order;
+                renderTrackingResult(data.order);
+                resultCard.style.display = "block";
+                resultCard.scrollIntoView({ behavior: "smooth" });
+            } catch (err) {
+                alert(err.message || "Failed to load order tracking details.");
+                resultCard.style.display = "none";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i> Track Order';
+            }
+        }
+
+        function renderTrackingResult(order) {
+            document.getElementById("resultOrderId").textContent = order.order_id;
+            const date = new Date(order.created_at || Date.now());
+            document.getElementById("resultOrderDate").textContent = "Placed on " + date.toLocaleDateString("en-IN", {
+                day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+            });
+
+            const statusPill = document.getElementById("resultStatusPill");
+            const statusText = document.getElementById("resultStatusText");
+            statusText.textContent = order.order_status;
+
+            if (order.order_status === "Cancelled") {
+                statusPill.className = "track-status-pill cancelled";
+                document.getElementById("timelineWrapper").style.display = "none";
+                document.getElementById("cancelledNotice").style.display = "block";
+            } else {
+                statusPill.className = "track-status-pill";
+                document.getElementById("timelineWrapper").style.display = "block";
+                document.getElementById("cancelledNotice").style.display = "none";
+                updateTimelineSteps(order.order_status);
+            }
+
+            document.getElementById("resultTrackingNum").textContent = order.tracking_number || "TRK-GL-849201";
+            document.getElementById("resultDelMethod").textContent = order.delivery_method || "Standard Eco Delivery";
+
+            let addr = order.shipping_address;
+            if (typeof addr === "object" && addr !== null) {
+                document.getElementById("resultAddress").textContent = `${addr.fullName || ""}, ${addr.address || ""}, ${addr.city || ""}, ${addr.state || ""} - ${addr.pincode || ""}`;
+            } else {
+                document.getElementById("resultAddress").textContent = String(addr || "Address provided");
+            }
+
+            document.getElementById("resultTotal").textContent = "₹" + order.total + " (" + (order.payment_method || "UPI") + ")";
+
+            // Render Items
+            const itemsContainer = document.getElementById("resultItemsContainer");
+            itemsContainer.innerHTML = "";
+
+            if (order.items && Array.isArray(order.items)) {
+                order.items.forEach((item) => {
+                    const row = document.createElement("div");
+                    row.className = "track-item-row";
+                    row.innerHTML = `
+                        <img src="${item.plant_image || '../images/plants/money-plant.jpeg'}" alt="${item.plant_name}" onerror="this.src='../images/plants/money-plant.jpeg'">
+                        <div style="flex: 1;">
+                            <strong style="color: var(--dark); font-size: 14px;">${item.plant_name}</strong>
+                            <div style="font-size: 12.5px; color: var(--text-muted);">Quantity: ${item.quantity} • ₹${item.price} each</div>
+                        </div>
+                        <div style="font-weight: 800; color: var(--primary-dark); font-size: 14px;">₹${item.subtotal}</div>
+                    `;
+                    itemsContainer.appendChild(row);
+                });
+            }
+
+            // Cancel Button visibility
+            const cancelBtn = document.getElementById("cancelOrderBtn");
+            const canCancel = ["Pending", "Confirmed"].includes(order.order_status);
+            if (canCancel) {
+                cancelBtn.style.display = "inline-flex";
+                cancelBtn.onclick = () => handleCancelOrder(order.order_id);
+            } else {
+                cancelBtn.style.display = "none";
+            }
+        }
+
+        function updateTimelineSteps(status) {
+            const steps = ["step1", "step2", "step3", "step4", "step5"];
+            const fill = document.getElementById("timelineProgressFill");
+
+            // Reset
+            steps.forEach((s) => {
+                const el = document.getElementById(s);
+                if (el) el.className = "timeline-step";
+            });
+
+            const statusMap = {
+                "Pending": { active: 0, progress: "0%" },
+                "Confirmed": { active: 1, progress: "25%" },
+                "Packed with Care": { active: 2, progress: "50%" },
+                "Out for Delivery": { active: 3, progress: "75%" },
+                "Delivered": { active: 4, progress: "100%" }
+            };
+
+            const mapping = statusMap[status] || statusMap["Pending"];
+            fill.style.width = mapping.progress;
+
+            for (let i = 0; i < steps.length; i++) {
+                const el = document.getElementById(steps[i]);
+                if (!el) continue;
+
+                if (i < mapping.active) {
+                    el.className = "timeline-step completed";
+                } else if (i === mapping.active) {
+                    el.className = "timeline-step active";
+                }
+            }
+        }
+
+        async function handleCancelOrder(orderId) {
+            if (!confirm(`Are you sure you want to cancel Order ${orderId}? Your plant items will be restored to store inventory.`)) {
+                return;
+            }
+
+            try {
+                const token = getToken();
+                const headers = { "Content-Type": "application/json" };
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const res = await fetch(`${apiBase}/api/orders/${encodeURIComponent(orderId)}/cancel`, {
+                    method: "PUT",
+                    headers: headers
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || "Failed to cancel order.");
+                }
+
+                alert("Order cancelled successfully.");
+                fetchAndRenderTracking(orderId);
+            } catch (err) {
+                alert("Error cancelling order: " + err.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

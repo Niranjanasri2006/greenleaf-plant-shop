@@ -1,0 +1,20 @@
+{
+  "public": ".",
+  "cleanUrls": false,
+  "directoryListing": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/index", "destination": "/index.html" },
+    { "source": "/pages/plant-detail", "destination": "/pages/plant-detail.html" },
+    { "source": "/pages/plants", "destination": "/pages/plants.html" },
+    { "source": "/pages/categories", "destination": "/pages/categories.html" },
+    { "source": "/pages/cart", "destination": "/pages/cart.html" },
+    { "source": "/pages/wishlist", "destination": "/pages/wishlist.html" },
+    { "source": "/pages/orders", "destination": "/pages/orders.html" },
+    { "source": "/pages/address", "destination": "/pages/address.html" },
+    { "source": "/pages/login", "destination": "/pages/login.html" },
+    { "source": "/pages/admin", "destination": "/pages/admin.html" },
+    { "source": "/pages/about", "destination": "/pages/about.html" },
+    { "source": "/pages/contact", "destination": "/pages/contact.html" }
+  ]
+}

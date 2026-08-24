@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | GreenLeaf</title>
+    <meta name="description" content="Complete your plant purchase with safe and eco-friendly delivery.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .checkout-page {
+            padding: 40px 6% 80px;
+            min-height: 80vh;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 26px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .checkout-card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .checkout-step-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #edf4eb;
+        }
+
+        .step-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 10px;
+            font-size: 14px;
+            color: var(--dark);
+            background: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(47, 125, 50, 0.15);
+            outline: none;
+        }
+
+        .form-error {
+            color: #dc2626;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+
+        /* Delivery Method Options */
+        .delivery-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .delivery-option-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 18px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #ffffff;
+        }
+
+        .delivery-option-card:hover {
+            border-color: #9ecc9a;
+            background: #fafffa;
+        }
+
+        .delivery-option-card.selected {
+            border-color: var(--primary);
+            background: var(--very-light-green);
+            box-shadow: 0 2px 10px rgba(47, 125, 50, 0.08);
+        }
+
+        .delivery-radio {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .delivery-info {
+            flex: 1;
+        }
+
+        .delivery-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 2px;
+        }
+
+        .delivery-info p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .delivery-price {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        /* Gift Option */
+        .gift-box-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #f4f9f3;
+            border: 1px solid var(--border);
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .gift-details-wrap {
+            display: none;
+            margin-top: 16px;
+            padding: 16px;
+            background: #ffffff;
+            border: 1.5px dashed #cde2cc;
+            border-radius: 12px;
+        }
+
+        .gift-details-wrap.show {
+            display: block;
+        }
+
+        /* Simulator Notice Banner */
+        .simulator-notice {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #eef7ed;
+            border: 1.5px solid #c7e6c5;
+            color: #1e3a1b;
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Payment Tab buttons */
+        .payment-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .payment-tab-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 8px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 12px;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--dark);
+            transition: all 0.2s ease;
+        }
+
+        .payment-tab-btn i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+
+        .payment-tab-btn.active {
+            border-color: var(--primary);
+            background: var(--light-green);
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(47, 125, 50, 0.12);
+        }
+
+        .payment-panel {
+            display: none;
+            padding: 20px 22px;
+            border: 1.5px solid #e0ede0;
+            border-radius: 14px;
+            background: #fbfdfb;
+        }
+
+        .payment-panel.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* UPI Simulator Box */
+        .upi-app-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 8px;
+            background: white;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .upi-app-btn:hover {
+            border-color: #9ecc9a;
+            background: #fafffa;
+        }
+
+        .upi-app-btn.active {
+            border-color: var(--primary);
+            background: #e9f5e8;
+            color: #1b5e20;
+        }
+
+        /* Bank Chips */
+        .bank-chip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
+            border: 1.5px solid #dce8dc;
+            border-radius: 8px;
+            background: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .bank-chip:hover {
+            border-color: #9ecc9a;
+            background: #fafffa;
+        }
+
+        .bank-chip.active {
+            border-color: var(--primary);
+            background: #e9f5e8;
+            color: #1b5e20;
+        }
+
+        /* Gift Card Preview */
+        .gift-card-preview {
+            background: #f8fbf7;
+            border: 1.5px dashed #a3cca0;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-top: 16px;
+        }
+
+        /* Order Summary Sticky Card */
+        .checkout-summary {
+            background: #ffffff;
+            border: 1.5px solid #dce8dc;
+            border-radius: 18px;
+            padding: 24px;
+            position: sticky;
+            top: 90px;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-items-list {
+            max-height: 240px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-right: 4px;
+        }
+
+        .summary-item-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .summary-item-row img {
+            width: 52px;
+            height: 52px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            background: radial-gradient(circle, #ffffff 40%, #edf5eb 100%);
+        }
+
+        .summary-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .summary-item-info h4 {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 0 0 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .summary-item-info span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .summary-item-price {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+
+        .checkout-submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(47, 125, 50, 0.28);
+            transition: all 0.2s ease;
+            margin-top: 18px;
+        }
+
+        .checkout-submit-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(47, 125, 50, 0.35);
+        }
+
+        .checkout-submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .trust-badge-row {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px solid #edf4eb;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .trust-badge-row i {
+            color: var(--primary);
+            font-size: 16px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Modal Overlay for OTP Simulation */
+        .otp-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .otp-modal-overlay.active {
+            display: flex;
+        }
+
+        .otp-modal-box {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px 30px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-tabs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>GreenLeaf</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="plants.html">Plants</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-icons">
+            <a href="plants.html" title="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="wishlist.html" class="nav-icon" title="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count"></span>
+            </a>
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+            <a href="login.html" title="Account"><i class="fa-regular fa-user"></i></a>
+        </div>
+    </header>
+
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-header">
+        <div class="section-heading">
+            <p>SECURE BOTANICAL CHECKOUT</p>
+            <h2>Complete Your Order</h2>
+            <span>Fast, safe & eco-friendly delivery to your doorstep.</span>
+        </div>
+    </section>
+
+    <!-- ================= CHECKOUT MAIN ================= -->
+    <main class="checkout-page">
+        <div class="checkout-layout">
+
+            <!-- LEFT COLUMN: Steps -->
+            <div class="checkout-main">
+
+                <!-- STEP 1: Shipping Address -->
+                <div class="checkout-card" id="stepAddress">
+                    <div class="checkout-step-header">
+                        <span class="step-badge">1</span>
+                        <h3 class="step-title">Shipping & Delivery Address</h3>
+                    </div>
+
+                    <form id="shippingAddressForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="shipName">Full Name *</label>
+                                <input type="text" id="shipName" placeholder="e.g. Rahul Sharma" required>
+                                <span class="form-error" id="shipNameError">Please enter your full name.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="shipPhone">Mobile Phone (+91) *</label>
+                                <input type="tel" id="shipPhone" placeholder="10-digit mobile number" maxlength="10" required>
+                                <span class="form-error" id="shipPhoneError">Please enter a valid 10-digit phone number.</span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="shipAddress">Street Address / House No. / Flat *</label>
+                                <input type="text" id="shipAddress" placeholder="e.g. Flat 402, Green Meadows Apt, Gandhi Road" required>
+                                <span class="form-error" id="shipAddressError">Please enter your street address.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="shipCity">City / District *</label>
+                                <input type="text" id="shipCity" placeholder="e.g. Chennai" required>
+                                <span class="form-error" id="shipCityError">Please enter your city.</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="shipState">State *</label>
+                                <select id="shipState" required>
+                                    <option value="Tamil Nadu" selected>Tamil Nadu</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Other">Other States</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="shipPincode">6-Digit PIN Code *</label>
+                                <input type="text" id="shipPincode" placeholder="e.g. 600001" maxlength="6" required>
+                                <span class="form-error" id="shipPincodeError">Please enter a valid 6-digit Indian PIN code.</span>
+                            </div>
+
+                            <div class="form-group" style="display: flex; align-items: center; gap: 8px; margin-top: 2px;">
+                                <input type="checkbox" id="saveAddressCheckbox" checked style="width: auto;">
+                                <label for="saveAddressCheckbox" style="margin: 0; font-weight: 500; cursor: pointer;">Save this address for future orders</label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- STEP 2: Delivery Method -->
+                <div class="checkout-card" id="stepDelivery">
+                    <div class="checkout-step-header">
+                        <span class="step-badge">2</span>
+                        <h3 class="step-title">Choose Delivery Method</h3>
+                    </div>
+
+                    <div class="delivery-options">
+                        <label class="delivery-option-card selected" id="optStandard">
+                            <input type="radio" name="deliveryMethod" value="Standard Eco Delivery" class="delivery-radio" checked>
+                            <div class="delivery-info">
+                                <h4><i class="fa-solid fa-truck" style="color: var(--primary); margin-right: 6px;"></i> Standard Eco Delivery</h4>
+                                <p>3–5 business days • Protective recycled plant packaging</p>
+                            </div>
+                            <div class="delivery-price" id="standardPriceLabel">₹50</div>
+                        </label>
+
+                        <label class="delivery-option-card" id="optExpress">
+                            <input type="radio" name="deliveryMethod" value="Express Delivery" class="delivery-radio">
+                            <div class="delivery-info">
+                                <h4><i class="fa-solid fa-truck-fast" style="color: #f59e0b; margin-right: 6px;"></i> Express Priority Delivery (24-Hour)</h4>
+                                <p>Delivered within 24 hours in climate-controlled transit</p>
+                            </div>
+                            <div class="delivery-price">₹120</div>
+                        </label>
+
+                        <label class="delivery-option-card" id="optFragile">
+                            <input type="radio" name="deliveryMethod" value="Fragile Plant Care Delivery" class="delivery-radio">
+                            <div class="delivery-info">
+                                <h4><i class="fa-solid fa-leaf" style="color: #10b981; margin-right: 6px;"></i> Fragile Plant Care Delivery</h4>
+                                <p>Hydration pack, specialized cushioning & scheduled handover</p>
+                            </div>
+                            <div class="delivery-price">₹90</div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Gift Option -->
+                <div class="checkout-card" id="stepGift">
+                    <div class="checkout-step-header">
+                        <span class="step-badge">3</span>
+                        <h3 class="step-title">Gifting & Personalized Card</h3>
+                    </div>
+
+                    <label class="gift-box-toggle" for="isGiftCheckbox">
+                        <input type="checkbox" id="isGiftCheckbox" style="accent-color: var(--primary); width: 18px; height: 18px;">
+                        <span><i class="fa-solid fa-gift" style="color: var(--primary); margin-right: 8px;"></i> Include a Personalized Botanical Gift Card</span>
+                    </label>
+
+                    <div class="gift-details-wrap" id="giftDetailsWrap">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="giftRecipientName">Recipient Name ("To") *</label>
+                                <input type="text" id="giftRecipientName" placeholder="e.g. Priya Sharma">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="giftOccasion">Occasion / Reason</label>
+                                <select id="giftOccasion">
+                                    <option value="General Celebration" selected>General Greeting / Celebration</option>
+                                    <option value="Birthday">Birthday</option>
+                                    <option value="Anniversary">Anniversary</option>
+                                    <option value="Housewarming">Housewarming / New Home</option>
+                                    <option value="Thank You">Thank You / Appreciation</option>
+                                    <option value="Congratulations">Congratulations</option>
+                                    <option value="Get Well Soon">Get Well Soon</option>
+                                    <option value="Festive Greeting">Festive Celebration</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="giftMessage">Custom Personal Message (Printed on card) *</label>
+                                <textarea id="giftMessage" rows="3" placeholder="Write your heartfelt wishes here... (e.g. Wishing you a lush, green home filled with peace and prosperity!)" maxlength="250"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="giftSenderName">Sender Name ("From") *</label>
+                                <input type="text" id="giftSenderName" placeholder="e.g. Rahul & Family">
+                            </div>
+
+                            <div class="form-group" style="display: flex; align-items: center; gap: 10px; margin-top: 24px;">
+                                <input type="checkbox" id="giftWrapCheckbox" style="accent-color: var(--primary); width: 18px; height: 18px;">
+                                <label for="giftWrapCheckbox" style="margin: 0; font-size: 13.5px; font-weight: 700; cursor: pointer; color: var(--dark);">
+                                    Add Premium Eco Gift Wrapping (+ ₹40)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Live Gift Card Preview -->
+                        <div class="gift-card-preview" id="giftCardPreview">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #d1e5cf; padding-bottom: 8px; margin-bottom: 10px; font-size: 12px; color: #2e6027; font-weight: 700; text-transform: uppercase;">
+                                <span><i class="fa-solid fa-seedling"></i> Botanical Greeting Card Preview</span>
+                                <span id="previewOccasionBadge" style="background: #e5f2e3; padding: 2px 8px; border-radius: 4px;">General Greeting</span>
+                            </div>
+                            <div style="font-size: 13px; color: #1b4317; font-weight: 700; margin-bottom: 6px;">
+                                Dear <span id="previewRecipient">Recipient</span>,
+                            </div>
+                            <div id="previewMessage" style="font-size: 13px; font-style: italic; color: #334155; line-height: 1.5; margin-bottom: 10px;">
+                                "Wishing you a lush, green home filled with peace and prosperity!"
+                            </div>
+                            <div style="font-size: 12.5px; color: #1b4317; font-weight: 700; text-align: right;">
+                                Warmly, <span id="previewSender">Sender</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Payment Simulator -->
+                <div class="checkout-card" id="stepPayment">
+                    <div class="checkout-step-header">
+                        <span class="step-badge">4</span>
+                        <h3 class="step-title">Payment Method (Simulator Mode)</h3>
+                    </div>
+
+                    <div class="simulator-notice">
+                        <i class="fa-solid fa-lock" style="font-size: 16px; color: var(--primary);"></i>
+                        <span><strong>256-Bit SSL Encrypted Test Mode</strong>: Simulated payments for Phase 1. No real bank charges or sensitive card data are collected.</span>
+                    </div>
+
+                    <div class="payment-tabs">
+                        <button type="button" class="payment-tab-btn active" data-method="upi">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>UPI / QR</span>
+                        </button>
+                        <button type="button" class="payment-tab-btn" data-method="card">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Cards</span>
+                        </button>
+                        <button type="button" class="payment-tab-btn" data-method="netbanking">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span>Net Banking</span>
+                        </button>
+                        <button type="button" class="payment-tab-btn" data-method="cod">
+                            <i class="fa-solid fa-hand-holding-dollar"></i>
+                            <span>Cash on Delivery</span>
+                        </button>
+                    </div>
+
+                    <!-- Panel 1: UPI Simulator -->
+                    <div class="payment-panel active" id="panelUpi">
+                        <div style="margin-bottom: 12px; font-size: 13px; font-weight: 700; color: #334155;">
+                            Select Instant UPI App or Scan QR Code
+                        </div>
+                        <div class="upi-apps" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;">
+                            <button type="button" class="upi-app-btn active" onclick="selectUpiApp(this, 'Google Pay')"><i class="fa-brands fa-google-pay" style="color: #4285f4; font-size: 18px;"></i> GPay</button>
+                            <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'PhonePe')"><i class="fa-solid fa-mobile-screen-button" style="color: #6739b7; font-size: 16px;"></i> PhonePe</button>
+                            <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'Paytm')"><i class="fa-solid fa-wallet" style="color: #00b9f5; font-size: 16px;"></i> Paytm</button>
+                            <button type="button" class="upi-app-btn" onclick="selectUpiApp(this, 'BHIM')"><i class="fa-solid fa-building-columns" style="color: #00796b; font-size: 16px;"></i> BHIM</button>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label for="upiIdInput">Or Enter UPI ID / VPA</label>
+                            <input type="text" id="upiIdInput" placeholder="yourname@okaxis" value="user@greenleafpay">
+                        </div>
+                        <div class="upi-qr-box" style="text-align: center; padding: 18px; background: #ffffff; border: 1.5px solid #dce8dc; border-radius: 12px; max-width: 260px; margin: 0 auto;">
+                            <div style="font-size: 11.5px; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Dynamic QR Scanner</div>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=greenleaf@okaxis%26pn=GreenLeaf%20Plant%20Shop" alt="Simulated QR" style="width: 140px; height: 140px; margin: 6px auto; display: block;">
+                            <div style="font-size: 12px; color: #16a34a; font-weight: 700; margin-top: 6px;"><i class="fa-solid fa-circle-check"></i> Instant Approval Ready</div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Card Simulator -->
+                    <div class="payment-panel" id="panelCard">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                            <span style="font-size: 13px; font-weight: 700; color: #334155;">Enter Credit / Debit Card Details</span>
+                            <div style="display: flex; gap: 8px; font-size: 22px; color: #64748b;">
+                                <i class="fa-brands fa-cc-visa" style="color: #1a1f71;"></i>
+                                <i class="fa-brands fa-cc-mastercard" style="color: #eb001b;"></i>
+                                <i class="fa-brands fa-cc-amex" style="color: #006fcf;"></i>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="cardNum">Card Number</label>
+                                <input type="text" id="cardNum" placeholder="4532 •••• •••• 8941" maxlength="19" value="4532 8921 4829 8941">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="cardName">Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="Full name as printed on card" value="Rahul Sharma">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardExp">Expiry Date</label>
+                                <input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" value="12/28">
+                            </div>
+                            <div class="form-group">
+                                <label for="cardCvv">CVV / CVC</label>
+                                <input type="password" id="cardCvv" placeholder="123" maxlength="4" value="123">
+                            </div>
+                        </div>
+                        <div style="font-size: 11.5px; color: #64748b; margin-top: 10px; display: flex; align-items: center; gap: 6px;">
+                            <i class="fa-solid fa-lock" style="color: #2f7d32;"></i> 256-Bit SSL Encrypted & Verified.
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Net Banking Simulator -->
+                    <div class="payment-panel" id="panelNetbanking">
+                        <div style="font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 10px;">
+                            Popular Indian Banks
+                        </div>
+                        <div class="popular-banks-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
+                            <button type="button" class="bank-chip active" onclick="selectBank(this, 'HDFC Bank')"><i class="fa-solid fa-building-columns"></i> HDFC Bank</button>
+                            <button type="button" class="bank-chip" onclick="selectBank(this, 'State Bank of India')"><i class="fa-solid fa-building-columns"></i> SBI</button>
+                            <button type="button" class="bank-chip" onclick="selectBank(this, 'ICICI Bank')"><i class="fa-solid fa-building-columns"></i> ICICI Bank</button>
+                            <button type="button" class="bank-chip" onclick="selectBank(this, 'Axis Bank')"><i class="fa-solid fa-building-columns"></i> Axis Bank</button>
+                            <button type="button" class="bank-chip" onclick="selectBank(this, 'Kotak Mahindra Bank')"><i class="fa-solid fa-building-columns"></i> Kotak Bank</button>
+                            <button type="button" class="bank-chip" onclick="selectBank(this, 'Punjab National Bank')"><i class="fa-solid fa-building-columns"></i> PNB</button>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="bankSelect">Or Select From All Banks</label>
+                            <select id="bankSelect" onchange="onBankDropdownChange(this)">
+                                <option value="HDFC Bank" selected>HDFC Bank</option>
+                                <option value="State Bank of India">State Bank of India (SBI)</option>
+                                <option value="ICICI Bank">ICICI Bank</option>
+                                <option value="Axis Bank">Axis Bank</option>
+                                <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                                <option value="Punjab National Bank">Punjab National Bank</option>
+                                <option value="Bank of Baroda">Bank of Baroda</option>
+                                <option value="Canara Bank">Canara Bank</option>
+                                <option value="Union Bank of India">Union Bank of India</option>
+                                <option value="IndusInd Bank">IndusInd Bank</option>
+                                <option value="IDBI Bank">IDBI Bank</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: COD Simulator -->
+                    <div class="payment-panel" id="panelCod">
+                        <div style="display: flex; gap: 14px; align-items: flex-start; background: #f7faf6; border: 1.5px solid #d4e8d2; padding: 18px; border-radius: 12px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; background: #e2f0e0; display: flex; align-items: center; justify-content: center; color: #2f7d32; font-size: 18px; flex-shrink: 0;">
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </div>
+                            <div>
+                                <h4 style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: #1e3a1b;">Pay on Delivery (Cash or UPI)</h4>
+                                <p style="margin: 0 0 10px; font-size: 13px; color: #475569; line-height: 1.45;">
+                                    Pay securely at your doorstep using Cash or QR/UPI when the delivery executive arrives with your plants.
+                                </p>
+                                <div style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #2e6027; background: #e8f4e6; padding: 4px 10px; border-radius: 6px;">
+                                    <i class="fa-solid fa-circle-check"></i> Zero Advance Payment Required • Verified COD
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- RIGHT COLUMN: Order Summary -->
+            <aside class="checkout-sidebar">
+                <div class="checkout-summary">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                        <h3 style="font-size: 18px; font-weight: 800; color: var(--dark); margin: 0;">Order Summary</h3>
+                        <a href="cart.html" id="editCartLink" style="font-size: 12.5px; color: var(--primary); font-weight: 700;">Edit Cart</a>
+                    </div>
+
+                    <div class="summary-items-list" id="summaryItemsList">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <div style="border-top: 1px solid #edf4eb; padding-top: 14px;">
+                        <!-- SLEEK PROMO CODE & OFFERS -->
+                        <div class="cart-promo-container" style="margin-bottom: 16px;">
+                            <div id="checkoutCouponInputContainer" class="promo-input-box">
+                                <i class="fa-solid fa-tags promo-icon"></i>
+                                <input type="text" id="checkoutCouponInput" placeholder="Enter coupon code (e.g. GREEN20)" autocomplete="off">
+                                <button type="button" id="checkoutApplyCouponBtn" onclick="applyCheckoutCoupon()">Apply</button>
+                            </div>
+
+                            <div id="checkoutAppliedCouponTag" class="promo-applied-box" style="display: none;">
+                                <div class="applied-left">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <div>
+                                        <strong id="checkoutAppliedCodeText"></strong>
+                                        <span id="checkoutAppliedDiscountText"></span>
+                                    </div>
+                                </div>
+                                <button type="button" class="promo-remove-btn" onclick="removeCheckoutCoupon()">
+                                    <i class="fa-solid fa-xmark"></i> Remove
+                                </button>
+                            </div>
+
+                            <div id="checkoutCouponMessage" class="promo-feedback-msg" style="display: none;"></div>
+
+                            <!-- Collapsible Available Offers Accordion -->
+                            <div class="available-offers-section">
+                                <button type="button" class="offers-toggle-btn" id="checkoutOffersToggleBtn" onclick="toggleCheckoutOffersDropdown()">
+                                    <span><i class="fa-solid fa-percent" style="font-size: 11px;"></i> View Available Offers (3)</span>
+                                    <i class="fa-solid fa-chevron-down" id="checkoutOffersChevron" style="transition: transform 0.2s ease;"></i>
+                                </button>
+
+                                <div class="offers-dropdown-body" id="checkoutOffersDropdownBody" style="display: none;">
+                                    <div class="offer-card" onclick="quickApplyCheckoutCoupon('GREEN20')">
+                                        <div class="offer-card-top">
+                                            <span class="offer-code-pill">GREEN20</span>
+                                            <span class="offer-apply-text">Apply <i class="fa-solid fa-arrow-right"></i></span>
+                                        </div>
+                                        <p class="offer-card-desc">Get <strong>20% OFF</strong> on orders above ₹500 (Max ₹300)</p>
+                                    </div>
+
+                                    <div class="offer-card" onclick="quickApplyCheckoutCoupon('WELCOME50')">
+                                        <div class="offer-card-top">
+                                            <span class="offer-code-pill">WELCOME50</span>
+                                            <span class="offer-apply-text">Apply <i class="fa-solid fa-arrow-right"></i></span>
+                                        </div>
+                                        <p class="offer-card-desc">Flat <strong>₹50 OFF</strong> on orders above ₹299</p>
+                                    </div>
+
+                                    <div class="offer-card" onclick="quickApplyCheckoutCoupon('FREESHIP')">
+                                        <div class="offer-card-top">
+                                            <span class="offer-code-pill freeship">FREESHIP</span>
+                                            <span class="offer-apply-text">Apply <i class="fa-solid fa-arrow-right"></i></span>
+                                        </div>
+                                        <p class="offer-card-desc">Get <strong>Free Delivery</strong> on orders above ₹300</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-row" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: var(--text);">
+                            <span>Items Subtotal</span>
+                            <span id="subtotalVal">₹0</span>
+                        </div>
+
+                        <div class="summary-row" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: var(--primary); font-weight: 600;">
+                            <span id="checkoutDiscountLabel">Offer Discount (10%)</span>
+                            <span id="discountVal">- ₹0</span>
+                        </div>
+
+                        <div class="summary-row" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: var(--text);">
+                            <span>Delivery Fee</span>
+                            <span id="deliveryVal">₹50</span>
+                        </div>
+
+                        <div class="summary-row" id="giftWrapRow" style="display: none; justify-content: space-between; margin-bottom: 8px; font-size: 14px; color: var(--text);">
+                            <span>Eco Gift Wrapping</span>
+                            <span>+ ₹40</span>
+                        </div>
+
+                        <div class="summary-total" style="border-top: 1.5px dashed #d8e4d5; padding-top: 14px; margin-top: 12px; display: flex; justify-content: space-between; font-size: 19px; font-weight: 800; color: var(--dark);">
+                            <span>Grand Total</span>
+                            <span id="grandTotalVal" style="color: var(--primary-dark);">₹0</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="checkout-submit-btn" id="placeOrderBtn">
+                        <i class="fa-solid fa-lock"></i>
+                        <span id="placeOrderBtnText">Place Order & Pay</span>
+                    </button>
+
+                    <div class="trust-badge-row">
+                        <div><i class="fa-solid fa-shield-heart"></i>Healthy Guarantee</div>
+                        <div><i class="fa-solid fa-truck-fast"></i>Plant Safe</div>
+                        <div><i class="fa-solid fa-leaf"></i>100% Eco</div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- OTP Simulator Modal for Card / COD Verification -->
+    <div class="otp-modal-overlay" id="otpModalOverlay">
+        <div class="otp-modal-box">
+            <div style="font-size: 40px; color: var(--primary); margin-bottom: 12px;">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 style="font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 8px;">Simulated Security Verification</h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.5; margin-bottom: 18px;">
+                We have generated a simulated test OTP for your transaction: <strong>123456</strong>
+            </p>
+            <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" value="123456" maxlength="6" style="width: 100%; text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 4px; padding: 12px; border: 2px solid var(--primary); border-radius: 10px; margin-bottom: 16px;">
+            <div style="display: flex; gap: 10px;">
+                <button type="button" class="btn" style="flex: 1; background: #e2e8f0; color: #475569;" id="otpCancelBtn">Cancel</button>
+                <button type="button" class="btn primary-btn" style="flex: 1;" id="otpConfirmBtn">Verify & Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-leaf"></i> GreenLeaf
+                </div>
+                <p>Your online destination for beautiful, healthy, and sustainably packaged plants.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="plants.html">Plants</a>
+                <a href="categories.html">Categories</a>
+                <a href="about.html">About Us</a>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <a href="login.html">My Account</a>
+                <a href="cart.html">My Cart</a>
+                <a href="orders.html">My Orders</a>
+                <a href="contact.html">Help Center</a>
+            </div>
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Tamil Nadu, India</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> support@greenleaf.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+<p>© 2026 GreenLeaf. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="../js/script.js?v=3"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Guard check for login
+            if (!isLoggedIn()) {
+                const redirectUrl = encodeURIComponent(window.location.pathname + window.location.search);
+                window.location.href = "login.html?redirect=" + redirectUrl;
+                return;
+            }
+
+            const { items } = getCheckoutItemsInfo();
+            if (!items || items.length === 0) {
+                alert("Your checkout is empty. Please select plants to purchase before proceeding.");
+                window.location.href = "plants.html";
+                return;
+            }
+
+            // Pre-fill user information & saved address
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                if (currentUser.name && document.getElementById("shipName")) {
+                    document.getElementById("shipName").value = currentUser.name;
+                }
+                if (currentUser.phone && document.getElementById("shipPhone")) {
+                    document.getElementById("shipPhone").value = currentUser.phone.replace(/\D/g, "");
+                }
+                if (currentUser.name && document.getElementById("giftSenderName")) {
+                    document.getElementById("giftSenderName").value = currentUser.name;
+                }
+            }
+
+            const savedAddress = getAddress();
+            if (savedAddress) {
+                if (savedAddress.name) document.getElementById("shipName").value = savedAddress.name;
+                if (savedAddress.phone) document.getElementById("shipPhone").value = savedAddress.phone;
+                if (savedAddress.address) document.getElementById("shipAddress").value = savedAddress.address;
+                if (savedAddress.city) document.getElementById("shipCity").value = savedAddress.city;
+                if (savedAddress.state) document.getElementById("shipState").value = savedAddress.state;
+                if (savedAddress.pincode) document.getElementById("shipPincode").value = savedAddress.pincode;
+            }
+
+            // Load saved coupon if any
+            loadSavedCheckoutCoupon();
+
+            // Render Summary
+            renderCheckoutSummary();
+
+            // Setup Event Handlers
+            setupDeliveryOptions();
+            setupGiftOptions();
+            setupPaymentTabs();
+            setupCheckoutSubmission();
+
+            const couponInput = document.getElementById("checkoutCouponInput");
+            if (couponInput) {
+                couponInput.addEventListener("keydown", function (e) {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        applyCheckoutCoupon();
+                    }
+                });
+            }
+        });
+
+        let selectedDeliveryMethod = "Standard Eco Delivery";
+        let selectedPaymentMethod = "UPI / QR Code (Simulator)";
+        let appliedCheckoutCouponData = null;
+
+        function getCheckoutItemsInfo() {
+            try {
+                const buyNowStr = sessionStorage.getItem("greenleafBuyNowItem");
+                if (buyNowStr) {
+                    const parsed = JSON.parse(buyNowStr);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return { items: parsed, isBuyNow: true };
+                    }
+                }
+            } catch (e) {
+                console.error("Error parsing direct buy now item:", e);
+            }
+            return { items: getCart(), isBuyNow: false };
+        }
+
+        function switchToFullCart() {
+            sessionStorage.removeItem("greenleafBuyNowItem");
+            window.location.reload();
+        }
+
+        async function loadSavedCheckoutCoupon() {
+            try {
+                const saved = sessionStorage.getItem("greenleafAppliedCoupon");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && parsed.coupon && parsed.coupon.code) {
+                        const { items } = getCheckoutItemsInfo();
+                        let subtotal = 0;
+                        items.forEach(p => subtotal += (p.price * p.quantity));
+
+                        let deliveryFee = 50;
+                        if (selectedDeliveryMethod.includes("Express")) deliveryFee = 120;
+                        else if (selectedDeliveryMethod.includes("Fragile")) deliveryFee = 90;
+                        else deliveryFee = subtotal >= 1500 ? 0 : 50;
+
+                        const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                        const res = await fetch(`${apiBase}/api/coupons/validate`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ code: parsed.coupon.code, subtotal: subtotal, delivery_fee: deliveryFee })
+                        });
+
+                        const data = await res.json();
+                        if (data.success && data.valid) {
+                            appliedCheckoutCouponData = data;
+                            sessionStorage.setItem("greenleafAppliedCoupon", JSON.stringify(data));
+                        } else {
+                            appliedCheckoutCouponData = null;
+                            sessionStorage.removeItem("greenleafAppliedCoupon");
+                        }
+                    }
+                }
+            } catch (e) {
+                appliedCheckoutCouponData = null;
+            }
+            renderCheckoutCouponUI();
+            renderCheckoutSummary();
+        }
+
+        function renderCheckoutCouponUI() {
+            const inputContainer = document.getElementById("checkoutCouponInputContainer");
+            const tagContainer = document.getElementById("checkoutAppliedCouponTag");
+            const codeText = document.getElementById("checkoutAppliedCodeText");
+            const discText = document.getElementById("checkoutAppliedDiscountText");
+            const msgEl = document.getElementById("checkoutCouponMessage");
+
+            if (appliedCheckoutCouponData && appliedCheckoutCouponData.valid) {
+                if (inputContainer) inputContainer.style.display = "none";
+                if (tagContainer) tagContainer.style.display = "flex";
+                if (codeText) codeText.textContent = appliedCheckoutCouponData.coupon.code;
+                if (discText) {
+                    discText.textContent = appliedCheckoutCouponData.is_free_shipping ? "(Free Delivery)" : `(-₹${appliedCheckoutCouponData.discount})`;
+                }
+                if (msgEl) {
+                    msgEl.style.display = "block";
+                    msgEl.style.color = "#16a34a";
+                    msgEl.textContent = appliedCheckoutCouponData.message || "Coupon applied!";
+                }
+            } else {
+                if (inputContainer) inputContainer.style.display = "flex";
+                if (tagContainer) tagContainer.style.display = "none";
+            }
+        }
+
+        async function applyCheckoutCoupon() {
+            const input = document.getElementById("checkoutCouponInput");
+            const msgEl = document.getElementById("checkoutCouponMessage");
+            if (!input || !input.value.trim()) return;
+
+            const code = input.value.trim().toUpperCase();
+            const { items } = getCheckoutItemsInfo();
+            let subtotal = 0;
+            items.forEach(p => subtotal += (p.price * p.quantity));
+
+            if (subtotal <= 0) return;
+
+            let deliveryFee = 50;
+            if (selectedDeliveryMethod.includes("Express")) deliveryFee = 120;
+            else if (selectedDeliveryMethod.includes("Fragile")) deliveryFee = 90;
+            else deliveryFee = subtotal >= 1500 ? 0 : 50;
+
+            try {
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const res = await fetch(`${apiBase}/api/coupons/validate`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ code: code, subtotal: subtotal, delivery_fee: deliveryFee })
+                });
+
+                const data = await res.json();
+                if (data.success && data.valid) {
+                    appliedCheckoutCouponData = data;
+                    sessionStorage.setItem("greenleafAppliedCoupon", JSON.stringify(data));
+                    renderCheckoutCouponUI();
+                    renderCheckoutSummary();
+                } else {
+                    appliedCheckoutCouponData = null;
+                    if (msgEl) {
+                        msgEl.style.display = "block";
+                        msgEl.style.color = "#dc2626";
+                        msgEl.textContent = data.message || "Invalid coupon.";
+                    }
+                }
+            } catch (err) {}
+        }
+
+        function removeCheckoutCoupon() {
+            appliedCheckoutCouponData = null;
+            sessionStorage.removeItem("greenleafAppliedCoupon");
+            const msgEl = document.getElementById("checkoutCouponMessage");
+            if (msgEl) msgEl.style.display = "none";
+            renderCheckoutCouponUI();
+            renderCheckoutSummary();
+        }
+
+        function toggleCheckoutOffersDropdown() {
+            const body = document.getElementById("checkoutOffersDropdownBody");
+            const chevron = document.getElementById("checkoutOffersChevron");
+            if (!body) return;
+            const isHidden = body.style.display === "none" || body.style.display === "";
+            body.style.display = isHidden ? "flex" : "none";
+            if (chevron) {
+                chevron.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
+            }
+        }
+
+        function quickApplyCheckoutCoupon(code) {
+            const input = document.getElementById("checkoutCouponInput");
+            if (input) {
+                input.value = code;
+                applyCheckoutCoupon();
+            }
+        }
+
+        function renderCheckoutSummary() {
+            const { items, isBuyNow } = getCheckoutItemsInfo();
+            const container = document.getElementById("summaryItemsList");
+            if (!container) return;
+
+            const editCartLink = document.getElementById("editCartLink");
+            if (editCartLink) {
+                if (isBuyNow) {
+                    editCartLink.textContent = "Shop Plants";
+                    editCartLink.href = "plants.html";
+                } else {
+                    editCartLink.textContent = "Edit Cart";
+                    editCartLink.href = "cart.html";
+                }
+            }
+
+            container.innerHTML = "";
+            let subtotal = 0;
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #64748b;">
+                        <p>No items to checkout.</p>
+                        <a href="plants.html" class="btn btn-primary" style="display: inline-block; margin-top: 8px; font-size: 13px;">Shop Plants</a>
+                    </div>
+                `;
+            }
+
+            items.forEach((item) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                const row = document.createElement("div");
+                row.className = "summary-item-row";
+                row.innerHTML = `<img src="${item.image}" alt="${item.name}" onerror="this.src='../images/plants/money-plant.jpeg'">
+                    <div class="summary-item-info"><h4>${item.name}</h4><span>Qty: ${item.quantity} × ₹${item.price}</span></div>
+                    <div class="summary-item-price">₹${itemTotal}</div>`;
+                container.appendChild(row);
+            });
+
+            let deliveryFee = subtotal >= 1500 ? 0 : 50;
+            if (selectedDeliveryMethod.includes("Express")) deliveryFee = 120;
+            else if (selectedDeliveryMethod.includes("Fragile")) deliveryFee = 90;
+
+            let discount = 0;
+            let discountLabel = "Offer Discount";
+            if (appliedCheckoutCouponData && appliedCheckoutCouponData.valid) {
+                const c = appliedCheckoutCouponData.coupon;
+                if (appliedCheckoutCouponData.is_free_shipping || c.discount_type === "freeship" || c.code === "FREESHIP") {
+                    discount = deliveryFee;
+                    deliveryFee = 0;
+                    discountLabel = `Free Shipping (${c.code})`;
+                } else if (c.discount_type === "percentage") {
+                    discount = Math.round((subtotal * c.discount_value) / 100);
+                    if (c.max_discount > 0 && discount > c.max_discount) {
+                        discount = c.max_discount;
+                    }
+                    discount = Math.min(discount, subtotal);
+                    discountLabel = `Coupon (${c.code} - ${c.discount_value}%)`;
+                } else {
+                    discount = Math.min(c.discount_value, subtotal);
+                    discountLabel = `Coupon (${c.code})`;
+                }
+            } else if (subtotal >= 1000) {
+                discount = Math.round(subtotal * 0.10);
+                discountLabel = "Offer Discount (10%)";
+            }
+
+            const isGift = document.getElementById("isGiftCheckbox") && document.getElementById("isGiftCheckbox").checked;
+            const isGiftWrap = isGift && document.getElementById("giftWrapCheckbox") && document.getElementById("giftWrapCheckbox").checked;
+            const giftWrapFee = isGiftWrap ? 40 : 0;
+            const giftWrapRow = document.getElementById("giftWrapRow");
+            if (giftWrapRow) giftWrapRow.style.display = isGiftWrap ? "flex" : "none";
+
+            let grandTotal = 0;
+            if (appliedCheckoutCouponData && (appliedCheckoutCouponData.is_free_shipping || (appliedCheckoutCouponData.coupon && appliedCheckoutCouponData.coupon.code === "FREESHIP"))) {
+                grandTotal = Math.max(0, subtotal + deliveryFee + giftWrapFee);
+            } else {
+                grandTotal = Math.max(0, subtotal - discount + deliveryFee + giftWrapFee);
+            }
+
+            document.getElementById("subtotalVal").textContent = "₹" + subtotal;
+            document.getElementById("checkoutDiscountLabel").textContent = discountLabel;
+            document.getElementById("discountVal").textContent = "- ₹" + discount;
+            document.getElementById("deliveryVal").textContent = deliveryFee === 0 ? "FREE" : "₹" + deliveryFee;
+            document.getElementById("grandTotalVal").textContent = "₹" + grandTotal;
+            document.getElementById("placeOrderBtnText").textContent = `Place Order & Pay (₹${grandTotal})`;
+        }
+
+        function setupDeliveryOptions() {
+            document.querySelectorAll("input[name='deliveryMethod']").forEach(r => r.addEventListener("change", () => {
+                document.querySelectorAll(".delivery-option-card").forEach(c => c.classList.remove("selected"));
+                r.closest(".delivery-option-card")?.classList.add("selected");
+                selectedDeliveryMethod = r.value;
+                renderCheckoutSummary();
+            }));
+        }
+
+        function setupGiftOptions() {
+            const isGift = document.getElementById("isGiftCheckbox");
+            const wrap = document.getElementById("giftWrapCheckbox");
+            const recipientInput = document.getElementById("giftRecipientName");
+            const occasionSelect = document.getElementById("giftOccasion");
+            const messageInput = document.getElementById("giftMessage");
+            const senderInput = document.getElementById("giftSenderName");
+
+            function updateGiftPreview() {
+                const toVal = recipientInput && recipientInput.value.trim() ? recipientInput.value.trim() : "Recipient";
+                const occVal = occasionSelect ? occasionSelect.value : "General Greeting";
+                const msgVal = messageInput && messageInput.value.trim() ? messageInput.value.trim() : "Wishing you a lush, green home filled with peace and prosperity!";
+                const fromVal = senderInput && senderInput.value.trim() ? senderInput.value.trim() : (getCurrentUser()?.name || "Sender");
+
+                const toEl = document.getElementById("previewRecipient");
+                const occEl = document.getElementById("previewOccasionBadge");
+                const msgEl = document.getElementById("previewMessage");
+                const fromEl = document.getElementById("previewSender");
+
+                if (toEl) toEl.textContent = toVal;
+                if (occEl) occEl.textContent = occVal;
+                if (msgEl) msgEl.textContent = `"${msgVal}"`;
+                if (fromEl) fromEl.textContent = fromVal;
+            }
+
+            if (isGift) {
+                isGift.addEventListener("change", () => {
+                    document.getElementById("giftDetailsWrap")?.classList.toggle("show", isGift.checked);
+                    renderCheckoutSummary();
+                });
+            }
+
+            if (wrap) wrap.addEventListener("change", renderCheckoutSummary);
+
+            if (recipientInput) recipientInput.addEventListener("input", updateGiftPreview);
+            if (occasionSelect) occasionSelect.addEventListener("change", updateGiftPreview);
+            if (messageInput) messageInput.addEventListener("input", updateGiftPreview);
+            if (senderInput) senderInput.addEventListener("input", updateGiftPreview);
+        }
+
+        function setupPaymentTabs() {
+            document.querySelectorAll(".payment-tab-btn").forEach(t => t.addEventListener("click", () => {
+                document.querySelectorAll(".payment-tab-btn").forEach(x => x.classList.remove("active"));
+                document.querySelectorAll(".payment-panel").forEach(p => p.classList.remove("active"));
+
+                t.classList.add("active");
+                const method = t.getAttribute("data-method");
+                if (method === "upi") {
+                    selectedPaymentMethod = "UPI / QR Code (Simulator)";
+                    document.getElementById("panelUpi")?.classList.add("active");
+                } else if (method === "card") {
+                    selectedPaymentMethod = "Credit / Debit Card (Simulator)";
+                    document.getElementById("panelCard")?.classList.add("active");
+                } else if (method === "netbanking") {
+                    const selBank = document.getElementById("bankSelect") ? document.getElementById("bankSelect").value : "HDFC Bank";
+                    selectedPaymentMethod = `Net Banking - ${selBank} (Simulator)`;
+                    document.getElementById("panelNetbanking")?.classList.add("active");
+                } else if (method === "cod") {
+                    selectedPaymentMethod = "Cash on Delivery";
+                    document.getElementById("panelCod")?.classList.add("active");
+                }
+            }));
+        }
+
+        function selectUpiApp(btn, appName) {
+            document.querySelectorAll(".upi-app-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const upiInput = document.getElementById("upiIdInput");
+            if (upiInput) {
+                const prefix = appName.toLowerCase().replace(/[^a-z]/g, "");
+                upiInput.value = `customer@${prefix || "upi"}`;
+            }
+        }
+
+        function selectBank(btn, bankName) {
+            document.querySelectorAll(".bank-chip").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const sel = document.getElementById("bankSelect");
+            if (sel) sel.value = bankName;
+            selectedPaymentMethod = `Net Banking - ${bankName} (Simulator)`;
+        }
+
+        function onBankDropdownChange(sel) {
+            document.querySelectorAll(".bank-chip").forEach(b => {
+                if (b.textContent.trim().includes(sel.value)) b.classList.add("active");
+                else b.classList.remove("active");
+            });
+            selectedPaymentMethod = `Net Banking - ${sel.value} (Simulator)`;
+        }
+
+        function setupCheckoutSubmission() {
+            document.getElementById("placeOrderBtn").addEventListener("click", validateAndSubmitOrder);
+            document.getElementById("otpConfirmBtn").addEventListener("click", () => {
+                if (document.getElementById("otpInput").value === "123456") {
+                    document.getElementById("otpModalOverlay").classList.remove("active");
+                    submitOrderToBackend();
+                } else {
+                    alert("Invalid simulated OTP. Please use: 123456");
+                }
+            });
+            document.getElementById("otpCancelBtn").addEventListener("click", () => {
+                document.getElementById("otpModalOverlay").classList.remove("active");
+            });
+        }
+
+        function validateAndSubmitOrder() {
+            const name = document.getElementById("shipName")?.value.trim();
+            const phone = document.getElementById("shipPhone")?.value.trim();
+            const address = document.getElementById("shipAddress")?.value.trim();
+            const pincode = document.getElementById("shipPincode")?.value.trim();
+
+            if (!name || !phone || !address || !pincode) {
+                alert("Please fill all required shipping address fields.");
+                return;
+            }
+
+            if (!/^\d{10}$/.test(phone)) {
+                alert("Please enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            if (!/^\d{6}$/.test(pincode)) {
+                alert("Please enter a valid 6-digit Indian PIN code.");
+                return;
+            }
+
+            // Save address if checked
+            if (document.getElementById("saveAddressCheckbox")?.checked) {
+                const newAddress = {
+                    name: name,
+                    phone: phone,
+                    address: address,
+                    city: document.getElementById("shipCity")?.value.trim() || "",
+                    state: document.getElementById("shipState")?.value || "",
+                    pincode: pincode
+                };
+                localStorage.setItem("greenleafSavedAddress", JSON.stringify(newAddress));
+            }
+
+            // If Card payment: simulate 3D Secure verification
+            if (selectedPaymentMethod.includes("Credit / Debit Card")) {
+                const cardNum = document.getElementById("cardNum")?.value.trim();
+                const cardExp = document.getElementById("cardExp")?.value.trim();
+                const cardCvv = document.getElementById("cardCvv")?.value.trim();
+                if (!cardNum || !cardExp || !cardCvv) {
+                    alert("Please enter your card number, expiry date, and CVV.");
+                    return;
+                }
+                openOtpModal();
+            } else {
+                // For UPI, Net Banking, and COD: process directly
+                submitOrderToBackend();
+            }
+        }
+
+        function openOtpModal() {
+            document.getElementById("otpModalOverlay").classList.add("active");
+        }
+
+        async function submitOrderToBackend() {
+            const placeOrderBtn = document.getElementById("placeOrderBtn");
+            if (placeOrderBtn) {
+                placeOrderBtn.disabled = true;
+                placeOrderBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing Botanical Order...';
+            }
+
+            const user = getCurrentUser();
+            const token = getToken();
+
+            const name = document.getElementById("shipName").value.trim();
+            const phone = document.getElementById("shipPhone").value.trim();
+            const address = document.getElementById("shipAddress").value.trim();
+            const city = document.getElementById("shipCity") ? document.getElementById("shipCity").value.trim() : "";
+            const state = document.getElementById("shipState") ? document.getElementById("shipState").value : "";
+            const pincode = document.getElementById("shipPincode") ? document.getElementById("shipPincode").value.trim() : "";
+
+            const shippingAddressObj = {
+                fullName: name,
+                phone: phone,
+                address: address,
+                city: city,
+                state: state,
+                pincode: pincode
+            };
+
+            const isGift = document.getElementById("isGiftCheckbox") && document.getElementById("isGiftCheckbox").checked;
+            let giftMsg = "";
+            if (isGift) {
+                const toName = document.getElementById("giftRecipientName")?.value.trim() || name;
+                const occ = document.getElementById("giftOccasion")?.value || "Special Occasion";
+                const customMsg = document.getElementById("giftMessage")?.value.trim() || "Warmest wishes with healthy plants!";
+                const fromName = document.getElementById("giftSenderName")?.value.trim() || name;
+                giftMsg = `To: ${toName} | Occasion: ${occ} | Message: "${customMsg}" | From: ${fromName}`;
+            }
+
+            const isGiftWrap = isGift && document.getElementById("giftWrapCheckbox") && document.getElementById("giftWrapCheckbox").checked;
+
+            const appliedCoupon = (appliedCheckoutCouponData && appliedCheckoutCouponData.valid && appliedCheckoutCouponData.coupon)
+                ? appliedCheckoutCouponData.coupon.code
+                : "";
+
+            const { items, isBuyNow } = getCheckoutItemsInfo();
+            const orderPayload = {
+                items: items.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    quantity: item.quantity,
+                    price: item.price,
+                    image: item.image
+                })),
+                shipping_address: shippingAddressObj,
+                delivery_method: selectedDeliveryMethod,
+                gift_option: isGift,
+                gift_message: giftMsg,
+                gift_wrap: isGiftWrap,
+                payment_method: selectedPaymentMethod,
+                payment_status: "Completed",
+                customer_name: name,
+                customer_phone: phone,
+                coupon_code: appliedCoupon
+            };
+
+            try {
+                const headers = { "Content-Type": "application/json" };
+                if (token) headers["Authorization"] = "Bearer " + token;
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const response = await fetch(`${apiBase}/api/orders`, {
+                    method: "POST",
+                    headers: headers,
+                    body: JSON.stringify(orderPayload)
+                });
+
+                const data = await response.json();
+                if (!response.ok || !data.success) {
+                    throw new Error(data.message || "Failed to create order.");
+                }
+
+                if (isBuyNow) {
+                    sessionStorage.removeItem("greenleafBuyNowItem");
+                } else {
+                    saveCart([]);
+                    updateCounts();
+                }
+
+                sessionStorage.removeItem("greenleafAppliedCoupon");
+                sessionStorage.setItem("greenleafLastOrder", JSON.stringify(data.order));
+                window.location.href = `order-success.html?orderId=${encodeURIComponent(data.order.order_id)}`;
+            } catch (err) {
+                console.error("Order error:", err);
+                alert("Error placing order: " + err.message);
+                if (placeOrderBtn) placeOrderBtn.disabled = false;
+                renderCheckoutSummary();
+            }
+        }
+    </script>
+</body>
+
+</html>

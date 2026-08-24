@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | GreenLeaf</title>
+
+    <meta name="description"
+        content="Learn more about GreenLeaf - your online destination for beautiful, healthy and affordable plants.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css?v=3">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+
+<body>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-leaf"></i>
+
+            <span>
+                GreenLeaf
+            </span>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="../index.html">
+                Home
+            </a>
+
+            <a href="plants.html">
+                Plants
+            </a>
+
+            <a href="categories.html">
+                Categories
+            </a>
+
+            <a href="about.html" class="active">
+                About
+            </a>
+
+            <a href="contact.html">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <div class="header-icons">
+
+
+            <!-- Search -->
+
+            <a href="plants.html" title="Search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+            </a>
+
+
+            <!-- Notifications -->
+
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-count" id="notificationCountBadge"></span>
+
+                </button>
+
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+
+                    <div class="notification-dropdown-header">
+
+                        <div class="notif-header-title">
+
+                            <i class="fa-solid fa-bell"></i>
+
+                            <span>Notifications</span>
+
+                        </div>
+
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+
+                        </button>
+
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+
+                        <!-- Dynamically populated from API -->
+
+                    </div>
+
+                    <div class="notification-dropdown-footer">
+
+                        <span>GreenLeaf Store Updates 🌿</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a href="wishlist.html" class="nav-icon">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count"></span>
+            </a>
+
+
+            <!-- Cart -->
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <!-- Plant Match Quiz (Strictly between Cart and Login) -->
+            <a href="quiz.html" class="nav-icon quiz-nav-icon" title="Plant Match Quiz">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </a>
+
+            <!-- Login -->
+            <a href="login.html" title="Login">
+                <i class="fa-regular fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="plants-page-header">
+
+        <div class="section-heading">
+
+            <p>
+                ABOUT US
+            </p>
+
+            <h1>
+                Growing Green, Growing Together
+            </h1>
+
+            <span>
+                Get to know the story and the people behind GreenLeaf.
+            </span>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================= ABOUT / OUR STORY ================= -->
+
+    <section class="about-section" id="about">
+
+
+        <div class="about-image">
+
+            <div class="about-icon">
+
+                <img src="../images/nature-image.jpeg" alt="GreenLeaf nature">
+
+            </div>
+
+        </div>
+
+
+        <div class="about-content">
+
+            <p>
+                OUR STORY
+            </p>
+
+
+            <h2>
+
+                Bringing Nature<br>
+
+                Closer to You
+
+            </h2>
+
+
+            <p class="about-text">
+
+                GreenLeaf started as a simple idea between a group of plant
+                lovers who wanted fresh, healthy plants to be just a click
+                away. Today we grow, pack and deliver indoor, outdoor,
+                flowering and medicinal plants to homes across the country.
+
+            </p>
+
+
+            <p class="about-text">
+
+                Every plant that leaves our nursery is checked for quality
+                and packed with care, so it reaches you happy and ready to
+                grow. Our goal is to make buying plants easy, affordable
+                and enjoyable for everyone.
+
+            </p>
+
+
+            <!-- Highlights -->
+
+            <div class="about-highlights">
+
+                <div class="highlight-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    Free Delivery
+                </div>
+
+                <div class="highlight-item">
+                    <i class="fa-solid fa-leaf"></i>
+                    100% Organic
+                </div>
+
+                <div class="highlight-item">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    Quality Assured
+                </div>
+
+            </div>
+
+
+            <!-- Mini Stats -->
+
+            <div class="about-mini-stats">
+
+                <div>
+                    <h4>50K+</h4>
+                    <span>Happy Customers</span>
+                </div>
+
+                <div>
+                    <h4>120+</h4>
+                    <span>Cities Served</span>
+                </div>
+
+                <div>
+                    <h4>6+</h4>
+                    <span>Years Growing</span>
+                </div>
+
+            </div>
+
+
+            <a href="plants.html" class="btn primary-btn">
+
+                Start Shopping
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ================= 4-STEP BOTANICAL JOURNEY ================= -->
+    <section class="journey-section">
+        <div class="section-heading">
+            <p>OUR NURSERY PROCESS</p>
+            <h2>From Seed to Doorstep</h2>
+            <span>How we ensure every plant arrives healthy, hydrated, and ready to thrive.</span>
+        </div>
+
+        <div class="journey-timeline-grid">
+            <div class="journey-step-card">
+                <div class="journey-step-header">
+                    <span class="journey-step-number">STEP 01</span>
+                    <div class="journey-step-icon">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                </div>
+                <h3>Organic Acclimatization</h3>
+                <p>Nurtured in bio-organic vermicompost and coco-peat mixes in climate-controlled nursery greenhouses.</p>
+            </div>
+
+            <div class="journey-step-card">
+                <div class="journey-step-header">
+                    <span class="journey-step-number">STEP 02</span>
+                    <div class="journey-step-icon">
+                        <i class="fa-solid fa-microscope"></i>
+                    </div>
+                </div>
+                <h3>Botanist Health Check</h3>
+                <p>Hand-inspected by certified horticulturists to verify robust root systems, stem vigor, and pest-free foliage.</p>
+            </div>
+
+            <div class="journey-step-card">
+                <div class="journey-step-header">
+                    <span class="journey-step-number">STEP 03</span>
+                    <div class="journey-step-icon">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                </div>
+                <h3>Eco-Hydration Packaging</h3>
+                <p>Protected in breathable, 100% recyclable corrugated shells with moisture locks that preserve hydration for 7+ days.</p>
+            </div>
+
+            <div class="journey-step-card">
+                <div class="journey-step-header">
+                    <span class="journey-step-number">STEP 04</span>
+                    <div class="journey-step-icon">
+                        <i class="fa-solid fa-house-chimney-user"></i>
+                    </div>
+                </div>
+                <h3>Doorstep Handover & Guide</h3>
+                <p>Delivered safely with a personalized digital QR plant care guide tailored to your specific plant species.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7-DAY GUARANTEE SECTION ================= -->
+    <section class="guarantee-section">
+        <div class="guarantee-banner-card">
+            <div class="guarantee-left">
+                <div class="guarantee-badge">
+                    <i class="fa-solid fa-shield-heart"></i> GreenLeaf Promise
+                </div>
+                <h2>7-Day Plant Health & Transit Guarantee</h2>
+                <p>
+                    We take absolute pride in our plants. If your plant arrives damaged or shows transit distress within 7 days, our plant doctors will provide free care advice or a 100% complimentary replacement.
+                </p>
+            </div>
+
+            <div class="guarantee-features-grid">
+                <div class="guarantee-feature-item">
+                    <i class="fa-solid fa-truck-ramp-box"></i>
+                    <h4>100% Transit Safe</h4>
+                    <p>Cushioned against shocks with zero soil spillage.</p>
+                </div>
+                <div class="guarantee-feature-item">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <h4>Free Replacement</h4>
+                    <p>Hassle-free replacement if plants arrive wilted.</p>
+                </div>
+                <div class="guarantee-feature-item">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h4>Lifetime Plant Support</h4>
+                    <p>Direct chat consultations with our botanists.</p>
+                </div>
+                <div class="guarantee-feature-item">
+                    <i class="fa-solid fa-leaf"></i>
+                    <h4>Pre-Potted & Ready</h4>
+                    <p>Planted in nutrient soil; no immediate repotting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MISSION / VALUES ================= -->
+    <section class="mission-section">
+        <div class="section-heading">
+            <p>WHAT WE STAND FOR</p>
+            <h2>Our Mission & Values</h2>
+            <span>The principles that guide everything we do at GreenLeaf.</span>
+        </div>
+
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <h3>Quality First</h3>
+                <p>Every plant is hand-picked and inspected before it leaves our nursery, so you always receive healthy, thriving greenery.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-earth-asia"></i>
+                </div>
+                <h3>Sustainability</h3>
+                <p>We use eco-friendly packaging and responsible growing practices to keep our footprint as small as our seedlings.</p>
+            </div>
+
+            <div class="mission-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+                <h3>Customer Care</h3>
+                <p>From choosing the right plant to caring for it at home, our team is here to help at every step.</p>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats-section">
+
+
+        <div class="stat-box">
+
+            <h2>
+                50K+
+            </h2>
+
+            <span>
+                Happy Customers
+            </span>
+
+        </div>
+
+
+        <div class="stat-box">
+
+            <h2>
+                1.2L+
+            </h2>
+
+            <span>
+                Plants Delivered
+            </span>
+
+        </div>
+
+
+        <div class="stat-box">
+
+            <h2>
+                120+
+            </h2>
+
+            <span>
+                Cities Served
+            </span>
+
+        </div>
+
+
+        <div class="stat-box">
+
+            <h2>
+                6+
+            </h2>
+
+            <span>
+                Years of Growing
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer" id="contact">
+
+
+        <div class="footer-container">
+
+
+            <!-- Footer About -->
+
+            <div class="footer-column">
+
+
+                <div class="footer-logo">
+
+                    <i class="fa-solid fa-leaf"></i>
+
+                    GreenLeaf
+
+                </div>
+
+
+                <p>
+
+                    Your online destination for beautiful,
+
+                    healthy and affordable plants.
+
+                </p>
+
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Quick Links
+                </h3>
+
+
+                <a href="../index.html">
+                    Home
+                </a>
+
+
+                <a href="plants.html">
+                    Plants
+                </a>
+
+
+                <a href="categories.html">
+                    Categories
+                </a>
+
+
+                <a href="about.html">
+                    About Us
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Customer Service -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Customer Service
+                </h3>
+
+
+                <a href="login.html">
+                    My Account
+                </a>
+
+
+                <a href="cart.html">
+                    My Cart
+                </a>
+
+
+                <a href="#">
+                    Wishlist
+                </a>
+
+
+                <a href="contact.html">
+                    Help Center
+                </a>
+
+
+            </div>
+
+
+
+            <!-- Contact -->
+
+            <div class="footer-column">
+
+
+                <h3>
+                    Contact Us
+                </h3>
+
+
+                <p>
+
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    Tamil Nadu, India
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    +91 98765 43210
+
+                </p>
+
+
+                <p>
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    support@greenleaf.com
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="footer-bottom">
+
+            <p>
+
+                © 2026 GreenLeaf. All Rights Reserved.
+
+            </p>
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- JavaScript -->
+
+    <script src="../js/script.js?v=2"></script>
+
+
+</body>
+
+</html>

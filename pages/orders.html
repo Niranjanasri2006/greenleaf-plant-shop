@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | GreenLeaf</title>
+
+    <meta name="description" content="View your GreenLeaf order history.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css?v=3">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .order-card {
+            background: white;
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .order-card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .order-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #eef3ec;
+        }
+
+        .order-id {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .order-date {
+            color: var(--text-muted);
+            font-size: 12.5px;
+            font-weight: 500;
+        }
+
+        .order-status {
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #e9f5e8;
+            color: #2f7d32;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .order-status::before {
+            content: "●";
+            font-size: 8px;
+        }
+
+        .order-products {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .order-product-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .order-product-row img {
+            width: 58px;
+            height: 58px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: radial-gradient(circle, #ffffff 40%, #edf5eb 100%);
+            border: 1px solid var(--border);
+        }
+
+        .order-product-info {
+            flex: 1;
+        }
+
+        .order-product-info h4 {
+            color: var(--dark);
+            font-size: 14.5px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .order-product-info span {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .order-product-price {
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 13.5px;
+        }
+
+        .order-card-total {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid #eef3ec;
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 70px 20px;
+        }
+
+        .empty-orders i {
+            font-size: 50px;
+            color: #9ab493;
+            margin-bottom: 18px;
+        }
+
+        .empty-orders h2 {
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .empty-orders p {
+            color: var(--text);
+            margin-bottom: 22px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            <span>GreenLeaf</span>
+        </div>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="plants.html">Plants</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-icons">
+
+            <a href="plants.html" title="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </a>
+
+            <!-- Notifications -->
+            <div class="notification-dropdown-wrap" id="notificationWrap">
+                <button type="button" class="nav-icon notification-bell-btn" id="notificationBellBtn" title="Notifications" aria-label="Store Notifications" aria-expanded="false">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-count" id="notificationCountBadge"></span>
+                </button>
+                <div class="notification-dropdown-menu" id="notificationDropdownMenu">
+                    <div class="notification-dropdown-header">
+                        <div class="notif-header-title">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Notifications</span>
+                        </div>
+                        <button type="button" class="notif-mark-read-btn" id="notifMarkAllReadBtn" title="Mark all notifications as read">
+                            <i class="fa-solid fa-check-double"></i> Mark all read
+                        </button>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Dynamically populated from API -->
+                    </div>
+                    <div class="notification-dropdown-footer">
+                        <span>GreenLeaf Store Updates 🌿</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="wishlist.html" class="nav-icon">
+                <i class="fa-regular fa-heart"></i>
+                <span class="wishlist-count"></span>
+            </a>
+
+            <a href="cart.html" title="Cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count"></span>
+            </a>
+
+            <a href="profile.html" title="My Profile">
+                <i class="fa-solid fa-user"></i>
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="page-header">
+        <div class="section-heading">
+            <p>YOUR ORDER HISTORY</p>
+            <h2>My Orders</h2>
+            <span>Track and review everything you've ordered so far.</span>
+        </div>
+    </section>
+
+
+    <!-- ================= PROFILE ================= -->
+
+    <section class="profile-section">
+
+        <!-- Sidebar -->
+
+        <aside class="profile-sidebar">
+
+            <div class="profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h3 id="sidebarName">Priya Raman</h3>
+            <p id="sidebarEmail">priya.raman@example.com</p>
+
+            <nav class="profile-nav">
+
+                <a href="login.html">
+                    <i class="fa-solid fa-user"></i>
+                    My Profile
+                </a>
+
+                <a href="orders.html" class="active">
+                    <i class="fa-solid fa-box"></i>
+                    My Orders
+                </a>
+
+                <a href="wishlist.html">
+                    <i class="fa-regular fa-heart"></i>
+                    Wishlist
+                </a>
+
+                <a href="address.html">
+                    <i class="fa-solid fa-location-dot"></i>
+                    Saved Addresses
+                </a>
+
+                <a href="../index.html" class="logout-link" onclick="logoutUser()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <div class="profile-content">
+
+            <div class="profile-card">
+
+                <div class="profile-card-header">
+                    <h2>Order History</h2>
+                    <span>Everything you've checked out, most recent first</span>
+                </div>
+
+                <div id="ordersList"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-column">
+
+                <div class="footer-logo">
+                    <i class="fa-solid fa-leaf"></i>
+                    GreenLeaf
+                </div>
+
+                <p>Your online destination for beautiful, healthy and affordable plants.</p>
+
+                <div class="social-icons">
+
+
+                    <a href="#" class="facebook" title="Facebook">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+
+                    </a>
+
+
+                    <a href="#" class="instagram" title="Instagram">
+
+                        <i class="fa-brands fa-instagram"></i>
+
+                    </a>
+
+
+                    <a href="#" class="twitter" title="Twitter">
+
+                        <i class="fa-brands fa-twitter"></i>
+
+                    </a>
+
+
+                    <a href="#" class="linkedin" title="LinkedIn">
+
+                        <i class="fa-brands fa-linkedin-in"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <a href="../index.html">Home</a>
+                <a href="plants.html">Plants</a>
+                <a href="categories.html">Categories</a>
+                <a href="about.html">About Us</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <a href="login.html">My Account</a>
+                <a href="cart.html">My Cart</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="contact.html">Help Center</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p><i class="fa-solid fa-location-dot"></i> Tamil Nadu, India</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-envelope"></i> support@greenleaf.com</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 GreenLeaf. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="../js/script.js?v=3"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!isLoggedIn()) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            loadAndDisplayOrders();
+        });
+
+        async function loadAndDisplayOrders() {
+            const container = document.getElementById("ordersList");
+            if (!container) return;
+
+            container.innerHTML = `
+                <div style="text-align: center; padding: 50px 20px; color: #64748b;">
+                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 32px; color: var(--primary); margin-bottom: 12px;"></i>
+                    <p style="font-size: 14px; font-weight: 600;">Loading your botanical orders...</p>
+                </div>
+            `;
+
+            let orders = [];
+
+            try {
+                const token = getToken();
+                const user = getCurrentUser();
+                const headers = {};
+                if (token) headers["Authorization"] = "Bearer " + token;
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const response = await fetch(`${apiBase}/api/orders/my-orders`, { headers });
+                const data = await response.json();
+
+                if (data.success && Array.isArray(data.orders)) {
+                    orders = data.orders;
+                }
+            } catch (err) {
+                console.warn("Backend orders fetch error, falling back to local:", err);
+            }
+
+            // If backend returned nothing or failed, fallback to local storage
+            if (orders.length === 0) {
+                const localOrders = getOrders();
+                if (localOrders && localOrders.length > 0) {
+                    orders = localOrders;
+                }
+            }
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="fa-solid fa-box-open"></i>
+                        <h2>No Orders Yet</h2>
+                        <p>Your placed orders will show up here.</p>
+                        <a href="plants.html" class="btn primary-btn">Start Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = "";
+
+            orders.forEach(function (order) {
+                const card = document.createElement("div");
+                card.className = "order-card";
+
+                const orderId = order.order_id || order.id || "GL-Order";
+                const rawDate = order.created_at || order.date || Date.now();
+                const orderDate = new Date(rawDate).toLocaleDateString("en-IN", {
+                    day: "numeric", month: "short", year: "numeric"
+                });
+
+                const status = order.order_status || order.status || "Pending";
+                const isCancelled = status === "Cancelled";
+                const canCancel = ["Pending", "Confirmed"].includes(status);
+
+                let productsHtml = "";
+                const items = order.items || [];
+
+                items.forEach(function (item) {
+                    const itemName = item.plant_name || item.name || "Plant Product";
+                    const itemImg = item.plant_image || item.image || "../images/plants/money-plant.jpeg";
+                    const itemQty = item.quantity || 1;
+                    const itemPrice = item.price || 0;
+                    const itemSubtotal = item.subtotal || (itemPrice * itemQty);
+
+                    productsHtml += `
+                        <div class="order-product-row">
+                            <img src="${itemImg}" alt="${itemName}" onerror="this.src='../images/plants/money-plant.jpeg'">
+                            <div class="order-product-info">
+                                <h4>${itemName}</h4>
+                                <span>Qty: ${itemQty} • ₹${itemPrice} each</span>
+                            </div>
+                            <div class="order-product-price">₹${itemSubtotal}</div>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="order-card-top">
+                        <div>
+                            <div class="order-id">Order #${orderId}</div>
+                            <div class="order-date">Placed on ${orderDate} ${order.tracking_number ? '• Ref: ' + order.tracking_number : ''}</div>
+                        </div>
+                        <div class="order-status" style="${isCancelled ? 'background: #fee2e2; color: #dc2626;' : ''}">
+                            ${status}
+                        </div>
+                    </div>
+                    <div class="order-products">
+                        ${productsHtml}
+                    </div>
+                    <div class="order-card-total" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <span style="color: var(--text-muted); font-size: 13.5px; font-weight: 500;">Total Paid:</span>
+                            <span style="font-size: 17px; font-weight: 800; color: var(--dark); margin-left: 6px;">₹${Number(order.total || 0).toFixed(0)}</span>
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="track-order.html?orderId=${encodeURIComponent(orderId)}" class="btn" style="padding: 7px 14px; font-size: 12.5px; background: #e9f5e8; color: #2f7d32;">
+                                <i class="fa-solid fa-truck-fast"></i> Track
+                            </a>
+                            <a href="order-success.html?orderId=${encodeURIComponent(orderId)}" class="btn" style="padding: 7px 14px; font-size: 12.5px; background: #f1f5f9; color: #475569;">
+                                <i class="fa-solid fa-file-invoice"></i> Invoice
+                            </a>
+                            ${canCancel ? `
+                                <button type="button" class="btn" style="padding: 7px 14px; font-size: 12.5px; background: #fee2e2; color: #b91c1c; border: none;" onclick="cancelCustomerOrder('${orderId}')">
+                                    <i class="fa-solid fa-ban"></i> Cancel
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+        }
+
+        async function cancelCustomerOrder(orderId) {
+            if (!confirm(`Are you sure you want to cancel Order #${orderId}? Your stock items will be restored to store inventory.`)) {
+                return;
+            }
+
+            try {
+                const token = getToken();
+                const headers = { "Content-Type": "application/json" };
+                const apiBase = window.API_BASE_URL || (typeof getApiBaseUrl === "function" ? getApiBaseUrl() : "http://localhost:5000");
+                const res = await fetch(`${apiBase}/api/orders/${encodeURIComponent(orderId)}/cancel`, {
+                    method: "PUT",
+                    headers: headers
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    throw new Error(data.message || "Failed to cancel order.");
+                }
+
+                alert("Order cancelled successfully.");
+                loadAndDisplayOrders();
+            } catch (err) {
+                alert("Error: " + err.message);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

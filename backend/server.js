@@ -1165,6 +1165,32 @@ app.delete("/api/admin/coupons/:id", async (req, res) => {
             success: false,
             message: error.message || "Failed to delete coupon."
         });
+// Admin Customer Directory
+app.get(["/api/admin/users", "/api/users"], async (req, res) => {
+    try {
+        const users = await getAllUsers();
+        return res.json({
+            success: true,
+            count: users.length,
+            users: users
+        });
+    } catch (error) {
+        console.error("Get Admin Users Error:", error);
+        return res.status(500).json({ success: false, message: error.message });
+    }
+});
+
+app.put("/api/admin/users/:id/role", async (req, res) => {
+    try {
+        const { role } = req.body;
+        if (!role) {
+            return res.status(400).json({ success: false, message: "Role is required" });
+        }
+        await updateUserRole(req.params.id, role);
+        return res.json({ success: true, message: `User role updated to ${role} successfully` });
+    } catch (error) {
+        console.error("Update User Role Error:", error);
+        return res.status(500).json({ success: false, message: error.message });
     }
 });
 

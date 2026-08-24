@@ -405,13 +405,14 @@ async function updateUserPassword(email, newHashedPassword) {
     return true;
 }
 
-async function updateUserRole(email, role) {
+async function updateUserRole(idOrEmail, role) {
     const now = new Date().toISOString();
+    const clean = String(idOrEmail || "").toLowerCase().trim();
     await query(`
         UPDATE users 
         SET role = ?, "updatedAt" = ? 
-        WHERE LOWER(email) = LOWER(?)
-    `, [role, now, email.toLowerCase().trim()]);
+        WHERE id = ? OR LOWER(email) = ?
+    `, [role, now, idOrEmail, clean]);
     return true;
 }
 
